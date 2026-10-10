@@ -1,0 +1,13 @@
+{%- props name, options = [], value = null, label = null, description = null -%}
+<fieldset class="{{ attributes.render('class') }}">
+    {% if label %}<legend class="block text-sm font-medium text-ui-input-label mb-1">{{ label }}</legend>{% endif %}
+    <div class="flex flex-col gap-2">
+        {% for option in options %}
+            <label class="inline-flex items-center gap-2 text-sm">
+                <input type="radio" name="{{ name }}" value="{{ option.value }}" class="size-4 border-ui-input-border text-ui-primary-600" {% if value == option.value %}checked{% endif %}>
+                <span>{{ option.label }}</span>
+            </label>
+        {% endfor %}
+    </div>
+    {% if description %}<p class="mt-0.5 text-sm text-ui-input-description">{{ description }}</p>{% endif %}
+</fieldset>

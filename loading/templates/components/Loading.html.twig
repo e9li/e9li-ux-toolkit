@@ -1,0 +1,5 @@
+{%- props label = null -%}
+<span class="inline-flex items-center gap-2 text-sm text-ui-text-muted" role="status">
+    <twig:e9li:Icon name="loading" class="size-4 animate-spin" />
+    {{ label|default('loading'|trans({}, 'e9li_ux_toolkit')) }}
+</span>

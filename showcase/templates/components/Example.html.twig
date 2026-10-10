@@ -1,0 +1,16 @@
+{% props title = null, code = '' %}
+<div data-controller="example" class="space-y-3">
+    <div class="flex items-center justify-between gap-3">
+        {% if title %}
+            <h2 class="text-lg font-semibold text-ui-text-heading">{{ title }}</h2>
+        {% else %}
+            <span></span>
+        {% endif %}
+        <div class="flex shrink-0 gap-1">
+            <button type="button" class="inline-flex min-h-7 items-center rounded-default px-2 text-sm text-ui-text-muted hover:bg-ui-bg-hover hover:text-ui-text-default" data-action="example#toggle">View code</button>
+            <button type="button" class="inline-flex min-h-7 items-center rounded-default px-2 text-sm text-ui-text-muted hover:bg-ui-bg-hover hover:text-ui-text-default" data-action="example#copy" data-example-target="copy">Copy</button>
+        </div>
+    </div>
+    <div>{%- block content %}{% endblock -%}</div>
+    <pre data-example-target="source" hidden class="overflow-x-auto rounded-default border border-ui-border-muted bg-ui-bg-subtle p-4 text-xs leading-5 text-ui-text-default"><code>{{ code }}</code></pre>
+</div>

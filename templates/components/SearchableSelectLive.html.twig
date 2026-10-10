@@ -1,0 +1,21 @@
+<div {{ attributes }} class="flex flex-col">
+    {% if label %}
+        <label class="mb-1 block text-sm font-medium text-ui-input-label">{{ label }}</label>
+    {% endif %}
+    <input type="hidden" name="{{ name }}" value="{{ value }}">
+    <input type="search" value="{{ query }}" data-model="query" placeholder="{{ placeholder }}" class="{{ e9li_input_class('md') }}" autocomplete="off">
+    {% if this.selectedLabel %}
+        <p class="mt-1 text-sm text-ui-text-default">{{ this.selectedLabel }}</p>
+    {% endif %}
+    <ul class="mt-1 max-h-60 overflow-y-auto rounded-default border border-ui-border-muted bg-ui-bg-surface" role="listbox">
+        {% for option in this.filtered %}
+            <li>
+                <button type="button" class="flex min-h-8 w-full items-center rounded-default px-2 text-left text-sm hover:bg-ui-bg-hover {{ option.value == value ? 'bg-ui-bg-selected font-medium' : '' }}" data-action="live#action" data-live-action-param="choose" data-live-value-param="{{ option.value }}">
+                    {{ option.label }}
+                </button>
+            </li>
+        {% else %}
+            <li class="px-2 py-3 text-sm text-ui-text-muted">{{ 'no_results'|trans({}, 'e9li_ux_toolkit') }}</li>
+        {% endfor %}
+    </ul>
+</div>

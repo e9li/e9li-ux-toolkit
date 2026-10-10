@@ -1,0 +1,7 @@
+{
+    "type": "component",
+    "name": "Loading",
+    "copy-files": {
+        "templates/": "templates/"
+    }
+}

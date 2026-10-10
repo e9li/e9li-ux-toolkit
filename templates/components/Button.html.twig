@@ -1,0 +1,25 @@
+{%- props
+    variant = 'outline',
+    color = 'default',
+    size = 'md',
+    type = 'button',
+    href = null,
+    icon = null,
+    iconTrailing = null,
+    loading = false,
+    disabled = false,
+    fullWidth = false,
+    justify = 'center',
+    ariaLabel = null
+-%}
+{% set class = e9li_button_class(variant, color, size, { icon: icon, loading: loading, full_width: fullWidth, justify: justify, class: attributes.render('class') }) %}
+{% set body %}
+    {% if loading %}<twig:e9li:Icon name="loading" class="{{ e9li_icon_class(size) }} animate-spin" />{% elseif icon %}<twig:e9li:Icon name="{{ icon }}" class="{{ e9li_icon_class(size) }}" />{% endif %}
+    {%- block content %}{% endblock -%}
+    {% if iconTrailing %}<twig:e9li:Icon name="{{ iconTrailing }}" class="{{ e9li_icon_class(size) }}" />{% endif %}
+{% endset %}
+{% if href %}
+    <a href="{{ href }}" class="{{ class }}" {% if ariaLabel %}aria-label="{{ ariaLabel }}"{% endif %} {{ attributes.without('class') }}>{{ body|raw }}</a>
+{% else %}
+    <button type="{{ type }}" class="{{ class }}" {% if disabled or loading %}disabled{% endif %} {% if ariaLabel %}aria-label="{{ ariaLabel }}"{% endif %} {{ attributes.without('class') }}>{{ body|raw }}</button>
+{% endif %}

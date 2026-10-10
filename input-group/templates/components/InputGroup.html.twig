@@ -1,0 +1,6 @@
+{% set leading %}{% block leading %}{% endblock %}{% endset %}
+{% set has_leading = leading|trim is not empty %}
+<div class="flex {{ attributes.render('class') }}" {{ attributes.without('class') }}>
+    {% if has_leading %}<span class="inline-flex items-center px-3 rounded-l-default border border-r-0 border-ui-input-border bg-ui-bg-subtle text-sm text-ui-text-muted">{{ leading|raw }}</span>{% endif %}
+    <div class="min-w-0 flex-1 [&_.e9li-control]:rounded-none {% if not has_leading %}[&_.e9li-control]:rounded-l-default{% endif %} [&_.e9li-control]:rounded-r-default">{%- block content %}{% endblock -%}</div>
+</div>

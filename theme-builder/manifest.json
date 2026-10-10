@@ -1,0 +1,7 @@
+{
+    "type": "component",
+    "name": "ThemeBuilder",
+    "copy-files": {
+        "templates/": "templates/"
+    }
+}

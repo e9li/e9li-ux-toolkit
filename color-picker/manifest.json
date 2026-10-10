@@ -1,0 +1,7 @@
+{
+    "type": "component",
+    "name": "ColorPicker",
+    "copy-files": {
+        "templates/": "templates/"
+    }
+}

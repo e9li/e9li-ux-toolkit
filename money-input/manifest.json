@@ -1,0 +1,7 @@
+{
+    "type": "component",
+    "name": "MoneyInput",
+    "copy-files": {
+        "templates/": "templates/"
+    }
+}

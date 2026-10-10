@@ -1,0 +1,7 @@
+{
+    "type": "component",
+    "name": "Sheet",
+    "copy-files": {
+        "templates/": "templates/"
+    }
+}

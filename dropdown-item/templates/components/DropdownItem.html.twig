@@ -1,0 +1,11 @@
+{%- props href = null, icon = null, danger = false -%}
+{% set class = 'flex h-8 w-full items-center gap-2 px-2 text-sm rounded-default hover:bg-ui-neutral-200 text-left ' ~ (danger ? 'text-ui-danger-600' : 'text-ui-text-default') %}
+{% set body %}
+    {% if icon %}<twig:e9li:Icon name="{{ icon }}" class="size-4 shrink-0" />{% endif %}
+    {%- block content %}{% endblock -%}
+{% endset %}
+{% if href %}
+    <a href="{{ href }}" class="{{ class }}" role="menuitem" {{ attributes }}>{{ body|raw }}</a>
+{% else %}
+    <button type="button" class="{{ class }}" role="menuitem" {{ attributes }}>{{ body|raw }}</button>
+{% endif %}

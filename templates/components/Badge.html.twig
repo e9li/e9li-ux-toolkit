@@ -1,0 +1,4 @@
+{%- props variant = 'soft', color = 'default', size = 'md' -%}
+<span class="{{ e9li_badge_class(variant, color, size) }} {{ attributes.render('class') }}" {{ attributes.without('class') }}>
+    {%- block content %}{% endblock -%}
+</span>

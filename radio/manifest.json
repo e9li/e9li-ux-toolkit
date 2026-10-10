@@ -1,0 +1,7 @@
+{
+    "type": "component",
+    "name": "Radio",
+    "copy-files": {
+        "templates/": "templates/"
+    }
+}

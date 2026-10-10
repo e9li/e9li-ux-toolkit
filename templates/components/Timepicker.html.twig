@@ -1,0 +1,20 @@
+{%- props id = null, name = null, value = null, label = null, errors = [], bare = false -%}
+{% set control %}
+    <div data-controller="e9li--ux-toolkit--timepicker">
+        <div class="relative">
+            <input id="{{ id }}" type="text" name="{{ name }}" value="{{ value }}" placeholder="HH:MM" autocomplete="off" data-e9li--ux-toolkit--timepicker-target="input" class="{{ e9li_input_class('md', errors is not empty, 'h-8 pr-9') }}" {% if errors is not empty %}data-invalid="true"{% endif %}>
+            <button type="button" class="absolute inset-y-0 right-0 flex items-center px-2 text-ui-input-icon" data-action="e9li--ux-toolkit--timepicker#toggle" aria-label="{{ 'choose_time'|trans({}, 'e9li_ux_toolkit') }}">
+                <twig:e9li:Icon name="clock" class="size-4.5" />
+            </button>
+        </div>
+        <div popover data-e9li-popover data-e9li--ux-toolkit--timepicker-target="panel" class="z-ui-dropdown p-3">
+            <div class="grid grid-cols-2 gap-3">
+                <div data-e9li--ux-toolkit--timepicker-target="hours" data-time-grid class="grid max-h-56 grid-cols-4 gap-1 overflow-y-auto"></div>
+                <div data-e9li--ux-toolkit--timepicker-target="minutes" data-time-grid class="grid content-start grid-cols-3 gap-1"></div>
+            </div>
+        </div>
+    </div>
+{% endset %}
+{% if bare %}{{ control|raw }}{% else %}
+    <twig:e9li:Field label="{{ label }}" :errors="errors" id="{{ id }}">{{ control|raw }}</twig:e9li:Field>
+{% endif %}

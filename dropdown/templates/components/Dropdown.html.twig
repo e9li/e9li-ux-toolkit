@@ -1,0 +1,10 @@
+{%- props label = null, position = 'bottom', align = 'start', flip = true, icon = null -%}
+<div data-controller="e9li--ux-toolkit--popover" data-e9li--ux-toolkit--popover-position-value="{{ position }}" data-e9li--ux-toolkit--popover-align-value="{{ align }}" data-e9li--ux-toolkit--popover-flip-value="{{ flip ? 'true' : 'false' }}" {{ attributes }}>
+    <twig:e9li:Button type="button" variant="outline" data-e9li--ux-toolkit--popover-target="trigger" data-action="e9li--ux-toolkit--popover#toggle" aria-haspopup="menu" icon="{{ icon }}">
+        {{ label }}{%- block trigger %}{% endblock -%}
+        <twig:e9li:Icon name="chevron-down" class="size-4 ml-1" />
+    </twig:e9li:Button>
+    <div popover data-e9li-popover data-e9li--ux-toolkit--popover-target="panel" class="z-ui-dropdown min-w-48 p-1" role="menu" data-action="click->e9li--ux-toolkit--popover#hide">
+        {%- block content %}{% endblock -%}
+    </div>
+</div>

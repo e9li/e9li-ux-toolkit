@@ -1,0 +1,7 @@
+{
+    "type": "component",
+    "name": "CommandItem",
+    "copy-files": {
+        "templates/": "templates/"
+    }
+}

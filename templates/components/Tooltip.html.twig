@@ -1,0 +1,7 @@
+{%- props text, position = 'top' -%}
+<span class="relative inline-flex" data-controller="e9li--ux-toolkit--tooltip" data-e9li--ux-toolkit--tooltip-position-value="{{ position }}">
+    <span data-e9li--ux-toolkit--tooltip-target="trigger" data-action="mouseenter->e9li--ux-toolkit--tooltip#show mouseleave->e9li--ux-toolkit--tooltip#hide focusin->e9li--ux-toolkit--tooltip#show focusout->e9li--ux-toolkit--tooltip#hide" tabindex="0">
+        {%- block content %}{% endblock -%}
+    </span>
+    <span popover="manual" data-e9li-popover data-e9li--ux-toolkit--tooltip-target="panel" role="tooltip" class="px-3 py-1.5 text-xs" style="background: var(--ui-tooltip-bg); color: var(--ui-tooltip-text); border-color: transparent;">{{ text }}</span>
+</span>

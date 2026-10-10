@@ -1,0 +1,7 @@
+{
+    "type": "component",
+    "name": "TabPanel",
+    "copy-files": {
+        "templates/": "templates/"
+    }
+}

@@ -1,0 +1,11 @@
+{%- props label, icon = null, open = false -%}
+<div data-controller="e9li--ux-toolkit--nav-group" data-e9li--ux-toolkit--nav-group-open-value="{{ open ? 'true' : 'false' }}">
+    <button type="button" data-e9li--ux-toolkit--nav-group-target="button" data-action="e9li--ux-toolkit--nav-group#toggle" class="flex min-h-7 w-full items-center gap-2 rounded-default px-2 text-sm text-ui-nav-item-text hover:bg-ui-nav-item-bg-hover" aria-expanded="{{ open ? 'true' : 'false' }}">
+        {% if icon %}<twig:e9li:Icon name="{{ icon }}" class="size-5" />{% endif %}
+        <span class="flex-1 text-left">{{ label }}</span>
+        <twig:e9li:Icon name="chevron-down" class="size-4" />
+    </button>
+    <div data-e9li--ux-toolkit--nav-group-target="panel" class="mt-1 space-y-1 pl-7" {% if not open %}hidden{% endif %}>
+        {%- block content %}{% endblock -%}
+    </div>
+</div>

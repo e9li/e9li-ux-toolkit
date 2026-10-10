@@ -1,0 +1,7 @@
+{
+    "type": "component",
+    "name": "FileUpload",
+    "copy-files": {
+        "templates/": "templates/"
+    }
+}

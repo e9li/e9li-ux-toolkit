@@ -1,0 +1,7 @@
+{
+    "type": "component",
+    "name": "Pagination",
+    "copy-files": {
+        "templates/": "templates/"
+    }
+}

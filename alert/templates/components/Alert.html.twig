@@ -1,0 +1,13 @@
+{%- props color = 'info', variant = 'soft', title = null, icon = null, closeable = false -%}
+<div role="status" class="{{ e9li_alert_class(variant, color) }} {{ attributes.render('class') }}" data-controller="e9li--ux-toolkit--dismiss" {{ attributes.without('class') }}>
+    {% if icon %}<twig:e9li:Icon name="{{ icon }}" class="size-5 shrink-0" />{% endif %}
+    <div class="min-w-0 flex-1">
+        {% if title %}<p class="font-semibold leading-snug">{{ title }}</p>{% endif %}
+        <div class="{{ title ? 'mt-0.5' : '' }}">{%- block content %}{% endblock -%}</div>
+    </div>
+    {% if closeable %}
+        <button type="button" class="inline-flex size-7 shrink-0 -mt-1 -mr-1 items-center justify-center rounded-default hover:bg-ui-bg-hover" data-action="e9li--ux-toolkit--dismiss#dismiss" aria-label="{{ 'dismiss'|trans({}, 'e9li_ux_toolkit') }}">
+            <twig:e9li:Icon name="x-mark" class="size-4.5" />
+        </button>
+    {% endif %}
+</div>

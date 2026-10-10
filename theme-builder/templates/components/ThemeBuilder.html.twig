@@ -1,0 +1,144 @@
+{% set state = this.state %}
+{% set paletteLabels = {
+    primary: 'Primary',
+    success: 'Success',
+    warning: 'Warning',
+    danger: 'Danger',
+    info: 'Info',
+    neutral: 'Neutral'
+} %}
+{% set radii = {
+    '0': 'None',
+    '0.125rem': 'Small',
+    '0.25rem': 'Default (4px)',
+    '0.375rem': 'Medium',
+    '0.5rem': 'Large',
+    '0.75rem': 'Extra large',
+    '9999px': 'Full'
+} %}
+{% set fontSizes = {
+    '87.5%': '14px',
+    '93.75%': '15px',
+    '100%': '16px (default)',
+    '106.25%': '17px'
+} %}
+{% set fonts = {
+    '': 'System default',
+    'Inter, ui-sans-serif, system-ui, sans-serif': 'Inter',
+    'Georgia, "Times New Roman", serif': 'Georgia (serif)',
+    'ui-monospace, SFMono-Regular, Menlo, monospace': 'Monospace'
+} %}
+
+<div {{ attributes }} class="grid h-dvh grid-cols-1 lg:grid-cols-[22rem_minmax(0,1fr)] bg-ui-bg-page text-ui-text-default">
+    <form
+        class="flex h-dvh flex-col border-b border-ui-border-muted lg:border-b-0 lg:border-r"
+        data-controller="e9li--ux-toolkit--theme-builder"
+        data-action="change->e9li--ux-toolkit--theme-builder#change"
+        data-css="{{ this.css|e('html_attr') }}"
+    >
+        <header class="flex items-center justify-between gap-2 border-b border-ui-border-muted px-4 py-3">
+            <div>
+                <h1 class="text-sm font-semibold text-ui-text-heading">Theme builder</h1>
+                <p class="text-xs text-ui-text-muted">Paste the CSS after the e9li import.</p>
+            </div>
+            <div class="flex items-center gap-2">
+                {% if homeUrl %}
+                    <a href="{{ homeUrl }}" class="text-xs text-ui-text-muted hover:text-ui-text-default">Showcase</a>
+                {% endif %}
+                <button type="button" class="inline-flex min-h-7 items-center rounded-default border border-ui-border-default px-2 text-xs" data-action="e9li--ux-toolkit--theme-builder#copy">Copy CSS</button>
+            </div>
+        </header>
+
+        <input type="hidden" data-model="spec" value="{{ spec|e('html_attr') }}" data-e9li--ux-toolkit--theme-builder-target="spec">
+
+        <div class="flex-1 space-y-3 overflow-y-auto p-4">
+            <label class="flex items-center justify-between gap-3 rounded-default border border-ui-border-muted bg-ui-bg-surface px-3 py-2 text-sm">
+                <span>Dark preview</span>
+                <input type="checkbox" data-model="dark" {% if dark %}checked{% endif %} class="size-4">
+            </label>
+            <label class="flex items-center justify-between gap-3 rounded-default border border-ui-border-muted bg-ui-bg-surface px-3 py-2 text-sm">
+                <span>Customize dark palettes</span>
+                <input type="checkbox" name="customize_dark" value="1" {% if state.dark %}checked{% endif %} class="size-4">
+            </label>
+
+            {% for prefix, title in { '': 'Palettes', 'dark-': 'Dark palettes' } %}
+                {% if prefix == '' or state.dark %}
+                    <details open class="rounded-default border border-ui-border-muted bg-ui-bg-surface">
+                        <summary class="cursor-pointer px-3 py-2 text-sm font-medium">{{ title }}</summary>
+                        <div class="space-y-3 border-t border-ui-border-muted p-3">
+                            {% for key, label in paletteLabels %}
+                                {% set source = prefix == '' ? state.palettes[key] : (state.dark.palettes[key]|default(state.palettes[key])) %}
+                                <fieldset class="space-y-1">
+                                    <legend class="text-xs font-medium text-ui-text-muted">{{ label }}</legend>
+                                    <select name="mode-{{ prefix }}{{ key }}" class="{{ e9li_input_class('sm') }}">
+                                        <option value="tailwind" {{ source.mode == 'tailwind' ? 'selected' }}>Tailwind</option>
+                                        <option value="custom" {{ source.mode == 'custom' ? 'selected' }}>Custom</option>
+                                    </select>
+                                    <select name="tw-{{ prefix }}{{ key }}" class="{{ e9li_input_class('sm') }} {{ source.mode == 'tailwind' ? '' : 'hidden' }}">
+                                        {% for name in this.palettes %}
+                                            <option value="{{ name }}" {{ source.value == name ? 'selected' }}>{{ name }}</option>
+                                        {% endfor %}
+                                    </select>
+                                    <input type="color" name="hex-{{ prefix }}{{ key }}" value="{{ source.hex|default('#3b82f6') }}" class="h-8 w-full {{ source.mode == 'custom' ? '' : 'hidden' }}">
+                                </fieldset>
+                            {% endfor %}
+                        </div>
+                    </details>
+                {% endif %}
+            {% endfor %}
+
+            <details open class="rounded-default border border-ui-border-muted bg-ui-bg-surface">
+                <summary class="cursor-pointer px-3 py-2 text-sm font-medium">Globals</summary>
+                <div class="space-y-3 border-t border-ui-border-muted p-3">
+                    <label class="block text-xs font-medium text-ui-text-muted">Radius
+                        <select name="radius" class="{{ e9li_input_class('sm') }} mt-1">
+                            {% for value, label in radii %}
+                                <option value="{{ value }}" {{ state.radius == value ? 'selected' }}>{{ label }}</option>
+                            {% endfor %}
+                        </select>
+                    </label>
+                    <label class="block text-xs font-medium text-ui-text-muted">Font size
+                        <select name="font_size_base" class="{{ e9li_input_class('sm') }} mt-1">
+                            {% for value, label in fontSizes %}
+                                <option value="{{ value }}" {{ state.font_size_base == value ? 'selected' }}>{{ label }}</option>
+                            {% endfor %}
+                        </select>
+                    </label>
+                    <label class="block text-xs font-medium text-ui-text-muted">Font family
+                        <select name="font_family" class="{{ e9li_input_class('sm') }} mt-1">
+                            {% for value, label in fonts %}
+                                <option value="{{ value }}" {{ state.font_family == value ? 'selected' }}>{{ label }}</option>
+                            {% endfor %}
+                        </select>
+                    </label>
+                </div>
+            </details>
+
+            <details class="rounded-default border border-ui-border-muted bg-ui-bg-surface">
+                <summary class="cursor-pointer px-3 py-2 text-sm font-medium">Token overrides</summary>
+                <div class="space-y-4 border-t border-ui-border-muted p-3">
+                    <p class="text-xs text-ui-text-muted">Leave a field empty to keep the stock token. Values are raw CSS, for example <code>oklch(98% 0 0)</code>.</p>
+                    {% for group in this.tokenGroups %}
+                        <fieldset class="space-y-2">
+                            <legend class="text-xs font-semibold text-ui-text-heading">{{ group.name }}</legend>
+                            {% for token in group.tokens %}
+                                <label class="block text-xs text-ui-text-muted">{{ token.var }}
+                                    <input type="text" name="var-{{ token.var|slice(2) }}" value="{{ state.variables[token.var]|default('') }}" placeholder="{{ token.hint }}" class="{{ e9li_input_class('sm') }} mt-1 font-mono">
+                                </label>
+                            {% endfor %}
+                        </fieldset>
+                    {% endfor %}
+                </div>
+            </details>
+        </div>
+    </form>
+
+    <div
+        class="min-h-[70dvh] bg-ui-bg-muted"
+        data-controller="e9li--ux-toolkit--theme-preview"
+        data-e9li--ux-toolkit--theme-preview-css-value="{{ this.css|e('html_attr') }}"
+        data-e9li--ux-toolkit--theme-preview-dark-value="{{ dark ? 'true' : 'false' }}"
+    >
+        <iframe data-e9li--ux-toolkit--theme-preview-target="frame" src="{{ previewUrl }}" title="Theme preview" class="h-full min-h-[70dvh] w-full border-0 bg-ui-bg-page"></iframe>
+    </div>
+</div>

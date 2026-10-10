@@ -1,0 +1,7 @@
+{
+    "type": "component",
+    "name": "NavLink",
+    "copy-files": {
+        "templates/": "templates/"
+    }
+}

@@ -1,0 +1,22 @@
+{%- props id = null, name = null, value = '#3b82f6', label = null, bare = false, variant = 'outline' -%}
+{% set control %}
+    <div data-controller="e9li--ux-toolkit--color-picker">
+        <input type="hidden" id="{{ id }}" name="{{ name }}" value="{{ value }}" data-e9li--ux-toolkit--color-picker-target="input">
+        <button type="button" class="inline-flex min-h-8 items-center gap-2 rounded-default px-2 text-sm {{ variant == 'ghost' ? 'bg-transparent' : 'border border-ui-input-border bg-ui-input-bg' }}" data-action="e9li--ux-toolkit--color-picker#toggle">
+            <span data-e9li--ux-toolkit--color-picker-target="swatch" class="size-4 rounded-full border border-ui-border-default" style="background: {{ value }}"></span>
+            <span class="font-mono text-ui-text-muted">{{ value }}</span>
+        </button>
+        <div popover data-e9li-popover data-e9li--ux-toolkit--color-picker-target="panel" class="z-ui-dropdown w-64 p-3">
+            <input type="color" value="{{ value }}" class="h-9 w-full cursor-pointer bg-transparent" data-action="input->e9li--ux-toolkit--color-picker#fromColor">
+            <input type="text" value="{{ value }}" data-e9li--ux-toolkit--color-picker-target="hex" data-action="change->e9li--ux-toolkit--color-picker#fromHex" class="{{ e9li_input_class('sm') }} mt-2 font-mono">
+            <div class="mt-2 flex flex-wrap gap-1">
+                {% for color in ['#3b82f6', '#22c55e', '#f59e0b', '#ef4444', '#0ea5e9', '#737373', '#111827'] %}
+                    <button type="button" class="size-6 rounded-full border border-ui-border-default" style="background: {{ color }}" data-color="{{ color }}" data-action="e9li--ux-toolkit--color-picker#choose" aria-label="{{ color }}"></button>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+{% endset %}
+{% if bare %}{{ control|raw }}{% else %}
+    <twig:e9li:Field label="{{ label }}" id="{{ id }}">{{ control|raw }}</twig:e9li:Field>
+{% endif %}

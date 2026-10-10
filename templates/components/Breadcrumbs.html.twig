@@ -1,0 +1,15 @@
+{%- props items = [] -%}
+<nav aria-label="Breadcrumb" {{ attributes }}>
+    <ol class="flex flex-wrap items-center gap-1 text-sm text-ui-text-muted">
+        {% for item in items %}
+            <li class="inline-flex items-center gap-1">
+                {% if not loop.first %}<twig:e9li:Icon name="chevron-right" class="size-4 text-ui-text-subtle" />{% endif %}
+                {% if item.href is defined and item.href and not loop.last %}
+                    <a href="{{ item.href }}" class="hover:text-ui-text-default">{{ item.label }}</a>
+                {% else %}
+                    <span class="text-ui-text-default font-medium" {% if loop.last %}aria-current="page"{% endif %}>{{ item.label }}</span>
+                {% endif %}
+            </li>
+        {% endfor %}
+    </ol>
+</nav>

@@ -1,0 +1,7 @@
+{
+    "type": "component",
+    "name": "PhoneInput",
+    "copy-files": {
+        "templates/": "templates/"
+    }
+}

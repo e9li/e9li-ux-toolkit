@@ -1,0 +1,7 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Theme builder · e9li UX{% endblock %}
+
+{% block body %}
+    <twig:e9li:ThemeBuilder previewUrl="{{ path('preview') }}" homeUrl="{{ path('showcase') }}" />
+{% endblock %}

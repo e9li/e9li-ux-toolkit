@@ -1,0 +1,7 @@
+{%- props id = null, name = null, value = null, label = null, description = null, errors = [], required = false, placeholder = null, rows = 4, bare = false -%}
+{% set control %}
+    <textarea id="{{ id }}" name="{{ name }}" rows="{{ rows }}" placeholder="{{ placeholder }}" {% if required %}required{% endif %} {% if errors is not empty %}data-invalid="true"{% endif %} class="{{ e9li_input_class('md', errors is not empty, 'py-2') }}" {{ attributes }}>{{ value }}</textarea>
+{% endset %}
+{% if bare %}{{ control|raw }}{% else %}
+    <twig:e9li:Field label="{{ label }}" description="{{ description }}" :errors="errors" :required="required" id="{{ id }}">{{ control|raw }}</twig:e9li:Field>
+{% endif %}

@@ -1,0 +1,16 @@
+{
+    "name": "e9li UX",
+    "description": "e9li design system for Symfony. Semantic tokens, native dialogs, Stimulus behavior, Live Components, and form types. Symfony 8 and newer.",
+    "license": "MIT",
+    "homepage": "https://github.com/e9li/e9li-ux-toolkit",
+    "dependencies": {
+        "composer": [
+            "e9li/ux-toolkit",
+            "symfony/ux-twig-component:^3.5",
+            "symfony/ux-live-component:^3.5",
+            "symfony/ux-icons:^3.5",
+            "symfony/stimulus-bundle:^3.5",
+            "symfony/form:^8.0"
+        ]
+    }
+}

@@ -1,0 +1,7 @@
+{%- props active = null -%}
+<div data-controller="e9li--ux-toolkit--tabs" data-e9li--ux-toolkit--tabs-active-value="{{ active }}" {{ attributes }}>
+    <div role="tablist" class="flex gap-1 border-b border-ui-border-muted" data-action="keydown->e9li--ux-toolkit--tabs#keydown">
+        {%- block tabs %}{% endblock -%}
+    </div>
+    {%- block content %}{% endblock -%}
+</div>

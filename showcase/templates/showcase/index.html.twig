@@ -1,0 +1,464 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Showcase · e9li UX{% endblock %}
+
+{% block body %}
+{% set nav = [
+    { id: 'display', label: 'Display', icon: 'folder-open', items: [
+        { href: 'buttons', label: 'Buttons' },
+        { href: 'badges', label: 'Badges' },
+        { href: 'avatars', label: 'Avatars' },
+        { href: 'cards', label: 'Cards' },
+        { href: 'kanban', label: 'Kanban' }
+    ]},
+    { id: 'feedback', label: 'Feedback', icon: 'exclamation-circle', items: [
+        { href: 'tooltips', label: 'Tooltips' },
+        { href: 'alerts', label: 'Alerts' },
+        { href: 'loading', label: 'Loading' },
+        { href: 'progress', label: 'Progress' }
+    ]},
+    { id: 'forms', label: 'Forms', icon: 'file-text', items: [
+        { href: 'form-inputs', label: 'Form inputs' },
+        { href: 'select', label: 'Select' },
+        { href: 'searchable-select', label: 'Searchable select' },
+        { href: 'command', label: 'Command' },
+        { href: 'pickers', label: 'Pickers' },
+        { href: 'checks', label: 'Checks' },
+        { href: 'composer', label: 'Composer' },
+        { href: 'rich-text', label: 'Rich text' },
+        { href: 'files', label: 'Files' }
+    ]},
+    { id: 'overlays', label: 'Overlays', icon: 'eye', items: [
+        { href: 'modals', label: 'Modals' },
+        { href: 'sheet', label: 'Sheet' },
+        { href: 'dropdown', label: 'Dropdown' }
+    ]},
+    { id: 'navigation', label: 'Navigation', icon: 'folder', items: [
+        { href: 'tabs', label: 'Tabs' },
+        { href: 'breadcrumbs', label: 'Breadcrumbs' },
+        { href: 'pagination', label: 'Pagination' },
+        { href: 'side-nav', label: 'Side nav' }
+    ]},
+    { id: 'data', label: 'Data', icon: 'file-chart-lines', items: [
+        { href: 'table', label: 'Table' }
+    ]},
+    { id: 'layout', label: 'Layout', icon: 'document', items: [
+        { href: 'section-panel', label: 'Section panel' },
+        { href: 'header-layout', label: 'Header' }
+    ]},
+    { id: 'foundations', label: 'Foundations', icon: 'color-dropper', items: [
+        { href: 'design-tokens', label: 'Design tokens' }
+    ]}
+] %}
+<div data-controller="e9li--ux-toolkit--dark-mode" class="min-h-dvh">
+    {% include 'showcase/_topbar.html.twig' %}
+    <div class="mx-auto flex max-w-6xl">
+        <aside class="sticky top-14 hidden h-[calc(100dvh-3.5rem)] w-56 shrink-0 overflow-y-auto border-r border-ui-border-muted p-3 lg:block">
+            {% for group in nav %}
+                <div class="mb-4">
+                    <p class="px-2 pb-1 text-xs font-medium text-ui-text-subtle">{{ group.label }}</p>
+                    <div class="space-y-0.5">
+                        {% for item in group.items %}
+                            <twig:e9li:NavLink href="#{{ item.href }}">{{ item.label }}</twig:e9li:NavLink>
+                        {% endfor %}
+                    </div>
+                </div>
+            {% endfor %}
+        </aside>
+
+        <div id="showcase-sections" class="min-w-0 flex-1 space-y-12 px-4 py-8 sm:px-8">
+            <twig:e9li:Header title="e9li UX" subtitle="Symfony 8 components. Same design as e9li UI, native dialogs, Stimulus, and Live Components.">
+                <twig:block name="actions">
+                    <twig:e9li:Button href="{{ path('theme_builder') }}" variant="solid" color="primary">Theme builder</twig:e9li:Button>
+                </twig:block>
+            </twig:e9li:Header>
+
+            <section id="buttons" class="space-y-4">
+                <twig:Example title="Buttons" code="{{ snippets.buttons }}">
+                <div class="flex flex-wrap gap-2">
+                    <twig:e9li:Button variant="solid">Solid</twig:e9li:Button>
+                    <twig:e9li:Button variant="outline">Outline</twig:e9li:Button>
+                    <twig:e9li:Button variant="ghost">Ghost</twig:e9li:Button>
+                    <twig:e9li:Button variant="soft">Soft</twig:e9li:Button>
+                    <twig:e9li:Button variant="dashed">Dashed</twig:e9li:Button>
+                    <twig:e9li:Button variant="dashed" color="muted">Dashed muted</twig:e9li:Button>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    {% for color in ['primary', 'success', 'danger', 'warning', 'info', 'muted'] %}
+                        <twig:e9li:Button variant="solid" color="{{ color }}">{{ color|capitalize }}</twig:e9li:Button>
+                    {% endfor %}
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <twig:e9li:Button size="sm">Small</twig:e9li:Button>
+                    <twig:e9li:Button size="md">Medium</twig:e9li:Button>
+                    <twig:e9li:Button size="lg">Large</twig:e9li:Button>
+                    <twig:e9li:Button disabled>Disabled</twig:e9li:Button>
+                    <twig:e9li:Button loading>Loading</twig:e9li:Button>
+                    <twig:e9li:Button icon="plus">With icon</twig:e9li:Button>
+                    <twig:e9li:Button size="icon" icon="pencil" ariaLabel="Edit" />
+                    <twig:e9li:Button size="icon-lg" icon="trash" color="danger" ariaLabel="Delete" />
+                </div>
+                <twig:e9li:ButtonGroup>
+                    <twig:e9li:Button variant="outline">Left</twig:e9li:Button>
+                    <twig:e9li:Button variant="outline">Center</twig:e9li:Button>
+                    <twig:e9li:Button variant="outline">Right</twig:e9li:Button>
+                </twig:e9li:ButtonGroup>
+            
+                </twig:Example>
+            </section>
+
+            <section id="badges" class="space-y-3">
+                <twig:Example title="Badges" code="{{ snippets.badges }}">
+                <div class="flex flex-wrap gap-2">
+                    {% for color in ['default', 'primary', 'success', 'danger', 'warning', 'info'] %}
+                        <twig:e9li:Badge color="{{ color }}">{{ color|capitalize }}</twig:e9li:Badge>
+                    {% endfor %}
+                    <twig:e9li:Badge variant="solid" color="primary">Solid</twig:e9li:Badge>
+                    <twig:e9li:Badge variant="outline" color="success">Outline</twig:e9li:Badge>
+                    <twig:e9li:Badge variant="pill" color="info" size="sm">Pill</twig:e9li:Badge>
+                    <twig:e9li:Badge color="primary" size="xs">Extra small</twig:e9li:Badge>
+                </div>
+            
+                </twig:Example>
+            </section>
+
+            <section id="avatars" class="space-y-3">
+                <twig:Example title="Avatars" code="{{ snippets.avatars }}">
+                <twig:e9li:AvatarGroup>
+                    <twig:e9li:Avatar name="Jane Cooper" />
+                    <twig:e9li:Avatar name="Nikolai Brusentsov" color="primary" />
+                    <twig:e9li:Avatar name="Ada Lovelace" color="info" />
+                </twig:e9li:AvatarGroup>
+            
+                </twig:Example>
+            </section>
+
+            <section id="cards" class="space-y-4">
+                <twig:Example title="Cards" code="{{ snippets.cards }}">
+                <div class="grid gap-4 sm:grid-cols-2">
+                    {% for variant in ['default', 'muted', 'soft', 'outline', 'filled'] %}
+                        <twig:e9li:Card variant="{{ variant }}">
+                            <twig:e9li:Card:Header>
+                                <twig:e9li:Card:Heading>{{ variant|capitalize }}</twig:e9li:Card:Heading>
+                                <twig:e9li:Card:Subheading>Shared control scale</twig:e9li:Card:Subheading>
+                            </twig:e9li:Card:Header>
+                            <twig:e9li:Card:Body>
+                                <p class="text-sm text-ui-text-muted">Body copy sits on the semantic surface.</p>
+                            </twig:e9li:Card:Body>
+                        </twig:e9li:Card>
+                    {% endfor %}
+                </div>
+            
+                </twig:Example>
+            </section>
+
+            <section id="kanban" class="space-y-3">
+                <twig:Example title="Kanban" code="{{ snippets.kanban }}">
+                <p class="text-sm text-ui-text-muted">Drag a card. The Live Component stores the new column.</p>
+                <twig:e9li:Kanban :columns="columns" />
+            
+                </twig:Example>
+            </section>
+
+            <section id="tooltips" class="space-y-3">
+                <twig:Example title="Tooltips" code="{{ snippets.tooltips }}">
+                <div class="flex flex-wrap gap-2">
+                    <twig:e9li:Tooltip text="Share this page"><twig:e9li:Button size="sm">Share</twig:e9li:Button></twig:e9li:Tooltip>
+                    <twig:e9li:Tooltip text="Opens to the right" position="right"><twig:e9li:Button size="sm" variant="ghost">Right</twig:e9li:Button></twig:e9li:Tooltip>
+                </div>
+            
+                </twig:Example>
+            </section>
+
+            <section id="alerts" class="space-y-3">
+                <twig:Example title="Alerts" code="{{ snippets.alerts }}">
+                <twig:e9li:Alert color="info" title="Heads up" icon="exclamation-circle" closeable>You can dismiss this alert.</twig:e9li:Alert>
+                <twig:e9li:Alert color="success" variant="solid" title="Saved">The profile was updated.</twig:e9li:Alert>
+                <twig:e9li:Alert color="danger" variant="outline" title="Something failed">Check the form and try again.</twig:e9li:Alert>
+            
+                </twig:Example>
+            </section>
+
+            <section id="loading" class="space-y-3">
+                <twig:Example title="Loading" code="{{ snippets.loading }}">
+                <twig:e9li:Loading label="Fetching records" />
+            
+                </twig:Example>
+            </section>
+
+            <section id="progress" class="max-w-md space-y-3">
+                <twig:Example title="Progress" code="{{ snippets.progress }}">
+                <twig:e9li:Progress :value="64" label="Uploading" />
+                <twig:e9li:Progress label="Processing" />
+            
+                </twig:Example>
+            </section>
+
+            <section id="form-inputs" class="space-y-4">
+                <twig:Example title="Form inputs" code="{{ snippets.inputs }}">
+                <div class="grid max-w-2xl gap-4 sm:grid-cols-2">
+                    <twig:e9li:Input id="demo-name" name="name" label="Name" placeholder="Jane" />
+                    <twig:e9li:Input id="demo-readonly" name="locked" label="Read only" value="Cannot edit" readonly />
+                    <twig:e9li:Input id="demo-email" name="email" type="email" label="Email" iconLeading="email" placeholder="you@example.com" />
+                    <twig:e9li:Input id="demo-error" name="broken" label="With error" value="bad" :errors="['Enter a valid value']" />
+                    <twig:e9li:PhoneInput id="demo-phone" name="phone" label="Phone" value="+41 79 000 00 00" />
+                    <twig:e9li:MoneyInput id="demo-amount" name="amount" label="Amount" value="1234.50" />
+                    <twig:e9li:OtpInput id="demo-otp" name="otp" label="One-time code" />
+                    <div class="sm:col-span-2">
+                        <twig:e9li:Textarea id="demo-bio" name="bio" label="Bio" placeholder="A few words" />
+                    </div>
+                    <div class="sm:col-span-2">
+                        <twig:e9li:TagInput id="demo-tags" name="tags" label="Tags" value="design,urgent" placeholder="Add a tag" />
+                    </div>
+                    <div class="sm:col-span-2">
+                        <twig:e9li:InputGroup>
+                            <twig:block name="leading">https://</twig:block>
+                            <twig:e9li:Input id="demo-url" name="url" bare placeholder="example.com" />
+                        </twig:e9li:InputGroup>
+                    </div>
+                    <div class="sm:col-span-2">
+                        <twig:e9li:Credential value="sk_live_51e9li" />
+                    </div>
+                </div>
+            
+                </twig:Example>
+            </section>
+
+            <section id="select" class="max-w-sm space-y-3">
+                <twig:Example title="Select" code="{{ snippets.select }}">
+                <twig:e9li:Select id="demo-role" name="role" label="Role" placeholder="Choose" :options="[
+                    { value: 'admin', label: 'Admin' },
+                    { value: 'editor', label: 'Editor' },
+                    { value: 'viewer', label: 'Viewer' }
+                ]" />
+            
+                </twig:Example>
+            </section>
+
+            <section id="searchable-select" class="max-w-3xl space-y-3">
+                <twig:Example title="Searchable select" code="{{ snippets.searchable }}">
+                <div class="grid gap-6 sm:grid-cols-2">
+                    <div class="space-y-3">
+                        <p class="text-sm font-medium text-ui-text-muted">Filter on the page</p>
+                        <twig:e9li:SearchableSelect id="demo-country" name="country" label="Country" :options="countries" />
+                    </div>
+                    <div class="space-y-3">
+                        <p class="text-sm font-medium text-ui-text-muted">Server filter</p>
+                        <twig:e9li:SearchableSelectLive name="country_live" label="Country" :options="countries" />
+                    </div>
+                </div>
+            
+                </twig:Example>
+            </section>
+
+            <section id="command" class="space-y-3">
+                <twig:Example title="Command" code="{{ snippets.command }}">
+                <twig:e9li:Command id="showcase-command">
+                    <twig:block name="trigger">
+                        <twig:e9li:Button type="button" data-action="e9li--ux-toolkit--command#open" icon="search">Search</twig:e9li:Button>
+                    </twig:block>
+                    <twig:e9li:CommandItem href="{{ path('forms') }}" icon="file-text" keywords="form input" kbd="↵">Open forms</twig:e9li:CommandItem>
+                    <twig:e9li:CommandItem href="{{ path('theme_builder') }}" icon="color-dropper" keywords="theme color">Theme builder</twig:e9li:CommandItem>
+                    <twig:e9li:CommandItem href="#kanban" icon="folder" keywords="board cards">Kanban</twig:e9li:CommandItem>
+                </twig:e9li:Command>
+                <p class="text-sm text-ui-text-muted">Press <kbd class="rounded-default border border-ui-border-default px-1">⌘K</kbd> from anywhere on this page.</p>
+            
+                </twig:Example>
+            </section>
+
+            <section id="pickers" class="max-w-2xl space-y-3">
+                <twig:Example title="Pickers" code="{{ snippets.pickers }}">
+                <div class="grid gap-4 sm:grid-cols-3">
+                    <twig:e9li:Datepicker id="demo-date" name="date" label="Date" />
+                    <twig:e9li:Timepicker id="demo-time" name="time" label="Time" />
+                    <twig:e9li:ColorPicker id="demo-color" name="color" label="Color" value="#3b82f6" />
+                </div>
+            
+                </twig:Example>
+            </section>
+
+            <section id="checks" class="space-y-4">
+                <twig:Example title="Checks" code="{{ snippets.checks }}">
+                <twig:e9li:Checkbox id="terms" name="terms" label="Accept terms" description="Required to continue." />
+                <twig:e9li:Radio name="plan" label="Plan" value="pro" :options="[
+                    { value: 'free', label: 'Free' },
+                    { value: 'pro', label: 'Pro' }
+                ]" />
+                <twig:e9li:Switch id="dark-switch" name="feature" label="Enable feature" description="Turns the weekly digest on." checked />
+            
+                </twig:Example>
+            </section>
+
+            <section id="composer" class="max-w-xl space-y-3">
+                <twig:Example title="Composer" code="{{ snippets.composer }}">
+                <form>
+                    <twig:e9li:Composer name="message" placeholder="Write a message" />
+                </form>
+            
+                </twig:Example>
+            </section>
+
+            <section id="rich-text" class="max-w-xl space-y-3">
+                <twig:Example title="Rich text" code="{{ snippets.richtext }}">
+                <twig:e9li:RichText id="demo-notes" name="notes" label="Notes" value="<p>Start writing.</p>" />
+            
+                </twig:Example>
+            </section>
+
+            <section id="files" class="max-w-md space-y-3">
+                <twig:Example title="File upload" code="{{ snippets.files }}">
+                <twig:e9li:FileUpload id="demo-file" name="file" label="Attachment" />
+            
+                </twig:Example>
+            </section>
+
+            <section id="modals" class="space-y-3">
+                <twig:Example title="Modals" code="{{ snippets.modals }}">
+                <div class="flex flex-wrap gap-2">
+                    <twig:e9li:Modal id="demo-modal" title="Invite a teammate">
+                        <twig:block name="trigger">
+                            <twig:e9li:Button data-action="e9li--ux-toolkit--dialog#open">Open dialog</twig:e9li:Button>
+                        </twig:block>
+                        <p class="text-sm text-ui-text-muted">Native dialog. Click the backdrop or press Escape to close.</p>
+                        <div class="mt-4 flex justify-end gap-2">
+                            <twig:e9li:Button type="button" data-action="e9li--ux-toolkit--dialog#close">Cancel</twig:e9li:Button>
+                            <twig:e9li:Button type="button" variant="solid" color="primary" data-action="e9li--ux-toolkit--dialog#close">Send invite</twig:e9li:Button>
+                        </div>
+                    </twig:e9li:Modal>
+                    <twig:e9li:Modal id="demo-modal-danger" title="Delete project" color="danger" size="sm">
+                        <twig:block name="trigger">
+                            <twig:e9li:Button color="danger" data-action="e9li--ux-toolkit--dialog#open">Delete</twig:e9li:Button>
+                        </twig:block>
+                        <p class="text-sm">This removes the project for everyone.</p>
+                    </twig:e9li:Modal>
+                </div>
+            
+                </twig:Example>
+            </section>
+
+            <section id="sheet" class="space-y-3">
+                <twig:Example title="Sheet" code="{{ snippets.sheet }}">
+                <twig:e9li:Sheet id="demo-sheet" title="Filters" placement="right">
+                    <twig:block name="trigger">
+                        <twig:e9li:Button data-action="e9li--ux-toolkit--dialog#open" variant="outline">Open sheet</twig:e9li:Button>
+                    </twig:block>
+                    <twig:e9li:Select id="sheet-status" name="status" label="Status" value="active" :options="[
+                        { value: 'active', label: 'Active' },
+                        { value: 'invited', label: 'Invited' }
+                    ]" />
+                </twig:e9li:Sheet>
+            
+                </twig:Example>
+            </section>
+
+            <section id="dropdown" class="space-y-3">
+                <twig:Example title="Dropdown" code="{{ snippets.dropdown }}">
+                <twig:e9li:Dropdown label="Actions" align="start">
+                    <twig:e9li:DropdownItem icon="pencil">Edit</twig:e9li:DropdownItem>
+                    <twig:e9li:DropdownItem icon="file-copy">Duplicate</twig:e9li:DropdownItem>
+                    <twig:e9li:DropdownItem icon="trash" danger>Delete</twig:e9li:DropdownItem>
+                </twig:e9li:Dropdown>
+            
+                </twig:Example>
+            </section>
+
+            <section id="tabs" class="space-y-3">
+                <twig:Example title="Tabs" code="{{ snippets.tabs }}">
+                <twig:e9li:Tabs active="overview">
+                    <twig:block name="tabs">
+                        <twig:e9li:Tab value="overview" active>Overview</twig:e9li:Tab>
+                        <twig:e9li:Tab value="activity">Activity</twig:e9li:Tab>
+                        <twig:e9li:Tab value="settings" href="{{ path('forms') }}">Forms</twig:e9li:Tab>
+                    </twig:block>
+                    <twig:e9li:TabPanel value="overview"><p class="text-sm">Overview panel.</p></twig:e9li:TabPanel>
+                    <twig:e9li:TabPanel value="activity"><p class="text-sm">Activity panel.</p></twig:e9li:TabPanel>
+                </twig:e9li:Tabs>
+            
+                </twig:Example>
+            </section>
+
+            <section id="breadcrumbs" class="space-y-3">
+                <twig:Example title="Breadcrumbs" code="{{ snippets.breadcrumbs }}">
+                <twig:e9li:Breadcrumbs :items="[
+                    { href: path('showcase'), label: 'Home' },
+                    { href: path('showcase') ~ '#cards', label: 'Components' },
+                    { label: 'Cards' }
+                ]" />
+            
+                </twig:Example>
+            </section>
+
+            <section id="pagination" class="space-y-3">
+                <twig:Example title="Pagination" code="{{ snippets.pagination }}">
+                <twig:e9li:Pagination :page="page" :totalPages="5" route="showcase" />
+            
+                </twig:Example>
+            </section>
+
+            <section id="side-nav" class="max-w-xs space-y-3">
+                <twig:Example title="Side nav" code="{{ snippets.nav }}">
+                <twig:e9li:NavLink href="#buttons" icon="check">Buttons</twig:e9li:NavLink>
+                <twig:e9li:NavGroup label="Settings" icon="folder-settings">
+                    <twig:e9li:NavLink href="{{ path('forms') }}">Forms</twig:e9li:NavLink>
+                    <twig:e9li:NavLink href="{{ path('theme_builder') }}">Theme</twig:e9li:NavLink>
+                </twig:e9li:NavGroup>
+            
+                </twig:Example>
+            </section>
+
+            <section id="table" class="space-y-3">
+                <twig:Example title="Table" code="{{ snippets.table }}">
+                <twig:e9li:Table
+                    :columns="[
+                        { key: 'name', label: 'Name' },
+                        { key: 'role', label: 'Role' },
+                        { key: 'status', label: 'Status' }
+                    ]"
+                    :rows="[
+                        { name: 'Jane Cooper', role: 'Admin', status: 'Active' },
+                        { name: 'Nikolai Brusentsov', role: 'Editor', status: 'Invited' }
+                    ]"
+                />
+            
+                </twig:Example>
+            </section>
+
+            <section id="section-panel" class="max-w-xl space-y-3">
+                <twig:Example title="Section panel" code="{{ snippets.section }}">
+                <twig:e9li:SectionPanel title="Personal information" description="Shown on your profile.">
+                    <twig:e9li:Input id="panel-name" name="panel_name" label="Name" value="Jane Cooper" />
+                </twig:e9li:SectionPanel>
+            
+                </twig:Example>
+            </section>
+
+            <section id="header-layout" class="space-y-3">
+                <twig:Example title="Header" code="{{ snippets.header }}">
+                <twig:e9li:Header title="Team" subtitle="People with access to this workspace." size="sm">
+                    <twig:block name="actions">
+                        <twig:e9li:Button size="sm" icon="plus" variant="solid" color="primary">Invite</twig:e9li:Button>
+                    </twig:block>
+                </twig:e9li:Header>
+            
+                </twig:Example>
+            </section>
+
+            <section id="design-tokens" class="space-y-4">
+                <twig:Example title="Design tokens" code="{{ snippets.tokens }}">
+                {% for name in ['primary', 'success', 'warning', 'danger', 'info', 'neutral'] %}
+                    <div>
+                        <p class="mb-1 text-xs font-medium text-ui-text-muted">{{ name|capitalize }}</p>
+                        <div class="flex overflow-hidden rounded-default">
+                            {% for step in [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950] %}
+                                <div class="h-8 flex-1" style="background: var(--ui-{{ name }}-{{ step }})" title="{{ step }}"></div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                {% endfor %}
+            
+                </twig:Example>
+            </section>
+        </div>
+    </div>
+</div>
+{% endblock %}

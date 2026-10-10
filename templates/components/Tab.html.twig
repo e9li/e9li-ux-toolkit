@@ -1,0 +1,10 @@
+{%- props value, href = null, active = false, icon = null -%}
+{% set body %}
+    {% if icon %}<twig:e9li:Icon name="{{ icon }}" class="size-4 mr-1.5" />{% endif %}
+    {%- block content %}{% endblock -%}
+{% endset %}
+{% if href %}
+    <a href="{{ href }}" class="{{ e9li_tab_class(false) }}">{{ body|raw }}</a>
+{% else %}
+    <button type="button" role="tab" data-e9li--ux-toolkit--tabs-target="tab" data-value="{{ value }}" data-action="e9li--ux-toolkit--tabs#select" aria-selected="{{ active ? 'true' : 'false' }}" class="{{ e9li_tab_class(active) }}">{{ body|raw }}</button>
+{% endif %}

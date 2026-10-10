@@ -1,0 +1,118 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Preview · Acme{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+    <script>
+        window.addEventListener("message", (event) => {
+            if (event.origin !== window.location.origin) return;
+            if (!event.data || event.data.type !== "e9li-theme") return;
+            let style = document.getElementById("theme-vars");
+            if (!style) {
+                style = document.createElement("style");
+                style.id = "theme-vars";
+                document.head.appendChild(style);
+            }
+            style.textContent = event.data.css || "";
+            document.documentElement.classList.toggle("dark", !!event.data.dark);
+        });
+    </script>
+{% endblock %}
+
+{% block body %}
+    <div class="flex h-dvh overflow-hidden bg-ui-bg-page text-ui-text-default">
+        <aside class="hidden w-64 shrink-0 flex-col border-r border-ui-border-muted bg-ui-bg-subtle md:flex">
+            <div class="flex h-14 items-center gap-2 border-b border-ui-border-muted px-4">
+                <span class="flex size-7 items-center justify-center rounded-default bg-ui-primary-500 font-bold text-ui-text-on-solid">A</span>
+                <span class="font-semibold text-ui-text-heading">Acme Inc</span>
+            </div>
+            <div class="flex-1 space-y-5 overflow-y-auto p-3">
+                <div class="space-y-1">
+                    <p class="px-2 text-xs font-medium text-ui-text-subtle">Workspace</p>
+                    <twig:e9li:NavLink href="#" icon="folder">Projects</twig:e9li:NavLink>
+                    <twig:e9li:NavLink href="#" icon="user">Customers</twig:e9li:NavLink>
+                    <twig:e9li:NavLink href="#" icon="file-chart-lines">Reports</twig:e9li:NavLink>
+                </div>
+                <div class="space-y-1">
+                    <p class="px-2 text-xs font-medium text-ui-text-subtle">Account</p>
+                    <twig:e9li:NavGroup label="Settings" icon="folder-settings" open>
+                        <twig:e9li:NavLink href="#" active>Profile</twig:e9li:NavLink>
+                        <twig:e9li:NavLink href="#">Team</twig:e9li:NavLink>
+                    </twig:e9li:NavGroup>
+                </div>
+            </div>
+        </aside>
+
+        <div class="flex min-w-0 flex-1 flex-col">
+            <header class="flex h-14 shrink-0 items-center justify-between gap-4 border-b border-ui-border-muted bg-ui-bg-surface px-6">
+                <div class="flex min-w-0 items-center gap-3">
+                    <h1 class="truncate text-base font-semibold text-ui-text-heading">Profile settings</h1>
+                    <twig:e9li:Badge color="success" variant="pill" size="sm">Pro plan</twig:e9li:Badge>
+                </div>
+                <twig:e9li:Dropdown label="Nikolai" align="end">
+                    <twig:e9li:DropdownItem href="#" icon="user">Your profile</twig:e9li:DropdownItem>
+                    <twig:e9li:DropdownItem href="#" icon="folder-settings">Settings</twig:e9li:DropdownItem>
+                    <twig:e9li:DropdownItem danger icon="x-mark">Sign out</twig:e9li:DropdownItem>
+                </twig:e9li:Dropdown>
+            </header>
+
+            <main class="flex-1 overflow-y-auto">
+                <div class="mx-auto max-w-4xl space-y-6 p-6">
+                    <twig:e9li:Alert color="info" title="Finish your profile" icon="exclamation-circle">
+                        Your profile is 80% complete. Add a photo to finish setting up the account.
+                    </twig:e9li:Alert>
+
+                    <twig:e9li:SectionPanel title="Personal information" description="This is how others will see you.">
+                        <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+                            <twig:e9li:Input id="first-name" name="first_name" label="First name" value="Nikolai" />
+                            <twig:e9li:Input id="patronymic" name="patronymic" label="Patronymic" value="Petrovich" />
+                            <twig:e9li:Input id="last-name" name="last_name" label="Last name" value="Brusentsov" />
+                            <div class="sm:col-span-2">
+                                <twig:e9li:Input id="email" name="email" type="email" label="Email" value="nikolai@acme.ru" iconLeading="email" />
+                            </div>
+                            <twig:e9li:Select id="role" name="role" label="Role" value="admin" :options="[
+                                { value: 'admin', label: 'Admin' },
+                                { value: 'editor', label: 'Editor' },
+                                { value: 'viewer', label: 'Viewer' }
+                            ]" />
+                        </div>
+                        <div class="mt-4">
+                            <twig:e9li:Textarea id="bio" name="bio" label="Bio" rows="3" description="A short description for your profile." value="Designed the Setun, the first balanced-ternary computer, at Moscow State University (1958)." />
+                        </div>
+                    </twig:e9li:SectionPanel>
+
+                    <twig:e9li:SectionPanel title="Preferences">
+                        <div class="space-y-3">
+                            <twig:e9li:Switch id="preference-email" name="preference_email" label="Email notifications" description="Get notified when something happens." checked />
+                            <twig:e9li:Switch id="preference-digest" name="preference_digest" label="Weekly digest" description="A weekly summary of your activity." />
+                        </div>
+                    </twig:e9li:SectionPanel>
+
+                    <twig:e9li:SectionPanel title="Team members">
+                        <twig:e9li:Table
+                            :columns="[
+                                { key: 'name', label: 'Name' },
+                                { key: 'email', label: 'Email' },
+                                { key: 'role', label: 'Role' },
+                                { key: 'status', label: 'Status' }
+                            ]"
+                            :rows="members"
+                        />
+                        <div class="flex justify-end gap-2 pt-5">
+                            <twig:e9li:Button variant="outline" color="muted">Cancel</twig:e9li:Button>
+                            <twig:e9li:Button variant="solid" color="primary" icon="check">Save changes</twig:e9li:Button>
+                        </div>
+                    </twig:e9li:SectionPanel>
+                </div>
+                <footer class="flex items-center justify-between border-t border-ui-border-muted px-6 py-4 text-xs text-ui-text-muted">
+                    <span>© 2026 Acme Inc.</span>
+                    <div class="flex gap-4">
+                        <a href="#" class="hover:text-ui-text-default">Privacy</a>
+                        <a href="#" class="hover:text-ui-text-default">Terms</a>
+                    </div>
+                </footer>
+            </main>
+        </div>
+    </div>
+{% endblock %}

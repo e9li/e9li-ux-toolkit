@@ -1,0 +1,8 @@
+{%- props id = null, name = null, value = '1', checked = false, label = null, description = null, disabled = false -%}
+<label class="inline-flex items-start gap-2 {{ attributes.render('class') }}">
+    <input id="{{ id }}" type="checkbox" name="{{ name }}" value="{{ value }}" class="mt-0.5 size-4 rounded-default border-ui-input-border text-ui-primary-600 focus:ring-1 focus:ring-ui-primary-500/20" {% if checked %}checked{% endif %} {% if disabled %}disabled{% endif %}>
+    <span>
+        {% if label %}<span class="block text-sm font-medium text-ui-text-default">{{ label }}</span>{% endif %}
+        {% if description %}<span class="block pl-0 text-sm text-ui-input-description mt-0.5">{{ description }}</span>{% endif %}
+    </span>
+</label>

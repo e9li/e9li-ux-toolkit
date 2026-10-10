@@ -1,0 +1,16 @@
+{%- props id = 'command-palette', placeholder = null -%}
+<div data-controller="e9li--ux-toolkit--command">
+    {%- block trigger %}{% endblock -%}
+    <dialog id="{{ id }}" data-e9li--ux-toolkit--command-target="dialog" class="e9li-dialog" aria-label="{{ 'command'|trans({}, 'e9li_ux_toolkit') }}">
+        <div class="w-[calc(100vw-2rem)] max-w-lg overflow-hidden rounded-default border border-ui-border-default bg-ui-bg-surface shadow-dropdown">
+            <div class="flex items-center gap-2 border-b border-ui-border-muted px-3">
+                <twig:e9li:Icon name="search" class="size-4 text-ui-text-subtle" />
+                <input data-e9li--ux-toolkit--command-target="input" data-action="input->e9li--ux-toolkit--command#filter keydown->e9li--ux-toolkit--command#keydown" class="min-h-10 w-full bg-transparent text-sm outline-none" placeholder="{{ placeholder|default('search'|trans({}, 'e9li_ux_toolkit')) }}" autocomplete="off">
+            </div>
+            <ul class="max-h-80 overflow-y-auto p-1" role="listbox">
+                {%- block content %}{% endblock -%}
+            </ul>
+            <p data-e9li--ux-toolkit--command-target="empty" hidden class="px-3 py-6 text-center text-sm text-ui-text-muted">{{ 'no_results'|trans({}, 'e9li_ux_toolkit') }}</p>
+        </div>
+    </dialog>
+</div>

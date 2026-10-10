@@ -1,0 +1,7 @@
+{
+    "type": "component",
+    "name": "Breadcrumbs",
+    "copy-files": {
+        "templates/": "templates/"
+    }
+}

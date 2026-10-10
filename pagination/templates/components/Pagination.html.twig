@@ -1,0 +1,22 @@
+{%- props page = 1, totalPages = 1, route = null, routeParams = {} -%}
+{% set prev = page > 1 ? page - 1 : null %}
+{% set next = page < totalPages ? page + 1 : null %}
+<nav class="flex items-center justify-between gap-3 text-sm" aria-label="Pagination" {{ attributes }}>
+    <p class="text-ui-text-muted">{{ 'page_of'|trans({ '%page%': page, '%total%': totalPages }, 'e9li_ux_toolkit') }}</p>
+    <div class="flex gap-2">
+        {% if route %}
+            {% if prev %}
+                <twig:e9li:Button href="{{ path(route, routeParams|merge({ page: prev })) }}" size="sm">{{ 'previous'|trans({}, 'e9li_ux_toolkit') }}</twig:e9li:Button>
+            {% else %}
+                <twig:e9li:Button size="sm" disabled>{{ 'previous'|trans({}, 'e9li_ux_toolkit') }}</twig:e9li:Button>
+            {% endif %}
+            {% if next %}
+                <twig:e9li:Button href="{{ path(route, routeParams|merge({ page: next })) }}" size="sm">{{ 'next'|trans({}, 'e9li_ux_toolkit') }}</twig:e9li:Button>
+            {% else %}
+                <twig:e9li:Button size="sm" disabled>{{ 'next'|trans({}, 'e9li_ux_toolkit') }}</twig:e9li:Button>
+            {% endif %}
+        {% else %}
+            {%- block content %}{% endblock -%}
+        {% endif %}
+    </div>
+</nav>

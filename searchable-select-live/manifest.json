@@ -1,0 +1,7 @@
+{
+    "type": "component",
+    "name": "SearchableSelectLive",
+    "copy-files": {
+        "templates/": "templates/"
+    }
+}

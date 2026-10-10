@@ -1,0 +1,7 @@
+{%- props id = null, name = null, value = null, label = null, errors = [], bare = false -%}
+{% set control %}
+    <input id="{{ id }}" type="tel" name="{{ name }}" value="{{ value }}" inputmode="tel" autocomplete="tel" placeholder="+41 79 000 00 00" data-controller="e9li--ux-toolkit--mask" data-e9li--ux-toolkit--mask-kind-value="phone" data-action="input->e9li--ux-toolkit--mask#format" class="{{ e9li_input_class('md', errors is not empty) }}" {% if errors is not empty %}data-invalid="true"{% endif %}>
+{% endset %}
+{% if bare %}{{ control|raw }}{% else %}
+    <twig:e9li:Field label="{{ label }}" :errors="errors" id="{{ id }}">{{ control|raw }}</twig:e9li:Field>
+{% endif %}

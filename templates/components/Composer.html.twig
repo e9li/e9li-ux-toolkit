@@ -1,0 +1,8 @@
+{%- props name = 'message', value = null, placeholder = null, submit = 'mod-enter' -%}
+<div data-controller="e9li--ux-toolkit--composer" data-e9li--ux-toolkit--composer-submit-value="{{ submit == 'enter' ? 'enter' : 'mod-enter' }}" class="rounded-default border border-ui-input-border bg-ui-input-bg focus-within:border-ui-primary-500 focus-within:ring-1 focus-within:ring-ui-primary-500/20">
+    <textarea name="{{ name }}" rows="2" placeholder="{{ placeholder|default('message'|trans({}, 'e9li_ux_toolkit')) }}" data-e9li--ux-toolkit--composer-target="input" data-action="keydown->e9li--ux-toolkit--composer#keydown" class="block w-full resize-none bg-transparent px-3 py-2 text-base sm:text-sm outline-none">{{ value }}</textarea>
+    <div class="flex items-center justify-between gap-2 px-2 pb-2">
+        <div>{%- block leading %}{% endblock -%}</div>
+        <twig:e9li:Button type="submit" variant="solid" color="primary" size="sm" icon="paper-airplane">{{ 'send'|trans({}, 'e9li_ux_toolkit') }}</twig:e9li:Button>
+    </div>
+</div>

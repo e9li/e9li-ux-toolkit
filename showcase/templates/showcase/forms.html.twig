@@ -1,0 +1,26 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Forms · e9li UX{% endblock %}
+
+{% block body %}
+    <div data-controller="e9li--ux-toolkit--dark-mode" class="min-h-dvh">
+        {% include 'showcase/_topbar.html.twig' %}
+        <main class="mx-auto max-w-xl space-y-6 px-4 py-8">
+            <twig:e9li:Header title="Symfony form" subtitle="The e9li form theme, custom types, and a searchable choice.">
+                <twig:block name="actions">
+                    <twig:e9li:Button href="{{ path('showcase') }}" variant="ghost">Showcase</twig:e9li:Button>
+                </twig:block>
+            </twig:e9li:Header>
+
+            {% if saved %}
+                <twig:e9li:Alert color="success" title="Saved" icon="check">
+                    {{ saved.name }} is stored for this request only.
+                </twig:e9li:Alert>
+            {% endif %}
+
+            {{ form_start(form, { attr: { class: 'space-y-4', novalidate: 'novalidate' } }) }}
+            {{ form_widget(form) }}
+            {{ form_end(form) }}
+        </main>
+    </div>
+{% endblock %}

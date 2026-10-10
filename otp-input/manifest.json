@@ -1,0 +1,7 @@
+{
+    "type": "component",
+    "name": "OtpInput",
+    "copy-files": {
+        "templates/": "templates/"
+    }
+}

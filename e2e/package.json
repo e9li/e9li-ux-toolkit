@@ -1,0 +1,15 @@
+{
+  "name": "e9li-ux-toolkit-e2e",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "file:../../../../../tmp/pw-tgz/test.tgz"
+  },
+  "dependencies": {
+    "playwright": "file:../../../../../tmp/pw-tgz/playwright.tgz",
+    "playwright-core": "file:../../../../../tmp/pw-tgz/core.tgz"
+  }
+}

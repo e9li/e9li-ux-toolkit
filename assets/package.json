@@ -1,0 +1,39 @@
+{
+    "name": "@e9li/ux-toolkit",
+    "description": "Stimulus controllers for the e9li UX toolkit.",
+    "license": "MIT",
+    "version": "0.1.0",
+    "type": "module",
+    "symfony": {
+        "controllers": {
+            "clipboard": { "main": "controllers/clipboard_controller.js", "fetch": "lazy", "enabled": true },
+            "color-picker": { "main": "controllers/color_picker_controller.js", "fetch": "lazy", "enabled": true },
+            "command": { "main": "controllers/command_controller.js", "fetch": "eager", "enabled": true },
+            "composer": { "main": "controllers/composer_controller.js", "fetch": "lazy", "enabled": true },
+            "dark-mode": { "main": "controllers/dark_mode_controller.js", "fetch": "lazy", "enabled": true },
+            "datepicker": { "main": "controllers/datepicker_controller.js", "fetch": "lazy", "enabled": true },
+            "dialog": { "main": "controllers/dialog_controller.js", "fetch": "lazy", "enabled": true },
+            "dismiss": { "main": "controllers/dismiss_controller.js", "fetch": "lazy", "enabled": true },
+            "file-upload": { "main": "controllers/file_upload_controller.js", "fetch": "lazy", "enabled": true },
+            "kanban": { "main": "controllers/kanban_controller.js", "fetch": "lazy", "enabled": true },
+            "mask": { "main": "controllers/mask_controller.js", "fetch": "lazy", "enabled": true },
+            "nav-group": { "main": "controllers/nav_group_controller.js", "fetch": "lazy", "enabled": true },
+            "otp": { "main": "controllers/otp_controller.js", "fetch": "lazy", "enabled": true },
+            "popover": { "main": "controllers/popover_controller.js", "fetch": "lazy", "enabled": true },
+            "rich-text": { "main": "controllers/rich_text_controller.js", "fetch": "lazy", "enabled": true },
+            "searchable-select": { "main": "controllers/searchable_select_controller.js", "fetch": "lazy", "enabled": true },
+            "tabs": { "main": "controllers/tabs_controller.js", "fetch": "lazy", "enabled": true },
+            "tag-input": { "main": "controllers/tag_input_controller.js", "fetch": "lazy", "enabled": true },
+            "theme-builder": { "main": "controllers/theme_builder_controller.js", "fetch": "lazy", "enabled": true },
+            "theme-preview": { "main": "controllers/theme_preview_controller.js", "fetch": "lazy", "enabled": true },
+            "timepicker": { "main": "controllers/timepicker_controller.js", "fetch": "lazy", "enabled": true },
+            "tooltip": { "main": "controllers/tooltip_controller.js", "fetch": "lazy", "enabled": true }
+        },
+        "importmap": {
+            "@hotwired/stimulus": "^3.2.0"
+        }
+    },
+    "peerDependencies": {
+        "@hotwired/stimulus": "^3.2.0"
+    }
+}

@@ -1,0 +1,13 @@
+{%- props href = null, icon = null, keywords = '', kbd = null -%}
+{% set body %}
+    {% if icon %}<twig:e9li:Icon name="{{ icon }}" class="size-4 shrink-0" />{% endif %}
+    <span class="flex-1 text-left">{%- block content %}{% endblock -%}</span>
+    {% if kbd %}<kbd class="text-xs text-ui-text-subtle">{{ kbd }}</kbd>{% endif %}
+{% endset %}
+<li>
+    {% if href %}
+        <a href="{{ href }}" data-e9li--ux-toolkit--command-target="item" data-keywords="{{ keywords }}" data-active="false" class="flex h-8 w-full items-center gap-2 rounded-default px-2 text-sm text-ui-text-default hover:bg-ui-neutral-200 data-[active=true]:bg-ui-bg-selected" role="option">{{ body|raw }}</a>
+    {% else %}
+        <button type="button" data-e9li--ux-toolkit--command-target="item" data-keywords="{{ keywords }}" data-active="false" class="flex h-8 w-full items-center gap-2 rounded-default px-2 text-sm text-ui-text-default hover:bg-ui-neutral-200 data-[active=true]:bg-ui-bg-selected" role="option">{{ body|raw }}</button>
+    {% endif %}
+</li>

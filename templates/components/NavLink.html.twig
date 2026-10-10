@@ -1,0 +1,5 @@
+{%- props href, active = false, icon = null -%}
+<a href="{{ href }}" class="flex min-h-7 items-center gap-2 rounded-default px-2 text-sm {{ active ? 'bg-ui-nav-item-bg-active text-ui-nav-item-text-active font-medium' : 'text-ui-nav-item-text hover:bg-ui-nav-item-bg-hover' }}" {% if active %}aria-current="page"{% endif %}>
+    {% if icon %}<twig:e9li:Icon name="{{ icon }}" class="size-5" />{% endif %}
+    {%- block content %}{% endblock -%}
+</a>

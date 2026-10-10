@@ -1,0 +1,11 @@
+{%- props id = null, name = null, value = '', label = null, placeholder = null, bare = false -%}
+{% set control %}
+    <div data-controller="e9li--ux-toolkit--tag-input" class="{{ e9li_input_class('md', false, 'flex min-h-8 flex-wrap items-center gap-1') }}">
+        <span data-e9li--ux-toolkit--tag-input-target="list" class="contents"></span>
+        <input id="{{ id }}" type="text" class="h-5 min-w-24 flex-1 bg-transparent text-sm outline-none" placeholder="{{ placeholder }}" data-e9li--ux-toolkit--tag-input-target="input" data-action="keydown->e9li--ux-toolkit--tag-input#keydown">
+        <input type="hidden" name="{{ name }}" value="{{ value }}" data-e9li--ux-toolkit--tag-input-target="hidden">
+    </div>
+{% endset %}
+{% if bare %}{{ control|raw }}{% else %}
+    <twig:e9li:Field label="{{ label }}" id="{{ id }}">{{ control|raw }}</twig:e9li:Field>
+{% endif %}

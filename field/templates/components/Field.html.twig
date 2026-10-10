@@ -1,0 +1,15 @@
+{%- props label = null, hideLabel = false, description = null, errors = [], required = false, id = null -%}
+<div class="flex flex-col {{ attributes.render('class') }}">
+    {% if label %}
+        <label for="{{ id }}" class="{{ hideLabel ? 'sr-only' : 'block text-sm font-medium text-ui-input-label mb-1' }}">
+            {{ label }}{% if required %}<span class="text-ui-error-text ml-0.5" aria-hidden="true">*</span>{% endif %}
+        </label>
+    {% endif %}
+    {%- block content %}{% endblock -%}
+    {% if description %}<p class="mt-0.5 text-sm text-ui-input-description">{{ description }}</p>{% endif %}
+    {% if errors is not empty %}
+        <p class="mt-0.5 flex flex-col gap-0.5 text-ui-error-text text-sm" role="alert">
+            {% for error in errors %}<span>{{ error.message is defined ? error.message : error }}</span>{% endfor %}
+        </p>
+    {% endif %}
+</div>

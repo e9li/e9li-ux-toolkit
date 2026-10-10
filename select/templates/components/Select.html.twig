@@ -1,0 +1,18 @@
+{%- props id = null, name = null, options = [], value = null, label = null, description = null, errors = [], required = false, placeholder = null, bare = false, size = 'md' -%}
+{% set height = size == 'sm' ? 'h-7' : (size == 'lg' ? 'h-9' : 'h-8') %}
+{% set control %}
+    <span class="relative block">
+        <select id="{{ id }}" name="{{ name }}" class="{{ e9li_input_class(size, errors is not empty, height ~ ' appearance-none pr-9') }}" {% if required %}required{% endif %} {% if errors is not empty %}data-invalid="true"{% endif %} {{ attributes }}>
+            {% if placeholder %}<option value="">{{ placeholder }}</option>{% endif %}
+            {% for option in options %}
+                <option value="{{ option.value }}" {% if value == option.value %}selected{% endif %}>{{ option.label }}</option>
+            {% endfor %}
+        </select>
+        <span class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3 text-ui-input-icon">
+            <twig:e9li:Icon name="chevron-down" class="size-4" />
+        </span>
+    </span>
+{% endset %}
+{% if bare %}{{ control|raw }}{% else %}
+    <twig:e9li:Field label="{{ label }}" description="{{ description }}" :errors="errors" :required="required" id="{{ id }}">{{ control|raw }}</twig:e9li:Field>
+{% endif %}

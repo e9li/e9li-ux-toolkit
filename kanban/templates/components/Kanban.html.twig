@@ -1,0 +1,22 @@
+<div {{ attributes }} data-action="e9li-kanban-move->live#action" data-live-action-param="move">
+    <div data-controller="e9li--ux-toolkit--kanban" class="flex gap-4 overflow-x-auto pb-2">
+        {% for column in columns %}
+            <section class="flex w-72 shrink-0 flex-col rounded-default border border-ui-border-muted bg-ui-bg-subtle" data-e9li--ux-toolkit--kanban-target="column" data-column="{{ column.id }}" data-action="dragover->e9li--ux-toolkit--kanban#dragover dragleave->e9li--ux-toolkit--kanban#dragleave drop->e9li--ux-toolkit--kanban#drop">
+                <header class="flex items-center justify-between gap-2 px-3 py-2">
+                    <h3 class="text-sm font-semibold text-ui-text-heading">{{ column.title }}</h3>
+                    <span class="text-xs text-ui-text-muted">{{ column.cards|length }}</span>
+                </header>
+                <div data-kanban-list class="flex min-h-24 flex-1 flex-col gap-2 px-2 pb-2">
+                    {% for card in column.cards %}
+                        <article draggable="true" data-kanban-card data-id="{{ card.id }}" data-e9li--ux-toolkit--kanban-target="card" data-action="dragstart->e9li--ux-toolkit--kanban#dragstart" class="cursor-grab rounded-default border border-ui-border-default bg-ui-bg-surface p-3 shadow-elevated">
+                            <p class="text-sm font-medium text-ui-text-heading">{{ card.title }}</p>
+                            {% if card.body is defined and card.body %}
+                                <p class="mt-1 text-sm text-ui-text-muted">{{ card.body }}</p>
+                            {% endif %}
+                        </article>
+                    {% endfor %}
+                </div>
+            </section>
+        {% endfor %}
+    </div>
+</div>

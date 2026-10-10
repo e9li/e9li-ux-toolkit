@@ -1,0 +1,6 @@
+{%- props title, description = null -%}
+<section class="border-b border-ui-border-muted pb-6 {{ attributes.render('class') }}">
+    <h2 class="text-sm font-semibold text-ui-text-heading">{{ title }}</h2>
+    {% if description %}<p class="mt-0.5 text-sm text-ui-text-muted">{{ description }}</p>{% endif %}
+    <div class="mt-4">{%- block content %}{% endblock -%}</div>
+</section>

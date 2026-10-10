@@ -1,0 +1,7 @@
+{
+    "type": "component",
+    "name": "ButtonGroup",
+    "copy-files": {
+        "templates/": "templates/"
+    }
+}

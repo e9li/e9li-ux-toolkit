@@ -1,0 +1,7 @@
+{%- props size = null -%}
+<div data-e9li-card-header {% if size %}data-size="{{ size }}"{% endif %} class="grid items-center grid-cols-[minmax(0,1fr)_auto] {{ attributes.render('class') }}" {{ attributes.without('class') }}>
+    <div class="min-w-0">{%- block content %}{% endblock -%}</div>
+    {% if block('actions') is defined %}
+        <div data-e9li-card-actions>{% block actions %}{% endblock %}</div>
+    {% endif %}
+</div>

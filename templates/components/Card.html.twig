@@ -1,0 +1,5 @@
+{%- props variant = 'default', size = 'md', body = 'seamless', divider = 'full' -%}
+{% set bg = { default: 'bg-ui-bg-surface', muted: 'bg-ui-bg-subtle', soft: 'bg-ui-bg-page', outline: 'bg-transparent', filled: 'bg-ui-bg-subtle' } %}
+<section class="e9li-card {{ bg[variant]|default(bg.default) }} {{ attributes.render('class') }}" data-variant="{{ variant }}" data-size="{{ size }}" data-body="{{ body }}" data-divider="{{ divider }}" {{ attributes.without('class') }}>
+    {%- block content %}{% endblock -%}
+</section>

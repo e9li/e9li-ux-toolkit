@@ -1,0 +1,25 @@
+{%- props id = null, name = null, options = [], value = null, label = null, placeholder = null, errors = [], bare = false -%}
+{% set selected = options|filter(o => o.value == value)|first %}
+{% set control %}
+    <div data-controller="e9li--ux-toolkit--searchable-select" data-e9li--ux-toolkit--searchable-select-placeholder-value="{{ placeholder|default('search'|trans({}, 'e9li_ux_toolkit')) }}">
+        <input type="hidden" name="{{ name }}" value="{{ value }}" data-search-value>
+        <button type="button" id="{{ id }}" class="{{ e9li_input_class('md', errors is not empty, 'relative h-8 pr-9 text-left') }}" data-action="e9li--ux-toolkit--searchable-select#toggle" {% if errors is not empty %}data-invalid="true"{% endif %}>
+            <span class="block truncate" data-e9li--ux-toolkit--searchable-select-target="label">{{ selected.label|default(placeholder|default('search'|trans({}, 'e9li_ux_toolkit'))) }}</span>
+            <span class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3 text-ui-input-icon">
+                <twig:e9li:Icon name="chevron-down" class="size-4" />
+            </span>
+        </button>
+        <div popover data-e9li-popover data-e9li--ux-toolkit--searchable-select-target="panel" class="z-ui-dropdown w-72 p-2">
+            <input type="search" class="{{ e9li_input_class('sm') }}" placeholder="{{ placeholder|default('search'|trans({}, 'e9li_ux_toolkit')) }}" data-e9li--ux-toolkit--searchable-select-target="input" data-action="input->e9li--ux-toolkit--searchable-select#filter">
+            <ul class="mt-1 max-h-60 overflow-y-auto" role="listbox">
+                {% for option in options %}
+                    <li><button type="button" class="flex min-h-8 w-full items-center rounded-default px-2 text-left text-sm hover:bg-ui-bg-hover" data-e9li--ux-toolkit--searchable-select-target="option" data-value="{{ option.value }}" data-label="{{ option.label }}" data-action="e9li--ux-toolkit--searchable-select#choose">{{ option.label }}</button></li>
+                {% endfor %}
+            </ul>
+            <p data-e9li--ux-toolkit--searchable-select-target="empty" hidden class="px-2 py-3 text-sm text-ui-text-muted">{{ 'no_results'|trans({}, 'e9li_ux_toolkit') }}</p>
+        </div>
+    </div>
+{% endset %}
+{% if bare %}{{ control|raw }}{% else %}
+    <twig:e9li:Field label="{{ label }}" :errors="errors" id="{{ id }}">{{ control|raw }}</twig:e9li:Field>
+{% endif %}

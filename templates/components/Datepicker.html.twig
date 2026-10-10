@@ -1,0 +1,18 @@
+{%- props id = null, name = null, value = null, label = null, description = null, errors = [], required = false, locale = null, bare = false -%}
+{% set control %}
+    <div data-controller="e9li--ux-toolkit--datepicker" data-e9li--ux-toolkit--datepicker-locale-value="{{ locale|default(app.request.locale|default('en')) }}">
+        <div class="relative">
+            <input id="{{ id }}" type="text" name="{{ name }}" value="{{ value }}" inputmode="numeric" autocomplete="off" placeholder="YYYY-MM-DD" data-e9li--ux-toolkit--datepicker-target="input" class="{{ e9li_input_class('md', errors is not empty, 'h-8 pr-9') }}" {% if required %}required{% endif %} {% if errors is not empty %}data-invalid="true"{% endif %}>
+            <button type="button" class="absolute inset-y-0 right-0 flex items-center px-2 text-ui-input-icon" data-action="e9li--ux-toolkit--datepicker#toggle" aria-label="{{ 'choose_date'|trans({}, 'e9li_ux_toolkit') }}">
+                <twig:e9li:Icon name="calendar" class="size-4.5" />
+            </button>
+        </div>
+        <div popover data-e9li-popover data-e9li--ux-toolkit--datepicker-target="panel" class="z-ui-dropdown w-72 p-3">
+            <div data-e9li--ux-toolkit--datepicker-target="grid" data-calendar-grid></div>
+            <button type="button" class="mt-2 text-sm text-ui-text-muted hover:text-ui-text-default" data-action="e9li--ux-toolkit--datepicker#clear">{{ 'clear'|trans({}, 'e9li_ux_toolkit') }}</button>
+        </div>
+    </div>
+{% endset %}
+{% if bare %}{{ control|raw }}{% else %}
+    <twig:e9li:Field label="{{ label }}" description="{{ description }}" :errors="errors" :required="required" id="{{ id }}">{{ control|raw }}</twig:e9li:Field>
+{% endif %}

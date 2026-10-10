@@ -1,0 +1,7 @@
+{
+    "type": "component",
+    "name": "Timepicker",
+    "copy-files": {
+        "templates/": "templates/"
+    }
+}

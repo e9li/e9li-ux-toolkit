@@ -1,0 +1,11 @@
+@import "tailwindcss";
+@import "../../vendor/e9li/ux-toolkit/assets/styles/e9li-ux.css";
+
+@source "../../templates";
+@source "../../src";
+@source "../../vendor/e9li/ux-toolkit/templates";
+@source "../../vendor/e9li/ux-toolkit/assets";
+
+#showcase-sections h2 {
+    scroll-margin-top: 5rem;
+}

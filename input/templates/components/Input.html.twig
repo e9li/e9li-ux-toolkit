@@ -1,0 +1,11 @@
+{%- props id = null, name = null, value = null, type = 'text', label = null, hideLabel = false, description = null, errors = [], required = false, placeholder = null, disabled = false, readonly = false, size = 'md', bare = false, iconLeading = null, iconTrailing = null -%}
+{% set control %}
+    <span class="relative block">
+        {% if iconLeading %}<span class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-2 text-ui-input-icon"><twig:e9li:Icon name="{{ iconLeading }}" class="{{ size == 'sm' ? 'size-4' : 'size-4.5' }}" /></span>{% endif %}
+        <input id="{{ id }}" name="{{ name }}" type="{{ type }}" value="{{ value }}" placeholder="{{ placeholder }}" {% if required %}required aria-required="true"{% endif %} {% if disabled %}disabled{% endif %} {% if readonly %}readonly{% endif %} {% if errors is not empty %}data-invalid="true" aria-invalid="true"{% endif %} class="{{ e9li_input_class(size, errors is not empty, iconLeading ? 'pl-8' : null) }} {{ iconTrailing ? 'pr-8' : '' }}" {{ attributes }}>
+        {% if iconTrailing %}<span class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-2 text-ui-input-icon"><twig:e9li:Icon name="{{ iconTrailing }}" class="{{ size == 'sm' ? 'size-4' : 'size-4.5' }}" /></span>{% endif %}
+    </span>
+{% endset %}
+{% if bare %}{{ control|raw }}{% else %}
+    <twig:e9li:Field label="{{ label }}" :hideLabel="hideLabel" description="{{ description }}" :errors="errors" :required="required" id="{{ id }}">{{ control|raw }}</twig:e9li:Field>
+{% endif %}

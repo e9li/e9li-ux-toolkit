@@ -1,0 +1,104 @@
+{
+    "controllers": {
+        "@e9li/ux-toolkit": {
+            "clipboard": {
+                "enabled": true,
+                "fetch": "lazy"
+            },
+            "color-picker": {
+                "enabled": true,
+                "fetch": "lazy"
+            },
+            "command": {
+                "enabled": true,
+                "fetch": "eager"
+            },
+            "composer": {
+                "enabled": true,
+                "fetch": "lazy"
+            },
+            "dark-mode": {
+                "enabled": true,
+                "fetch": "lazy"
+            },
+            "datepicker": {
+                "enabled": true,
+                "fetch": "lazy"
+            },
+            "dialog": {
+                "enabled": true,
+                "fetch": "lazy"
+            },
+            "dismiss": {
+                "enabled": true,
+                "fetch": "lazy"
+            },
+            "file-upload": {
+                "enabled": true,
+                "fetch": "lazy"
+            },
+            "kanban": {
+                "enabled": true,
+                "fetch": "lazy"
+            },
+            "mask": {
+                "enabled": true,
+                "fetch": "lazy"
+            },
+            "nav-group": {
+                "enabled": true,
+                "fetch": "lazy"
+            },
+            "otp": {
+                "enabled": true,
+                "fetch": "lazy"
+            },
+            "popover": {
+                "enabled": true,
+                "fetch": "lazy"
+            },
+            "rich-text": {
+                "enabled": true,
+                "fetch": "lazy"
+            },
+            "searchable-select": {
+                "enabled": true,
+                "fetch": "lazy"
+            },
+            "tabs": {
+                "enabled": true,
+                "fetch": "lazy"
+            },
+            "tag-input": {
+                "enabled": true,
+                "fetch": "lazy"
+            },
+            "theme-builder": {
+                "enabled": true,
+                "fetch": "lazy"
+            },
+            "theme-preview": {
+                "enabled": true,
+                "fetch": "lazy"
+            },
+            "timepicker": {
+                "enabled": true,
+                "fetch": "lazy"
+            },
+            "tooltip": {
+                "enabled": true,
+                "fetch": "lazy"
+            }
+        },
+        "@symfony/ux-live-component": {
+            "live": {
+                "enabled": true,
+                "fetch": "eager",
+                "autoimport": {
+                    "@symfony/ux-live-component/dist/live.min.css": true
+                }
+            }
+        }
+    },
+    "entrypoints": []
+}

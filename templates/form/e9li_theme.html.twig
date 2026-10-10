@@ -1,0 +1,143 @@
+{% use 'form_div_layout.html.twig' %}
+
+{%- block form_row -%}
+    {%- set row_errors = [] -%}
+    {%- for error in errors -%}
+        {%- set row_errors = row_errors|merge([error.message]) -%}
+    {%- endfor -%}
+    {#- label stays null until render; form_label is suppressed, so humanize here. -#}
+    {%- set row_label = label -%}
+    {%- if row_label is not same as(false) and row_label is empty -%}
+        {%- if label_format is not empty -%}
+            {%- set row_label = label_format|replace({'%name%': name, '%id%': id}) -%}
+        {%- else -%}
+            {%- set row_label = name|humanize -%}
+        {%- endif -%}
+    {%- endif -%}
+    {%- if row_label is not same as(false) and translation_domain is not same as(false) -%}
+        {%- set row_label = row_label|trans(label_translation_parameters, translation_domain) -%}
+    {%- endif -%}
+    <twig:e9li:Field
+        label="{{ row_label is same as(false) ? null : row_label }}"
+        :hideLabel="label is same as(false)"
+        description="{{ help }}"
+        :errors="row_errors"
+        :required="required"
+        id="{{ id }}"
+        class="{{ row_attr.class|default('') }}"
+    >
+        {{- form_widget(form) -}}
+    </twig:e9li:Field>
+{%- endblock form_row -%}
+
+{%- block button_row -%}
+    {{- form_widget(form) -}}
+{%- endblock button_row -%}
+
+{%- block submit_row -%}
+    {{- form_widget(form) -}}
+{%- endblock submit_row -%}
+
+{%- block submit_widget -%}
+    <twig:e9li:Button type="submit" variant="solid" color="primary">{{ label }}</twig:e9li:Button>
+{%- endblock submit_widget -%}
+
+{%- block form_label -%}{%- endblock -%}
+{%- block form_errors -%}{%- endblock -%}
+{%- block form_help -%}{%- endblock -%}
+
+{%- block checkbox_row -%}
+    <div class="{{ row_attr.class|default('') }}">
+        {{- form_widget(form) -}}
+        {%- for error in form.vars.errors -%}
+            <p class="mt-0.5 text-sm text-ui-error-text" role="alert">{{ error.message }}</p>
+        {%- endfor -%}
+    </div>
+{%- endblock checkbox_row -%}
+
+{%- block checkbox_widget -%}
+    <twig:e9li:Checkbox id="{{ id }}" name="{{ full_name }}" value="{{ value }}" :checked="checked" label="{{ label }}" :disabled="disabled" />
+{%- endblock checkbox_widget -%}
+
+{%- block form_widget_simple -%}
+    {%- set invalid = errors|length > 0 -%}
+    {%- set attr = attr|merge({ class: (attr.class|default('') ~ ' ' ~ e9li_input_class('md', invalid))|trim }) -%}
+    {%- if invalid -%}
+        {%- set attr = attr|merge({ 'data-invalid': 'true', 'aria-invalid': 'true' }) -%}
+    {%- endif -%}
+    {%- set type = type|default('text') -%}
+    {%- if type == 'hidden' -%}
+        <input type="hidden" {{ block('widget_attributes') }} {% if value is not empty %}value="{{ value }}"{% endif %}>
+    {%- else -%}
+        <input type="{{ type }}" {{ block('widget_attributes') }} {% if value is not empty %}value="{{ value }}"{% endif %}>
+    {%- endif -%}
+{%- endblock form_widget_simple -%}
+
+{%- block textarea_widget -%}
+    {%- set invalid = errors|length > 0 -%}
+    {%- set attr = attr|merge({ class: (attr.class|default('') ~ ' ' ~ e9li_input_class('md', invalid, 'py-2'))|trim }) -%}
+    {%- if invalid -%}
+        {%- set attr = attr|merge({ 'data-invalid': 'true', 'aria-invalid': 'true' }) -%}
+    {%- endif -%}
+    <textarea {{ block('widget_attributes') }}>{{ value }}</textarea>
+{%- endblock textarea_widget -%}
+
+{%- block choice_widget_collapsed -%}
+    {%- if e9li_searchable|default(false) -%}
+        {%- set options = [] -%}
+        {%- for choice in choices -%}
+            {%- set options = options|merge([{ value: choice.value, label: choice.label }]) -%}
+        {%- endfor -%}
+        {%- set selected = value is iterable ? value|first : value -%}
+        <twig:e9li:SearchableSelect bare id="{{ id }}" name="{{ full_name }}" :options="options" value="{{ selected }}" :errors="errors|length ? ['invalid'] : []" />
+    {%- else -%}
+        {%- set invalid = errors|length > 0 -%}
+        {%- set attr = attr|merge({ class: (attr.class|default('') ~ ' ' ~ e9li_input_class('md', invalid))|trim }) -%}
+        {%- if invalid -%}
+            {%- set attr = attr|merge({ 'data-invalid': 'true', 'aria-invalid': 'true' }) -%}
+        {%- endif -%}
+        <select {{ block('widget_attributes') }}{% if multiple %} multiple{% endif %}>
+            {%- if placeholder is not none and placeholder is not same as(false) -%}
+                <option value=""{% if required and value is empty %} selected{% endif %}>{{ placeholder != '' ? (translation_domain is same as(false) ? placeholder : placeholder|trans({}, translation_domain)) }}</option>
+            {%- endif -%}
+            {%- if preferred_choices|length > 0 -%}
+                {%- set options = preferred_choices -%}
+                {{- block('choice_widget_options') -}}
+            {%- endif -%}
+            {%- set options = choices -%}
+            {{- block('choice_widget_options') -}}
+        </select>
+    {%- endif -%}
+{%- endblock choice_widget_collapsed -%}
+
+{%- block file_widget -%}
+    <twig:e9li:FileUpload id="{{ id }}" name="{{ full_name }}" :multiple="attr.multiple|default(false) ? true : false" accept="{{ attr.accept|default(null) }}" />
+{%- endblock file_widget -%}
+
+{%- block e9li_phone_widget -%}
+    <twig:e9li:PhoneInput bare id="{{ id }}" name="{{ full_name }}" value="{{ value }}" :errors="errors|length ? ['invalid'] : []" />
+{%- endblock -%}
+
+{%- block e9li_money_widget -%}
+    <twig:e9li:MoneyInput bare id="{{ id }}" name="{{ full_name }}" value="{{ value }}" currency="{{ currency|default('CHF') }}" :errors="errors|length ? ['invalid'] : []" />
+{%- endblock -%}
+
+{%- block e9li_otp_widget -%}
+    <twig:e9li:OtpInput bare id="{{ id }}" name="{{ full_name }}" />
+{%- endblock -%}
+
+{%- block e9li_date_widget -%}
+    <twig:e9li:Datepicker bare id="{{ id }}" name="{{ full_name }}" value="{{ value }}" :errors="errors|length ? ['invalid'] : []" />
+{%- endblock -%}
+
+{%- block e9li_time_widget -%}
+    <twig:e9li:Timepicker bare id="{{ id }}" name="{{ full_name }}" value="{{ value }}" :errors="errors|length ? ['invalid'] : []" />
+{%- endblock -%}
+
+{%- block e9li_color_widget -%}
+    <twig:e9li:ColorPicker bare id="{{ id }}" name="{{ full_name }}" value="{{ value|default('#3b82f6') }}" />
+{%- endblock -%}
+
+{%- block e9li_richtext_widget -%}
+    <twig:e9li:RichText bare id="{{ id }}" name="{{ full_name }}" value="{{ value }}" />
+{%- endblock -%}
