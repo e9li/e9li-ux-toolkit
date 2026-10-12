@@ -78,7 +78,7 @@ test.describe('showcase', () => {
     const center = await box(group.getByRole('button', { name: 'Center' }));
     expect(Math.abs(center.x - (left.x + left.width))).toBeLessThanOrEqual(2);
 
-    await expect(section(page, 'badges').getByText('Outline')).toBeVisible();
+    await expect(section(page, 'badges').getByText('Outline', { exact: true })).toBeVisible();
     await expect(section(page, 'avatars').getByText('JC')).toBeVisible();
     const avatar = section(page, 'avatars').getByText('JC');
     const circular = await avatar.evaluate((el) => parseFloat(getComputedStyle(el).borderRadius) >= el.offsetWidth / 2);
@@ -159,9 +159,10 @@ test.describe('showcase', () => {
 
     await expect(inputs.getByText('https://')).toBeVisible();
     await inputs.locator('#demo-url').fill('e9li.com');
-    await expect(inputs.getByRole('button', { name: 'Copy' })).toBeVisible();
-    await inputs.getByRole('button', { name: 'Copy' }).click();
-    await expect(inputs.getByRole('button', { name: 'Copied' })).toBeVisible();
+    const credential = section(page, 'form-inputs').locator('[data-controller="e9li--ux-toolkit--clipboard"]');
+    await expect(credential.getByRole('button', { name: 'Copy' })).toBeVisible();
+    await credential.getByRole('button', { name: 'Copy' }).click();
+    await expect(credential.getByRole('button', { name: 'Copied' })).toBeVisible();
     expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('sk_live_51e9li');
 
     await section(page, 'select').getByLabel('Role').selectOption('editor');
@@ -335,6 +336,16 @@ test.describe('showcase', () => {
     await expect(swatch).toBeVisible();
     const swatchBg = await swatch.evaluate((el) => getComputedStyle(el).backgroundColor);
     expect(swatchBg).not.toBe('rgba(0, 0, 0, 0)');
+
+    // Every shipped token is listed with its computed value.
+    const tokenCells = section(page, 'design-tokens').locator('[data-token-value]');
+    expect(await tokenCells.count()).toBe(73);
+    await expect(section(page, 'design-tokens')).toContainText('--ui-bg-page');
+    await expect(section(page, 'design-tokens')).toContainText('--ui-input-border');
+    await expect(section(page, 'design-tokens')).toContainText('--ui-radius-default');
+    await expect(section(page, 'design-tokens')).toContainText('--ui-z-tooltip');
+    const bgPageValue = await section(page, 'design-tokens').locator('[data-token-value="--ui-bg-page"]').textContent();
+    expect(bgPageValue).toContain('oklch');
 
     await connected(page.locator('[data-controller="e9li--ux-toolkit--dark-mode"]'));
     await page.getByRole('button', { name: 'Toggle dark mode' }).click();

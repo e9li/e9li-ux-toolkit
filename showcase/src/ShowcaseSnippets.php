@@ -79,6 +79,8 @@ TWIG,
 TWIG,
             "checks" => <<<'TWIG'
 <twig:e9li:Checkbox id="terms" name="terms" label="Accept terms" />
+<twig:e9li:Checkbox id="select-all" name="select_all" label="Select all" indeterminate />
+<twig:e9li:Radio name="plan" label="Plan" value="pro" :options="[{ value: 'free', label: 'Free' }, { value: 'pro', label: 'Pro' }]" />
 <twig:e9li:Switch id="feature" name="feature" label="Enable feature" checked />
 TWIG,
             "composer" => <<<'TWIG'
@@ -160,7 +162,10 @@ TWIG,
 </twig:e9li:Header>
 TWIG,
             "tokens" => <<<'TWIG'
+{# Every design token is a CSS custom property. #}
 <div style="background: var(--ui-primary-600)"></div>
+<p class="text-ui-text-muted">Secondary text</p>
+<span style="border-radius: var(--ui-radius-default)">Rounded</span>
 TWIG,
         ];
     }

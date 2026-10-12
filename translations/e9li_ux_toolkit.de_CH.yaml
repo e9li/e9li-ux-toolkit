@@ -14,3 +14,6 @@ send: Senden
 drop_files: Dateien ablegen oder klicken
 copy: Kopieren
 command: Befehle
+choose_color: Farbe wählen
+add_tag: Tag hinzufügen
+digit: Ziffer

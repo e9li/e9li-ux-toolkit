@@ -2,8 +2,9 @@ import { Controller } from "@hotwired/stimulus";
 
 export default class extends Controller {
     static targets = ["input", "hidden", "list"];
+    static values = { separator: { type: String, default: "," } };
 
-    connect() { this.tags = (this.hiddenTarget.value || "").split(",").map((tag) => tag.trim()).filter(Boolean); this.render(); }
+    connect() { this.tags = (this.hiddenTarget.value || "").split(this.separatorValue).map((tag) => tag.trim()).filter(Boolean); this.render(); }
 
     keydown(event) {
         if (event.key !== "Enter" && event.key !== ",") return;
@@ -28,7 +29,7 @@ export default class extends Controller {
     }
 
     render() {
-        this.hiddenTarget.value = this.tags.join(",");
+        this.hiddenTarget.value = this.tags.join(this.separatorValue);
         const escape = (value) => value.replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
         this.listTarget.innerHTML = this.tags.map((tag) => {
             const safe = escape(tag);

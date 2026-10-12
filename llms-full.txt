@@ -1,0 +1,232 @@
+# e9li UX Toolkit — full reference
+
+Symfony 8 design system. Package `e9li/ux-toolkit`, version 0.2.0. PHP >= 8.4,
+Symfony ^8.0, Tailwind CSS v4. Root namespace: `E9li\UxToolkit`.
+
+## Installation
+
+```
+composer require e9li/ux-toolkit
+```
+
+CSS (after Tailwind, paths relative to your CSS file):
+
+```css
+@import "tailwindcss";
+@import "../../vendor/e9li/ux-toolkit/assets/styles/e9li-ux.css";
+@source "../../vendor/e9li/ux-toolkit";
+@source "../..";
+```
+
+Bundle config (all optional):
+
+```yaml
+e9li_ux_toolkit:
+    form_theme: false      # apply @e9li/form/e9li_theme.html.twig app-wide
+    default_size: md       # sm|md|lg — default for the e9li_size field option
+    locale: null           # datepicker/timepicker locale; null = request locale
+```
+
+Per-form opt-in: `{% form_theme form '@e9li/form/e9li_theme.html.twig' %}`
+
+## Form types
+
+All in `E9li\UxToolkit\Form\Type`. Every field of every type also accepts the
+global `e9li_size` option (`sm`|`md`|`lg`).
+
+### ColorPickerType
+- Parent `TextType`, block prefix `e9li_color`
+- Data: string `#rrggbb`; `empty_data` `#000000`
+- Default constraint: `Regex('/^#[0-9a-fA-F]{6}$/')` (skipped when empty)
+- Theme block renders `e9li:ColorPicker`
+
+### DatePickerType
+- Parent `DateType`, block prefix `e9li_date`
+- Locked: `widget: single_text`. Defaults: `html5: false`, `format: 'yyyy-MM-dd'`, `input: 'datetime_immutable'`
+- Data: `\DateTimeImmutable`
+
+### MoneyType
+- Parent `Symfony\Component\Form\Extension\Core\Type\MoneyType`, block prefix `e9li_money`
+- Defaults: `currency: 'CHF'`, `input: 'integer'`, `divisor: 100`, `grouping: false`, `html5: false`
+- Data: int cents. For floats: `['input' => 'float', 'divisor' => 1]`
+- View var: `currency`
+
+### OtpType
+- Parent `TextType`, block prefix `e9li_otp`
+- Option: `length` int 4–10 (default 6), view var `length`
+- Transformer `OtpToDigitsTransformer`: strips non-digits, truncates to length
+- Default constraint: `Regex('#^\d{length}$#')` (skipped when empty)
+- Data: string digits
+
+### PhoneType
+- Parent `TelType`, block prefix `e9li_phone`
+- Option: `region` string|null (default null)
+- Transformer `PhoneNumberTransformer`: strips formatting, `00` → `+`, national `0…` → `+<dial code>…` when region known
+- Dial codes: CH 41, LI 423, DE 49, AT 43, FR 33, IT 39, GB 44, US 1, CA 1, ES 34, PT 351, NL 31, BE 32, LU 352, PL 48, CZ 420, SE 46, NO 47, DK 45, FI 358, IE 353, GR 30, JP 81, AU 61, NZ 64
+- Data: string. Suggest `giggsey/libphonenumber-for-php` for full validation.
+
+### RichTextType
+- Parent `TextareaType`, block prefix `e9li_richtext`
+- Options: `purify` bool (default true), `allowed_tags` string[] (default: p br strong b em i u s ul ol li a span blockquote code pre h2 h3 h4)
+- Transformer `RichTextSanitizerTransformer`: HTMLPurifier when installed (`ezyang/htmlpurifier`), else strip_tags with script/style removal
+- Data: string HTML
+
+### TimePickerType
+- Parent `TimeType`, block prefix `e9li_time`
+- Locked: `widget: single_text`. Defaults: `html5: false`, `input: 'string'`, `input_format: 'H:i'`, `with_seconds: false`
+- Data: string `H:i`
+
+### SwitchType
+- Parent `CheckboxType`, block prefix `e9li_switch`. Data: bool.
+
+### RadioGroupType
+- Parent `ChoiceType`, block prefix `e9li_radio_group`
+- Locked: `expanded: true`, `multiple: false`. Data: choice value.
+
+### SearchableChoiceType
+- Parent `ChoiceType`, block prefix `e9li_searchable_choice`
+- Locked: `expanded: false`, `multiple: false`
+- Client-side filtering; optgroups flattened. Data: choice value.
+
+### TagInputType
+- Parent `TextType`, block prefix `e9li_tag_input`
+- Option: `separator` string (default `,`), view var `separator`
+- Transformer `TagListTransformer`: list<string> ↔ joined string (trim, dedupe, drop empty)
+- Data: list<string>
+
+### FileUploadType
+- Parent `FileType`, block prefix `e9li_file_upload`
+- Options: `accept` string|string[]|null (view var `accept`), `multiple` bool (native FileType)
+- Data: `UploadedFile` or list. Validate with `File`/`Image`/`All` constraints.
+
+## Form theme blocks
+
+`templates/form/e9li_theme.html.twig` (uses `form_div_layout.html.twig`):
+
+- `form_row_render`: label → widget → help → errors in `flex flex-col` div; core `form_row` computes `aria-describedby`/`aria-invalid`
+- `form_label`: adds e9li label classes; `form_label_content` appends required asterisk (not for buttons)
+- `form_help`: `mt-0.5 text-sm text-ui-input-description`, keeps `id="{{ id }}_help"`
+- `form_errors`: `<ul role="alert">` with `id="{{ id }}_error{{ loop.index }}"` per item
+- `form_widget_simple` / `textarea_widget`: e9li control classes; invalid adds `data-invalid` + `aria-invalid`
+- `choice_widget_collapsed`: native select via `parent()` + chevron wrapper (skipped when `multiple`); deprecated `e9li_searchable` option renders the searchable select
+- `choice_widget_expanded`: stacked radios/checkboxes with translated labels (`choice_translation_domain`)
+- `checkbox_row`: inline checkbox + label + help + errors
+- `checkbox_widget` / `radio_widget`: native inputs with e9li accent classes
+- `submit_widget`: `<button type="submit">` with solid primary classes, translated label
+- `file_widget` → `e9li_file_upload_widget`
+- `e9li_color_widget`, `e9li_date_widget`, `e9li_money_widget`, `e9li_otp_widget`, `e9li_phone_widget`, `e9li_richtext_widget`, `e9li_time_widget`, `e9li_switch_widget`/`e9li_switch_row`, `e9li_radio_group_widget`, `e9li_searchable_choice_widget`, `e9li_tag_input_widget`, `e9li_file_upload_widget`
+
+## Twig components (`<twig:e9li:*>`)
+
+Extra HTML attributes forward via the `attributes` bag.
+
+- Alert: color='info', variant='soft', title, icon, closeable
+- Avatar: name='', src, size='md' (xs–xl), color='auto', circle=true, alt
+- AvatarGroup: block content
+- Badge: variant='soft', color='default', size='md'
+- Breadcrumbs: items=[] ([{label, href?}])
+- Button: variant='outline', color='default', size='md', type='button', href, icon, iconTrailing, loading=false, disabled=false, fullWidth=false, justify='center', ariaLabel
+- ButtonGroup: block content
+- Card: variant='default', size='md', body='seamless', divider='full'; nested Card/* templates
+- Checkbox: id, name, value='1', checked=false, indeterminate=false, label, description, disabled
+- ColorPicker: id, name, value='#3b82f6', label, errors=[], bare=false, variant='outline', disabled=false
+- Command: id='command-palette', placeholder; block trigger + content of CommandItem (href, icon, keywords, kbd)
+- Composer: name='message', value, placeholder, submit='mod-enter'; block leading
+- Credential: value (required), label
+- Datepicker: id, name, value, label, description, errors=[], required, disabled, locale, bare, size='md'
+- Dropdown: label, position='bottom', align='start', flip=true, icon; block trigger + content of DropdownItem (href, icon, danger)
+- Field: label, hideLabel=false, description, errors=[], required=false, id
+- FileUpload: id, name='file', label, multiple=false, accept, disabled=false, required=false
+- Header: title (required), subtitle, size='md'; block actions
+- Icon: name (required), class='size-5'
+- Input: id, name, value, type='text', label, hideLabel, description, errors=[], required, placeholder, disabled, readonly, size='md', bare, iconLeading, iconTrailing
+- InputGroup: block content
+- Loading: label
+- Modal: id (required), title, open=false, size='lg' (sm|md|lg|xl|2xl|full), color='default'; blocks trigger, header, content
+- MoneyInput: id, name, value, label, currency='CHF', errors=[], bare, size, disabled, required
+- Navbar: block content
+- NavGroup: label (required), icon, open=false; block content
+- NavLink: href (required), active=false, icon
+- OtpInput: id, name, value='', length=6, label, errors=[], bare, size='md', disabled
+- Pagination: page=1, totalPages=1, route, routeParams={}
+- PhoneInput: id, name, value, label, errors=[], bare, size, disabled, required
+- Progress: value (null = indeterminate), max=100, label
+- Radio: name (required), options=[], value, label, description, disabled=false
+- RichText: id, name, value, label, errors=[], bare, disabled, required
+- SearchableSelect: id, name, options=[] ([{value, label}]), value, label, placeholder, errors=[], bare, size='md', disabled, required
+- SectionPanel: title (required), description
+- Select: id, name, options=[], value, label, description, errors=[], required, placeholder, bare, size='md'
+- Sheet: id (required), title, placement='right', open=false; blocks trigger, content
+- Switch: id, name, checked=false, label, description, size='md', disabled
+- Tab: value (required), href, active=false, icon
+- TabPanel: value (required)
+- Table: columns=[] ([{label, key}]), rows=[]; block actions
+- Tabs: active; blocks tabs, content
+- TagInput: id, name, value='', label, placeholder, errors=[], bare, size='md', disabled, required, separator=','
+- Textarea: id, name, value, label, description, errors=[], required, placeholder, rows=4, bare
+- Timepicker: id, name, value, label, errors=[], bare, size='md', disabled, required
+- Tooltip: text (required), position='top'
+
+## Live Components
+
+- `e9li:Kanban` (E9li\UxToolkit\Twig\Component\KanbanBoard)
+  - LiveProp writable: columns (list of {id, title, cards: [{id, title, body?}]})
+  - LiveAction: move(id, to, index)
+- `e9li:SearchableSelectLive` (…\Twig\Component\SearchableSelectLive)
+  - LiveProp: query (writable), options ([{value, label}]), value (writable), name, label, placeholder
+  - LiveAction: choose(value)
+  - Hidden input submits `name` with a normal form
+- `e9li:ThemeBuilder` (…\Twig\Component\ThemeBuilder)
+  - LiveProp: spec (writable JSON), dark (writable), previewUrl, homeUrl
+  - Template helpers: css(), state(), palettes(), tokenGroups()
+
+## Twig functions
+
+- `e9li_button_class(variant='outline', color='default', size='md', options={icon, loading, justify, full_width, class})`
+- `e9li_badge_class(variant='soft', color='default', size='md')`
+- `e9li_alert_class(variant, color)`
+- `e9li_input_class(size='md', invalid=false, extra=null)`
+- `e9li_icon_class(size)`
+- `e9li_tab_class(active)`
+- `e9li_locale()` → bundle locale override or null
+
+## Stimulus controllers
+
+Identifier pattern `e9li--ux-toolkit--<name>`:
+
+clipboard, color-picker, command, composer, dark-mode, datepicker, dialog,
+dismiss, file-upload, kanban, mask (values: kind=phone|money), nav-group, otp,
+popover, rich-text, searchable-select, tabs, tag-input (value: separator),
+theme-builder, theme-preview, timepicker, tooltip
+
+## Translations (domain `e9li_ux_toolkit`, locales en/de/de_CH/fr/it)
+
+dismiss, close, search, previous, next, page_of (%page% %total%), loading,
+no_results, choose_date, choose_time, choose_color, clear, message, send,
+drop_files, copy, command, add_tag, digit
+
+## Theme
+
+`E9li\UxToolkit\Theme\Theme`:
+- `STEPS`: 50, 100, …, 950
+- `TAILWIND_PALETTES`: red orange amber yellow lime green emerald teal cyan sky blue indigo violet purple fuchsia pink rose slate gray zinc neutral stone
+- `PALETTE_KEYS`: primary success warning danger info neutral
+- `shades(string $base): array<int, string>` — OKLCH ramp
+- `toCss(array $spec): string` — spec: palettes (mode tailwind|custom), radius, font_size_base, font_family, variables, dark
+
+## Showcase routes (dev)
+
+- `/` component showcase
+- `/forms` full form demo
+- `/theme-builder` live theme builder
+- `/preview` iframe canvas
+
+## Deprecations in 0.2
+
+- `E9li\UxToolkit\Form\SearchableChoiceExtension` → use `E9li\UxToolkit\Form\Type\SearchableChoiceType`
+- `e9li_searchable` option on ChoiceType → use SearchableChoiceType
+- `E9li\UxToolkit\Twig\Components\*` → `E9li\UxToolkit\Twig\Component\*`
+- `E9li\UxToolkit\Twig\UiExtension` → `E9li\UxToolkit\Twig\Extension\UiExtension`
+- MoneyType: data changed from string to int cents
+- DatePickerType: data changed from string to DateTimeImmutable
+- TimePickerType: parent changed from TextType to TimeType

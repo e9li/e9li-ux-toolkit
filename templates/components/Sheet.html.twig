@@ -2,7 +2,7 @@
 <div data-controller="e9li--ux-toolkit--dialog" data-e9li--ux-toolkit--dialog-open-value="{{ open ? 'true' : 'false' }}">
     {%- block trigger %}{% endblock -%}
     <dialog id="{{ id }}" data-e9li--ux-toolkit--dialog-target="dialog" class="e9li-sheet" data-placement="{{ placement }}" aria-labelledby="{{ id }}-title">
-        <div class="flex h-full flex-col bg-ui-bg-surface text-ui-text-default shadow-modal border-ui-border-muted {{ placement in ['left', 'right'] ? 'h-dvh' : '' }}">
+        <div class="flex h-full flex-col bg-ui-bg-surface text-ui-text-default border border-ui-border-muted {{ placement in ['left', 'right'] ? 'h-dvh' : '' }}">
             <header class="flex items-center justify-between gap-3 border-b border-ui-border-muted px-4 py-3">
                 <h2 id="{{ id }}-title" class="text-lg font-semibold">{{ title }}</h2>
                 <button type="button" class="inline-flex size-7 items-center justify-center rounded-default hover:bg-ui-bg-hover" data-action="e9li--ux-toolkit--dialog#close" aria-label="{{ 'close'|trans({}, 'e9li_ux_toolkit') }}">

@@ -8,7 +8,7 @@
                 </header>
                 <div data-kanban-list class="flex min-h-24 flex-1 flex-col gap-2 px-2 pb-2">
                     {% for card in column.cards %}
-                        <article draggable="true" data-kanban-card data-id="{{ card.id }}" data-e9li--ux-toolkit--kanban-target="card" data-action="dragstart->e9li--ux-toolkit--kanban#dragstart" class="cursor-grab rounded-default border border-ui-border-default bg-ui-bg-surface p-3 shadow-elevated">
+                        <article draggable="true" data-kanban-card data-id="{{ card.id }}" data-e9li--ux-toolkit--kanban-target="card" data-action="dragstart->e9li--ux-toolkit--kanban#dragstart" class="cursor-grab rounded-default border border-ui-border-default bg-ui-bg-surface p-3">
                             <p class="text-sm font-medium text-ui-text-heading">{{ card.title }}</p>
                             {% if card.body is defined and card.body %}
                                 <p class="mt-1 text-sm text-ui-text-muted">{{ card.body }}</p>

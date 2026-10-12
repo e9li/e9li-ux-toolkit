@@ -1,8 +1,18 @@
-{%- props id = null, name = null, value = '1', checked = false, label = null, description = null, disabled = false -%}
-<label class="inline-flex items-start gap-2 {{ attributes.render('class') }}">
-    <input id="{{ id }}" type="checkbox" name="{{ name }}" value="{{ value }}" class="mt-0.5 size-4 rounded-default border-ui-input-border text-ui-primary-600 focus:ring-1 focus:ring-ui-primary-500/20" {% if checked %}checked{% endif %} {% if disabled %}disabled{% endif %}>
-    <span>
-        {% if label %}<span class="block text-sm font-medium text-ui-text-default">{{ label }}</span>{% endif %}
-        {% if description %}<span class="block pl-0 text-sm text-ui-input-description mt-0.5">{{ description }}</span>{% endif %}
+{%- props id = null, name = null, value = '1', checked = false, indeterminate = false, label = null, description = null, disabled = false -%}
+<label class="flex items-start gap-2 {{ disabled ? 'opacity-60 cursor-not-allowed' : 'cursor-pointer' }} {{ attributes.render('class') }}">
+    <span class="relative mt-0.5 inline-flex size-4 shrink-0">
+        <input id="{{ id }}" type="checkbox" name="{{ name }}" value="{{ value }}" class="peer absolute inset-0 size-full cursor-pointer opacity-0 disabled:cursor-not-allowed" {% if checked %}checked{% endif %} {% if disabled %}disabled{% endif %} {{ attributes.without('class') }}>
+        <span class="size-4 rounded-[4px] border transition-colors {{ indeterminate ? 'border-ui-primary-600 bg-ui-primary-600' : 'border-ui-input-border bg-ui-input-bg peer-checked:border-ui-primary-600 peer-checked:bg-ui-primary-600' }} peer-focus-visible:ring-2 peer-focus-visible:ring-ui-primary-500/20 peer-disabled:bg-ui-input-bg-disabled"></span>
+        {% if indeterminate %}
+            <twig:e9li:Icon name="minus" class="pointer-events-none absolute inset-0 m-auto size-3 text-ui-text-on-primary-solid" />
+        {% else %}
+            <twig:e9li:Icon name="check" class="pointer-events-none absolute inset-0 m-auto size-3 text-ui-text-on-primary-solid opacity-0 transition-opacity peer-checked:opacity-100" />
+        {% endif %}
     </span>
+    {% if label or description %}
+        <span>
+            {% if label %}<span class="block text-sm font-medium text-ui-text-default">{{ label }}</span>{% endif %}
+            {% if description %}<span class="block pl-0 text-sm text-ui-input-description mt-0.5">{{ description }}</span>{% endif %}
+        </span>
+    {% endif %}
 </label>

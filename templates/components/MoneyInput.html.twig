@@ -1,10 +1,10 @@
-{%- props id = null, name = null, value = null, label = null, currency = 'CHF', errors = [], bare = false -%}
+{%- props id = null, name = null, value = null, label = null, currency = 'CHF', errors = [], bare = false, size = 'md', disabled = false, required = false -%}
 {% set control %}
     <span class="relative block">
         <span class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-sm text-ui-text-muted">{{ currency }}</span>
-        <input id="{{ id }}" type="text" name="{{ name }}" value="{{ value }}" inputmode="decimal" data-controller="e9li--ux-toolkit--mask" data-e9li--ux-toolkit--mask-kind-value="money" data-action="input->e9li--ux-toolkit--mask#format" class="{{ e9li_input_class('md', errors is not empty, 'pl-14') }}" {% if errors is not empty %}data-invalid="true"{% endif %}>
+        <input id="{{ id }}" type="text" name="{{ name }}" value="{{ value }}" inputmode="decimal" data-controller="e9li--ux-toolkit--mask" data-e9li--ux-toolkit--mask-kind-value="money" data-action="input->e9li--ux-toolkit--mask#format" class="{{ e9li_input_class(size, errors is not empty, 'pl-14') }}" {% if required %}required aria-required="true"{% endif %} {% if disabled %}disabled{% endif %} {% if errors is not empty %}data-invalid="true" aria-invalid="true"{% endif %} {{ attributes }}>
     </span>
 {% endset %}
 {% if bare %}{{ control|raw }}{% else %}
-    <twig:e9li:Field label="{{ label }}" :errors="errors" id="{{ id }}">{{ control|raw }}</twig:e9li:Field>
+    <twig:e9li:Field label="{{ label }}" :errors="errors" id="{{ id }}" :required="required">{{ control|raw }}</twig:e9li:Field>
 {% endif %}

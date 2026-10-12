@@ -280,6 +280,7 @@
             <section id="checks" class="space-y-4">
                 <twig:Example title="Checks" code="{{ snippets.checks }}">
                 <twig:e9li:Checkbox id="terms" name="terms" label="Accept terms" description="Required to continue." />
+                <twig:e9li:Checkbox id="select-all" name="select_all" label="Select all" indeterminate />
                 <twig:e9li:Radio name="plan" label="Plan" value="pro" :options="[
                     { value: 'free', label: 'Free' },
                     { value: 'pro', label: 'Pro' }
@@ -447,14 +448,52 @@
                 <twig:Example title="Design tokens" code="{{ snippets.tokens }}">
                 {% for name in ['primary', 'success', 'warning', 'danger', 'info', 'neutral'] %}
                     <div>
-                        <p class="mb-1 text-xs font-medium text-ui-text-muted">{{ name|capitalize }}</p>
+                        <p class="mb-1 text-xs font-medium text-ui-text-muted">{{ name|capitalize }} <code class="font-mono font-normal text-ui-text-subtle">--ui-{{ name }}-{50…950}</code></p>
                         <div class="flex overflow-hidden rounded-default">
                             {% for step in [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950] %}
-                                <div class="h-8 flex-1" style="background: var(--ui-{{ name }}-{{ step }})" title="{{ step }}"></div>
+                                <div class="h-8 flex-1" style="background: var(--ui-{{ name }}-{{ step }})" title="--ui-{{ name }}-{{ step }}"></div>
                             {% endfor %}
                         </div>
                     </div>
                 {% endfor %}
+
+                {% for group in tokenGroups %}
+                    <div>
+                        <p class="mb-1 text-xs font-medium text-ui-text-muted">{{ group.label }}</p>
+                        <ul class="divide-y divide-ui-border-muted overflow-hidden rounded-default border border-ui-border-muted bg-ui-bg-surface">
+                            {% for token in group.tokens %}
+                                <li class="flex min-h-9 items-center gap-3 px-3 py-1.5">
+                                    {% if token.kind == 'radius' %}
+                                        <span class="size-6 shrink-0 border-2 border-ui-primary-500" style="border-radius: var({{ token.name }})"></span>
+                                    {% elseif token.kind == 'spacing' %}
+                                        <span class="flex h-3 w-6 shrink-0 items-center"><span class="h-1.5 rounded-full bg-ui-primary-500" style="width: calc(var({{ token.name }}) * 4)"></span></span>
+                                    {% elseif token.kind == 'style' %}
+                                        <span class="w-6 shrink-0 text-center text-base text-ui-text-heading" style="{{ token.prop }}: var({{ token.name }})">Aa</span>
+                                    {% elseif token.kind == 'plain' %}
+                                        <span class="w-6 shrink-0"></span>
+                                    {% else %}
+                                        <span class="size-6 shrink-0 rounded-default border border-ui-border-muted" style="background: var({{ token.name }})"></span>
+                                    {% endif %}
+                                    <code class="flex-1 whitespace-nowrap font-mono text-xs text-ui-text-default">{{ token.name }}</code>
+                                    <code class="max-w-1/2 break-all text-right font-mono text-xs text-ui-text-muted" data-token-value="{{ token.name }}"></code>
+                                </li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                {% endfor %}
+
+                <script>
+                    (() => {
+                        const fill = () => {
+                            const styles = getComputedStyle(document.documentElement);
+                            document.querySelectorAll('[data-token-value]').forEach((el) => {
+                                el.textContent = styles.getPropertyValue(el.dataset.tokenValue).trim() || '—';
+                            });
+                        };
+                        new MutationObserver(fill).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+                        fill();
+                    })();
+                </script>
             
                 </twig:Example>
             </section>

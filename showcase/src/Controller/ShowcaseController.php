@@ -49,7 +49,86 @@ final class ShowcaseController extends AbstractController
                 ['value' => 'it', 'label' => 'Italy'],
                 ['value' => 'at', 'label' => 'Austria'],
             ],
+            'tokenGroups' => self::tokenGroups(),
         ]);
+    }
+
+    /**
+     * Every CSS custom property shipped in assets/styles/e9li-ux.css, grouped
+     * for the design tokens section. Kind drives the swatch: color (default),
+     * radius, spacing, style (renders "Aa" with prop: var(--token)),
+     * or plain (value only).
+     *
+     * @return list<array{label: string, tokens: list<array{name: string, kind: string, prop?: string}>}>
+     */
+    private static function tokenGroups(): array
+    {
+        $colors = static fn (array $names): array => array_map(
+            static fn (string $name): array => ['name' => '--ui-'.$name, 'kind' => 'color'],
+            $names,
+        );
+
+        return [
+            ['label' => 'Text', 'tokens' => $colors([
+                'text-heading', 'text-default', 'text-muted', 'text-subtle',
+                'text-on-solid', 'text-on-primary-solid', 'text-on-success-solid',
+                'text-on-warning-solid', 'text-on-danger-solid', 'text-on-info-solid',
+                'text-on-neutral-solid',
+            ])],
+            ['label' => 'Surfaces', 'tokens' => $colors([
+                'bg-page', 'bg-surface', 'bg-elevated', 'bg-subtle', 'bg-muted',
+                'bg-hover', 'bg-active', 'bg-selected', 'table-bg-hover',
+            ])],
+            ['label' => 'Borders', 'tokens' => $colors([
+                'border-default', 'border-strong', 'border-muted',
+            ])],
+            ['label' => 'Overlays & popovers', 'tokens' => $colors([
+                'overlay-bg', 'dropdown-bg', 'dropdown-border', 'tooltip-bg', 'tooltip-text',
+            ])],
+            ['label' => 'Form fields', 'tokens' => $colors([
+                'input-bg', 'input-bg-filled', 'input-bg-disabled', 'input-border',
+                'input-text', 'input-text-disabled', 'input-placeholder', 'input-label',
+                'input-description', 'input-icon', 'input-icon-hover',
+                'error-text', 'error-border', 'error-ring',
+            ])],
+            ['label' => 'Navigation', 'tokens' => $colors([
+                'nav-item-text', 'nav-item-text-active', 'nav-item-bg-hover',
+                'nav-item-bg-active', 'nav-group-bg-active',
+            ])],
+            ['label' => 'Tabs', 'tokens' => $colors([
+                'tab-text-inactive', 'tab-text-hover', 'tab-text-active',
+                'tab-border-active', 'tab-border-inactive',
+            ])],
+            ['label' => 'Switch', 'tokens' => $colors([
+                'switch-track-off', 'switch-thumb',
+            ])],
+            ['label' => 'Segmented', 'tokens' => $colors([
+                'segmented-bg', 'segmented-item-bg', 'segmented-text', 'segmented-text-active',
+            ])],
+            ['label' => 'Typography', 'tokens' => [
+                ['name' => '--ui-font-sans', 'kind' => 'style', 'prop' => 'font-family'],
+                ['name' => '--ui-font-mono', 'kind' => 'style', 'prop' => 'font-family'],
+                ['name' => '--ui-font-family', 'kind' => 'style', 'prop' => 'font-family'],
+                ['name' => '--ui-font-size-base', 'kind' => 'style', 'prop' => 'font-size'],
+                ['name' => '--ui-font-light', 'kind' => 'style', 'prop' => 'font-weight'],
+                ['name' => '--ui-font-normal', 'kind' => 'style', 'prop' => 'font-weight'],
+                ['name' => '--ui-font-medium', 'kind' => 'style', 'prop' => 'font-weight'],
+                ['name' => '--ui-font-semibold', 'kind' => 'style', 'prop' => 'font-weight'],
+                ['name' => '--ui-font-bold', 'kind' => 'style', 'prop' => 'font-weight'],
+            ]],
+            ['label' => 'Radius & spacing', 'tokens' => [
+                ['name' => '--ui-radius-default', 'kind' => 'radius'],
+                ['name' => '--ui-spacing', 'kind' => 'spacing'],
+            ]],
+            ['label' => 'Motion', 'tokens' => [
+                ['name' => '--ui-transition-fast', 'kind' => 'plain'],
+            ]],
+            ['label' => 'Elevation', 'tokens' => [
+                ['name' => '--ui-z-dropdown', 'kind' => 'plain'],
+                ['name' => '--ui-z-modal', 'kind' => 'plain'],
+                ['name' => '--ui-z-tooltip', 'kind' => 'plain'],
+            ]],
+        ];
     }
 
     #[Route('/theme-builder', name: 'theme_builder')]
@@ -76,18 +155,19 @@ final class ShowcaseController extends AbstractController
     {
         $form = $this->createForm(DemoType::class);
         $form->handleRequest($request);
-        $saved = null;
         if ($form->isSubmitted() && $form->isValid()) {
             $saved = $form->getData();
             $file = $form->get('attachment')->getData();
             if ($file) {
                 $saved['attachment'] = $file->getClientOriginalName();
             }
+            $request->getSession()->getFlashBag()->add('saved', $saved);
+
+            return $this->redirectToRoute('forms');
         }
 
         return $this->render('showcase/forms.html.twig', [
             'form' => $form,
-            'saved' => $saved,
         ]);
     }
 }

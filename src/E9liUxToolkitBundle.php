@@ -2,7 +2,10 @@
 
 namespace E9li\UxToolkit;
 
+use E9li\UxToolkit\Form\Extension\FormTypeExtension;
+use E9li\UxToolkit\Twig\Extension\UiExtension;
 use Symfony\Component\AssetMapper\AssetMapperInterface;
+use Symfony\Component\Config\Definition\Configurator\DefinitionConfigurator;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Loader\Configurator\ContainerConfigurator;
 use Symfony\Component\HttpKernel\Bundle\AbstractBundle;
@@ -48,17 +51,16 @@ final class E9liUxToolkitBundle extends AbstractBundle
             ]);
         }
 
-        $enableFormTheme = false;
+        // Form themes must be prepended here: TwigBundle processes its config
+        // before this bundle's loadExtension() runs, so prepending from
+        // loadExtension() would arrive too late.
         foreach ($container->getExtensionConfig('e9li_ux_toolkit') as $config) {
             if ($config['form_theme'] ?? false) {
-                $enableFormTheme = true;
+                $container->prependExtensionConfig('twig', [
+                    'form_themes' => ['@e9li/form/e9li_theme.html.twig'],
+                ]);
+                break;
             }
-        }
-
-        if ($enableFormTheme) {
-            $container->prependExtensionConfig('twig', [
-                'form_themes' => ['@e9li/form/e9li_theme.html.twig'],
-            ]);
         }
     }
 
@@ -71,18 +73,32 @@ final class E9liUxToolkitBundle extends AbstractBundle
             ->load('E9li\\UxToolkit\\', __DIR__.'/')
             ->exclude([
                 __DIR__.'/E9liUxToolkitBundle.php',
+                __DIR__.'/Form/SearchableChoiceExtension.php',
             ]);
 
-        $container->setParameter('e9li_ux_toolkit.form_theme', $config['form_theme']);
+        $container->getDefinition(FormTypeExtension::class)
+            ->setArgument('$defaultSize', $config['default_size']);
+
+        $container->getDefinition(UiExtension::class)
+            ->setArgument('$locale', $config['locale']);
     }
 
-    public function configure(\Symfony\Component\Config\Definition\Configurator\DefinitionConfigurator $definition): void
+    public function configure(DefinitionConfigurator $definition): void
     {
         $definition->rootNode()
             ->children()
                 ->booleanNode('form_theme')
-                    ->info('Apply the e9li form theme to every form. Leave this off when an app already has its own theme and opt in per form with twig form_theme.')
+                    ->info('Apply the e9li form theme to every form. Leave this off when an app already has its own theme and opt in per form with the Twig form_theme tag.')
                     ->defaultFalse()
+                ->end()
+                ->enumNode('default_size')
+                    ->info('Default control size for form fields rendered by the e9li form theme. Override per field with the "e9li_size" option.')
+                    ->values(['sm', 'md', 'lg'])
+                    ->defaultValue('md')
+                ->end()
+                ->scalarNode('locale')
+                    ->info('Locale used by the datepicker and timepicker controls. Defaults to the request locale when null.')
+                    ->defaultNull()
                 ->end()
             ->end();
     }

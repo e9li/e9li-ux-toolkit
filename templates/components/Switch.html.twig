@@ -5,7 +5,7 @@
     <span class="relative inline-flex shrink-0 mt-0.5">
         <input id="{{ id }}" type="checkbox" name="{{ name }}" value="1" class="peer sr-only" {% if checked %}checked{% endif %} {% if disabled %}disabled{% endif %} role="switch">
         <span class="{{ track[size]|default(track.md) }} rounded-full bg-ui-switch-track-off peer-checked:bg-ui-primary-600 peer-focus-visible:ring-1 peer-focus-visible:ring-ui-primary-500/20 transition-colors"></span>
-        <span class="absolute top-0.5 left-0.5 {{ thumb[size]|default(thumb.md) }} rounded-full bg-ui-switch-thumb shadow-elevated transition-transform"></span>
+        <span class="absolute top-0.5 left-0.5 {{ thumb[size]|default(thumb.md) }} rounded-full bg-ui-switch-thumb transition-transform"></span>
     </span>
     <span>
         {% if label %}<span class="block text-sm font-medium text-ui-text-default">{{ label }}</span>{% endif %}

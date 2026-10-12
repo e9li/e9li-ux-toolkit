@@ -774,7 +774,9 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *     ignore_not_found?: bool|Param, // Ignore error when an icon is not found. Set to 'true' to fail silently. // Default: false
  * }
  * @psalm-type E9liUxToolkitConfig = array{
- *     form_theme?: bool|Param, // Apply the e9li form theme to every form. Leave this off when an app already has its own theme and opt in per form with twig form_theme. // Default: false
+ *     form_theme?: bool|Param, // Apply the e9li form theme to every form. Leave this off when an app already has its own theme and opt in per form with the Twig form_theme tag. // Default: false
+ *     default_size?: "sm"|"md"|"lg"|Param, // Default control size for form fields rendered by the e9li form theme. Override per field with the "e9li_size" option. // Default: "md"
+ *     locale?: scalar|Param|null, // Locale used by the datepicker and timepicker controls. Defaults to the request locale when null. // Default: null
  * }
  * @psalm-type SymfonycastsTailwindConfig = array{
  *     input_css?: list<scalar|Param|null>,

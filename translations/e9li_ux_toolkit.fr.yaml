@@ -14,3 +14,6 @@ send: Envoyer
 drop_files: Déposez des fichiers ou cliquez
 copy: Copier
 command: Commandes
+choose_color: Choisir une couleur
+add_tag: Ajouter une étiquette
+digit: Chiffre

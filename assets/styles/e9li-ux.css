@@ -144,12 +144,6 @@
      * Override --ui-radius-default in :root to change all component corners. */
     --radius-default: var(--ui-radius-default);
 
-    /* Semantic shadows — used by components.
-     * Override --ui-shadow-dropdown / --ui-shadow-elevated / --ui-shadow-modal to customise. */
-    --shadow-dropdown: var(--ui-shadow-dropdown);
-    --shadow-elevated: var(--ui-shadow-elevated);
-    --shadow-modal: var(--ui-shadow-modal);
-
     /* Palette colors - Primary */
     --color-ui-primary-50: var(--ui-primary-50);
     --color-ui-primary-100: var(--ui-primary-100);
@@ -433,18 +427,6 @@
         --ui-radius-default: 0.25rem;
 
         /* ================================================================
-         * SHADOWS
-         *
-         * Semantic shadow tokens used by components.
-         *   --ui-shadow-dropdown : dropdowns, pickers, popovers
-         *   --ui-shadow-elevated : small raised elements (switch, segmented)
-         *   --ui-shadow-modal    : modal dialogs
-         * ================================================================ */
-        --ui-shadow-dropdown: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
-        --ui-shadow-elevated: 0 1px 2px 0 rgb(0 0 0 / 0.05);
-        --ui-shadow-modal: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
-
-        /* ================================================================
          * TYPOGRAPHY
          *
          * Control chrome (buttons, inputs, tabs, nav) is authored at
@@ -654,11 +636,6 @@
 
     /* Switch */
     --ui-switch-track-off: var(--color-neutral-600);
-
-    /* Shadows — stronger in dark mode */
-    --ui-shadow-dropdown: 0 10px 15px -3px rgb(0 0 0 / 0.5), 0 4px 6px -4px rgb(0 0 0 / 0.4);
-    --ui-shadow-elevated: 0 1px 2px 0 rgb(0 0 0 / 0.4);
-    --ui-shadow-modal: 0 20px 25px -5px rgb(0 0 0 / 0.5), 0 8px 10px -6px rgb(0 0 0 / 0.4);
 }
 
 /* ============================================================================
@@ -776,7 +753,6 @@
     background: var(--ui-bg-elevated);
     border: 1px solid var(--ui-border-default);
     border-radius: var(--ui-radius-default);
-    box-shadow: var(--ui-shadow-dropdown);
 }
 
 .editor-toolbar .editor-menu.hidden {
@@ -1368,7 +1344,6 @@ dialog.e9li-sheet[data-placement="bottom"] { margin: auto auto 0; }
     border-radius: var(--ui-radius-default);
     background: var(--ui-dropdown-bg);
     color: var(--ui-text-default);
-    box-shadow: var(--ui-shadow-dropdown);
     font-size: var(--ui-dropdown-font-size, 0.875rem);
     line-height: calc(1.25 / 0.875);
 }

@@ -1,0 +1,55 @@
+# e9li UX Toolkit
+
+> Symfony 8 design system: Twig components (`<twig:e9li:*>`), Stimulus
+> controllers, Live Components, UX Icons, 12 form types with data
+> transformers, and an opt-in accessible form theme. Requires PHP 8.4,
+> Symfony 8.0+, Tailwind CSS v4. Package: `e9li/ux-toolkit` (version 0.2.0).
+
+## Docs
+
+- [Documentation index](docs/index.md): package layout, showcase, tests
+- [Installation](docs/installation.md): composer require, CSS import, Tailwind @source, bundle config (form_theme, default_size, locale)
+- [Form types](docs/form-types.md): options and data shapes for all 12 types
+- [Form theme](docs/form-theme.md): enabling, rendered blocks, e9li_size, extending
+- [Components](docs/components.md): every component's props and Stimulus controllers
+- [Live Components](docs/live-components.md): Kanban, SearchableSelectLive, ThemeBuilder props and actions
+- [Theming](docs/theming.md): Theme spec, palettes, dark mode
+- [Translations](docs/translations.md): e9li_ux_toolkit domain keys in en/de/de_CH/fr/it
+- [Extending](docs/extending.md): custom components, controllers, form types
+- [Upgrading](docs/upgrading.md): 0.1 → 0.2 migration (namespaces, MoneyType cents, e9li_searchable deprecation)
+
+## Form types (E9li\UxToolkit\Form\Type)
+
+- ColorPickerType: TextType, data string `#rrggbb`, Regex constraint
+- DatePickerType: DateType single_text, data DateTimeImmutable, format yyyy-MM-dd
+- MoneyType: Symfony MoneyType, data int cents (input integer, divisor 100), currency option (default CHF)
+- OtpType: TextType, data string digits, option length 4–10 (default 6)
+- PhoneType: TelType, data string normalized towards E.164, option region (e.g. CH)
+- RichTextType: TextareaType, data sanitized HTML string, options purify, allowed_tags
+- TimePickerType: TimeType single_text, data string H:i
+- SwitchType: CheckboxType, data bool
+- RadioGroupType: ChoiceType expanded, data choice value
+- SearchableChoiceType: ChoiceType with client-side search popover
+- TagInputType: TextType, data list<string>, option separator (default `,`)
+- FileUploadType: FileType, options multiple, accept
+
+Global field option: `e9li_size` (`sm`|`md`|`lg`, default from bundle config).
+
+## Key conventions
+
+- Form theme path: `@e9li/form/e9li_theme.html.twig`; opt-in via bundle config `form_theme: true` or `{% form_theme form ... %}`
+- Class builders: `e9li_button_class`, `e9li_badge_class`, `e9li_alert_class`, `e9li_input_class`, `e9li_icon_class`, `e9li_tab_class`, `e9li_locale`
+- Stimulus identifiers: `e9li--ux-toolkit--<name>` (mask, otp, datepicker, timepicker, color-picker, searchable-select, tag-input, rich-text, file-upload, dialog, popover, tabs, …)
+- Icons: UX Icons set `e9li` (`<twig:e9li:Icon name="check" />`)
+- Translation domain: `e9li_ux_toolkit`
+- Live Components: `e9li:Kanban`, `e9li:SearchableSelectLive`, `e9li:ThemeBuilder`
+
+## Examples
+
+- [showcase/src/Form/DemoType.php](showcase/src/Form/DemoType.php): all form types in one form
+- [showcase/src/Controller/ShowcaseController.php](showcase/src/Controller/ShowcaseController.php): handleRequest + POST-Redirect-GET
+- [showcase/templates/showcase/forms.html.twig](showcase/templates/showcase/forms.html.twig): form_start/form_widget/form_end with the theme
+
+## Optional
+
+- [llms-full.txt](llms-full.txt): complete prop/option/key reference in one file

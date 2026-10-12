@@ -1,9 +1,9 @@
-{%- props id = null, name = null, value = null, label = null, errors = [], bare = false -%}
+{%- props id = null, name = null, value = null, label = null, errors = [], bare = false, size = 'md', disabled = false, required = false -%}
 {% set control %}
     <div data-controller="e9li--ux-toolkit--timepicker">
         <div class="relative">
-            <input id="{{ id }}" type="text" name="{{ name }}" value="{{ value }}" placeholder="HH:MM" autocomplete="off" data-e9li--ux-toolkit--timepicker-target="input" class="{{ e9li_input_class('md', errors is not empty, 'h-8 pr-9') }}" {% if errors is not empty %}data-invalid="true"{% endif %}>
-            <button type="button" class="absolute inset-y-0 right-0 flex items-center px-2 text-ui-input-icon" data-action="e9li--ux-toolkit--timepicker#toggle" aria-label="{{ 'choose_time'|trans({}, 'e9li_ux_toolkit') }}">
+            <input id="{{ id }}" type="text" name="{{ name }}" value="{{ value }}" placeholder="HH:MM" autocomplete="off" data-e9li--ux-toolkit--timepicker-target="input" class="{{ e9li_input_class(size, errors is not empty, 'pr-9') }}" {% if required %}required aria-required="true"{% endif %} {% if disabled %}disabled{% endif %} {% if errors is not empty %}data-invalid="true" aria-invalid="true"{% endif %} {{ attributes }}>
+            <button type="button" class="absolute inset-y-0 right-0 flex items-center px-2 text-ui-input-icon" data-action="e9li--ux-toolkit--timepicker#toggle" aria-label="{{ 'choose_time'|trans({}, 'e9li_ux_toolkit') }}" {% if disabled %}disabled{% endif %}>
                 <twig:e9li:Icon name="clock" class="size-4.5" />
             </button>
         </div>
@@ -16,5 +16,5 @@
     </div>
 {% endset %}
 {% if bare %}{{ control|raw }}{% else %}
-    <twig:e9li:Field label="{{ label }}" :errors="errors" id="{{ id }}">{{ control|raw }}</twig:e9li:Field>
+    <twig:e9li:Field label="{{ label }}" :errors="errors" id="{{ id }}" :required="required">{{ control|raw }}</twig:e9li:Field>
 {% endif %}

@@ -18,9 +18,11 @@ final class DatePickerType extends AbstractType
         $resolver->setDefaults([
             'widget' => 'single_text',
             'html5' => false,
-            'input' => 'string',
+            'input' => 'datetime_immutable',
             'format' => 'yyyy-MM-dd',
         ]);
+
+        $resolver->setAllowedValues('widget', ['single_text']);
     }
 
     public function getBlockPrefix(): string

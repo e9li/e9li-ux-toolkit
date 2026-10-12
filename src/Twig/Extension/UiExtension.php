@@ -1,6 +1,6 @@
 <?php
 
-namespace E9li\UxToolkit\Twig;
+namespace E9li\UxToolkit\Twig\Extension;
 
 use Twig\Extension\AbstractExtension;
 use Twig\TwigFunction;
@@ -11,6 +11,11 @@ use Twig\TwigFunction;
  */
 final class UiExtension extends AbstractExtension
 {
+    public function __construct(
+        private readonly ?string $locale = null,
+    ) {
+    }
+
     public function getFunctions(): array
     {
         return [
@@ -20,7 +25,16 @@ final class UiExtension extends AbstractExtension
             new TwigFunction('e9li_input_class', $this->inputClass(...)),
             new TwigFunction('e9li_icon_class', $this->iconClass(...)),
             new TwigFunction('e9li_tab_class', $this->tabClass(...)),
+            new TwigFunction('e9li_locale', $this->locale(...)),
         ];
+    }
+
+    /**
+     * Bundle-configured locale override, or null to fall back to the request locale.
+     */
+    public function locale(): ?string
+    {
+        return $this->locale;
     }
 
     /**

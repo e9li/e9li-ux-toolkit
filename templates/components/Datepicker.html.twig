@@ -1,9 +1,9 @@
-{%- props id = null, name = null, value = null, label = null, description = null, errors = [], required = false, locale = null, bare = false -%}
+{%- props id = null, name = null, value = null, label = null, description = null, errors = [], required = false, disabled = false, locale = null, bare = false, size = 'md' -%}
 {% set control %}
-    <div data-controller="e9li--ux-toolkit--datepicker" data-e9li--ux-toolkit--datepicker-locale-value="{{ locale|default(app.request.locale|default('en')) }}">
+    <div data-controller="e9li--ux-toolkit--datepicker" data-e9li--ux-toolkit--datepicker-locale-value="{{ locale|default(e9li_locale()|default(app.request.locale|default('en'))) }}">
         <div class="relative">
-            <input id="{{ id }}" type="text" name="{{ name }}" value="{{ value }}" inputmode="numeric" autocomplete="off" placeholder="YYYY-MM-DD" data-e9li--ux-toolkit--datepicker-target="input" class="{{ e9li_input_class('md', errors is not empty, 'h-8 pr-9') }}" {% if required %}required{% endif %} {% if errors is not empty %}data-invalid="true"{% endif %}>
-            <button type="button" class="absolute inset-y-0 right-0 flex items-center px-2 text-ui-input-icon" data-action="e9li--ux-toolkit--datepicker#toggle" aria-label="{{ 'choose_date'|trans({}, 'e9li_ux_toolkit') }}">
+            <input id="{{ id }}" type="text" name="{{ name }}" value="{{ value }}" inputmode="numeric" autocomplete="off" placeholder="YYYY-MM-DD" data-e9li--ux-toolkit--datepicker-target="input" class="{{ e9li_input_class(size, errors is not empty, 'pr-9') }}" {% if required %}required aria-required="true"{% endif %} {% if disabled %}disabled{% endif %} {% if errors is not empty %}data-invalid="true" aria-invalid="true"{% endif %} {{ attributes }}>
+            <button type="button" class="absolute inset-y-0 right-0 flex items-center px-2 text-ui-input-icon" data-action="e9li--ux-toolkit--datepicker#toggle" aria-label="{{ 'choose_date'|trans({}, 'e9li_ux_toolkit') }}" {% if disabled %}disabled{% endif %}>
                 <twig:e9li:Icon name="calendar" class="size-4.5" />
             </button>
         </div>

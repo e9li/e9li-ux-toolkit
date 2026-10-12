@@ -1,18 +1,18 @@
-{%- props id = null, name = null, value = null, label = null, errors = [], bare = false -%}
+{%- props id = null, name = null, value = null, label = null, errors = [], bare = false, disabled = false, required = false -%}
 {% set control %}
     <div class="ui-rich-text-editor{% if errors is not empty %} has-error{% endif %}" data-controller="e9li--ux-toolkit--rich-text">
         <div class="editor-toolbar" role="toolbar">
             {% for command, icon in { bold: 'editor-bold', italic: 'editor-italic', underline: 'editor-underline', insertUnorderedList: 'editor-list-unordered', insertOrderedList: 'editor-list-ordered' } %}
-                <button type="button" data-command="{{ command }}" data-action="e9li--ux-toolkit--rich-text#format" aria-label="{{ command }}"><twig:e9li:Icon name="{{ icon }}" class="size-4" /></button>
+                <button type="button" data-command="{{ command }}" data-action="e9li--ux-toolkit--rich-text#format" aria-label="{{ command }}" {% if disabled %}disabled{% endif %}><twig:e9li:Icon name="{{ icon }}" class="size-4" /></button>
             {% endfor %}
-            <button type="button" data-action="e9li--ux-toolkit--rich-text#link" aria-label="link"><twig:e9li:Icon name="editor-link" class="size-4" /></button>
+            <button type="button" data-action="e9li--ux-toolkit--rich-text#link" aria-label="link" {% if disabled %}disabled{% endif %}><twig:e9li:Icon name="editor-link" class="size-4" /></button>
         </div>
         <div class="editor-content">
-            <div class="tiptap" contenteditable="true" data-e9li--ux-toolkit--rich-text-target="editor" data-action="input->e9li--ux-toolkit--rich-text#sync keyup->e9li--ux-toolkit--rich-text#mark"></div>
+            <div class="tiptap" contenteditable="{{ disabled ? 'false' : 'true' }}" data-e9li--ux-toolkit--rich-text-target="editor" data-action="input->e9li--ux-toolkit--rich-text#sync keyup->e9li--ux-toolkit--rich-text#mark"></div>
         </div>
-        <textarea id="{{ id }}" name="{{ name }}" class="sr-only" data-e9li--ux-toolkit--rich-text-target="input">{{ value }}</textarea>
+        <textarea id="{{ id }}" name="{{ name }}" class="sr-only" data-e9li--ux-toolkit--rich-text-target="input" {% if required %}required aria-required="true"{% endif %} {% if disabled %}disabled{% endif %} {% if errors is not empty %}data-invalid="true" aria-invalid="true"{% endif %}>{{ value }}</textarea>
     </div>
 {% endset %}
 {% if bare %}{{ control|raw }}{% else %}
-    <twig:e9li:Field label="{{ label }}" :errors="errors" id="{{ id }}">{{ control|raw }}</twig:e9li:Field>
+    <twig:e9li:Field label="{{ label }}" :errors="errors" id="{{ id }}" :required="required">{{ control|raw }}</twig:e9li:Field>
 {% endif %}

@@ -1,10 +1,14 @@
-{%- props name, options = [], value = null, label = null, description = null -%}
+{%- props name, options = [], value = null, label = null, description = null, disabled = false -%}
 <fieldset class="{{ attributes.render('class') }}">
     {% if label %}<legend class="block text-sm font-medium text-ui-input-label mb-1">{{ label }}</legend>{% endif %}
     <div class="flex flex-col gap-2">
         {% for option in options %}
-            <label class="inline-flex items-center gap-2 text-sm">
-                <input type="radio" name="{{ name }}" value="{{ option.value }}" class="size-4 border-ui-input-border text-ui-primary-600" {% if value == option.value %}checked{% endif %}>
+            <label class="inline-flex items-center gap-2 text-sm {{ disabled ? 'opacity-60 cursor-not-allowed' : 'cursor-pointer' }}">
+                <span class="relative inline-flex size-4 shrink-0">
+                    <input type="radio" name="{{ name }}" value="{{ option.value }}" class="peer absolute inset-0 size-full cursor-pointer opacity-0 disabled:cursor-not-allowed" {% if value == option.value %}checked{% endif %} {% if disabled %}disabled{% endif %}>
+                    <span class="size-4 rounded-full border border-ui-input-border bg-ui-input-bg transition-colors peer-checked:border-ui-primary-600 peer-focus-visible:ring-2 peer-focus-visible:ring-ui-primary-500/20 peer-disabled:bg-ui-input-bg-disabled"></span>
+                    <span class="pointer-events-none absolute inset-0 m-auto size-2 scale-0 rounded-full bg-ui-primary-600 transition-transform peer-checked:scale-100"></span>
+                </span>
                 <span>{{ option.label }}</span>
             </label>
         {% endfor %}

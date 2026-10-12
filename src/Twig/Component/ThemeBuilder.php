@@ -1,6 +1,6 @@
 <?php
 
-namespace E9li\UxToolkit\Twig\Components;
+namespace E9li\UxToolkit\Twig\Component;
 
 use E9li\UxToolkit\Theme\Theme;
 use Symfony\UX\LiveComponent\Attribute\AsLiveComponent;

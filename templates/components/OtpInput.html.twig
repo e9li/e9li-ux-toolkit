@@ -1,12 +1,12 @@
-{%- props id = null, name = null, length = 6, label = null, bare = false -%}
+{%- props id = null, name = null, value = '', length = 6, label = null, errors = [], bare = false, size = 'md', disabled = false -%}
 {% set control %}
     <div data-controller="e9li--ux-toolkit--otp" class="flex gap-2">
         {% for i in 1..length %}
-            <input type="text" inputmode="numeric" maxlength="1" autocomplete="one-time-code" class="{{ e9li_input_class('md', false, 'w-10 px-0 text-center') }}" data-e9li--ux-toolkit--otp-target="digit" data-action="input->e9li--ux-toolkit--otp#input keydown->e9li--ux-toolkit--otp#keydown paste->e9li--ux-toolkit--otp#paste" {% if loop.first %}id="{{ id }}"{% endif %}>
+            <input type="text" inputmode="numeric" maxlength="1" autocomplete="one-time-code" value="{{ value[i - 1]|default('') }}" aria-label="{{ 'digit'|trans({}, 'e9li_ux_toolkit') }} {{ i }}" class="{{ e9li_input_class(size, errors is not empty, 'w-10 px-0 text-center') }}" data-e9li--ux-toolkit--otp-target="digit" data-action="input->e9li--ux-toolkit--otp#input keydown->e9li--ux-toolkit--otp#keydown paste->e9li--ux-toolkit--otp#paste" {% if loop.first %}id="{{ id }}"{% endif %} {% if disabled %}disabled{% endif %} {% if errors is not empty %}data-invalid="true" aria-invalid="true"{% endif %}>
         {% endfor %}
-        <input type="hidden" name="{{ name }}" data-e9li--ux-toolkit--otp-target="hidden">
+        <input type="hidden" name="{{ name }}" value="{{ value }}" data-e9li--ux-toolkit--otp-target="hidden">
     </div>
 {% endset %}
 {% if bare %}{{ control|raw }}{% else %}
-    <twig:e9li:Field label="{{ label }}" id="{{ id }}">{{ control|raw }}</twig:e9li:Field>
+    <twig:e9li:Field label="{{ label }}" :errors="errors" id="{{ id }}">{{ control|raw }}</twig:e9li:Field>
 {% endif %}

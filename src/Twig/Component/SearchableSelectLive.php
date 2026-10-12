@@ -1,6 +1,6 @@
 <?php
 
-namespace E9li\UxToolkit\Twig\Components;
+namespace E9li\UxToolkit\Twig\Component;
 
 use Symfony\UX\LiveComponent\Attribute\AsLiveComponent;
 use Symfony\UX\LiveComponent\Attribute\LiveAction;

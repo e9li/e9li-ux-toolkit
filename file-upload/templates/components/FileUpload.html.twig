@@ -1,10 +1,10 @@
-{%- props id = null, name = 'file', label = null, multiple = false, accept = null -%}
-<div data-controller="e9li--ux-toolkit--file-upload">
+{%- props id = null, name = 'file', label = null, multiple = false, accept = null, disabled = false, required = false -%}
+<div data-controller="e9li--ux-toolkit--file-upload" {{ attributes.render('class') }}>
     {% if label %}<p class="mb-1 text-sm font-medium text-ui-input-label">{{ label }}</p>{% endif %}
-    <label id="{{ id }}" data-e9li--ux-toolkit--file-upload-target="zone" data-action="dragover->e9li--ux-toolkit--file-upload#dragover dragleave->e9li--ux-toolkit--file-upload#dragleave drop->e9li--ux-toolkit--file-upload#drop" class="flex cursor-pointer flex-col items-center justify-center gap-2 rounded-default border border-dashed border-ui-border-default bg-ui-bg-page px-4 py-8 text-sm text-ui-text-muted drop-active:border-ui-primary-500 drop-active:bg-ui-primary-50">
+    <label id="{{ id }}" data-e9li--ux-toolkit--file-upload-target="zone" data-action="dragover->e9li--ux-toolkit--file-upload#dragover dragleave->e9li--ux-toolkit--file-upload#dragleave drop->e9li--ux-toolkit--file-upload#drop" class="flex {{ disabled ? 'cursor-not-allowed opacity-60' : 'cursor-pointer' }} flex-col items-center justify-center gap-2 rounded-default border border-dashed border-ui-border-default bg-ui-bg-page px-4 py-8 text-sm text-ui-text-muted drop-active:border-ui-primary-500 drop-active:bg-ui-primary-50">
         <twig:e9li:Icon name="upload" class="size-6" />
         <span>{{ 'drop_files'|trans({}, 'e9li_ux_toolkit') }}</span>
-        <input type="file" name="{{ name }}" class="sr-only" {% if multiple %}multiple{% endif %} {% if accept %}accept="{{ accept }}"{% endif %} data-e9li--ux-toolkit--file-upload-target="input" data-action="change->e9li--ux-toolkit--file-upload#change">
+        <input type="file" name="{{ name }}" class="sr-only" {% if multiple %}multiple{% endif %} {% if accept %}accept="{{ accept }}"{% endif %} {% if disabled %}disabled{% endif %} {% if required %}required{% endif %} data-e9li--ux-toolkit--file-upload-target="input" data-action="change->e9li--ux-toolkit--file-upload#change" {{ attributes.without('class') }}>
     </label>
     <ul data-e9li--ux-toolkit--file-upload-target="list" class="mt-2 space-y-1"></ul>
 </div>

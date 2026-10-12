@@ -2,26 +2,13 @@
 
 namespace E9li\UxToolkit\Form;
 
-use Symfony\Component\Form\AbstractTypeExtension;
-use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
-use Symfony\Component\Form\FormInterface;
-use Symfony\Component\Form\FormView;
-use Symfony\Component\OptionsResolver\OptionsResolver;
+use E9li\UxToolkit\Form\Extension\SearchableChoiceTypeExtension;
 
-final class SearchableChoiceExtension extends AbstractTypeExtension
+trigger_deprecation('e9li/ux-toolkit', '0.2.0', 'The "%s" class is deprecated since 0.2.0, use "%s" or the new "%s" form type instead.', SearchableChoiceExtension::class, SearchableChoiceTypeExtension::class, Type\SearchableChoiceType::class);
+
+/**
+ * @deprecated since 0.2.0, use E9li\UxToolkit\Form\Type\SearchableChoiceType instead.
+ */
+class SearchableChoiceExtension extends SearchableChoiceTypeExtension
 {
-    public function configureOptions(OptionsResolver $resolver): void
-    {
-        $resolver->setDefaults(['e9li_searchable' => false]);
-    }
-
-    public function buildView(FormView $view, FormInterface $form, array $options): void
-    {
-        $view->vars['e9li_searchable'] = $options['e9li_searchable'];
-    }
-
-    public static function getExtendedTypes(): iterable
-    {
-        return [ChoiceType::class];
-    }
 }
