@@ -6,9 +6,28 @@ Stimulus, UX Live Components, UX Icons, and Symfony form types.
 
 Requires PHP 8.4, Symfony 8.0+, Tailwind CSS v4.
 
+The package lives on the private e9li Git server, not Packagist. In each
+consuming project, register the repository and give Composer SSH access, then:
+
 ```shell
 composer require e9li/ux-toolkit
 ```
+
+```json
+{
+    "repositories": [
+        {
+            "type": "vcs",
+            "url": "ssh://git@git.e9li.com/e9li/e9li-ux-toolkit.git"
+        }
+    ],
+    "require": {
+        "e9li/ux-toolkit": "^0.2"
+    }
+}
+```
+
+See [Installation](docs/installation.md) for the SSH and deploy-key setup.
 
 ```twig
 <twig:e9li:Button variant="solid" color="primary">Save</twig:e9li:Button>

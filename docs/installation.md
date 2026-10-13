@@ -8,9 +8,50 @@
 
 ## Install the package
 
+The package is hosted on the private e9li Git server (`git.e9li.com`), not
+Packagist, so registering it with Composer is a manual step in each project.
+Add a `vcs` repository so Composer can resolve it:
+
+```json
+{
+    "repositories": [
+        {
+            "type": "vcs",
+            "url": "ssh://git@git.e9li.com/e9li/e9li-ux-toolkit.git"
+        }
+    ],
+    "require": {
+        "e9li/ux-toolkit": "^0.2"
+    }
+}
+```
+
+Then require it as usual:
+
 ```shell
 composer require e9li/ux-toolkit
 ```
+
+### Authentication
+
+Composer clones the source over SSH, so it uses the SSH key of whoever runs
+`composer` — no password or token is written to `composer.json`.
+
+- **Developers:** add each developer's public SSH key to their account on
+  `git.e9li.com`, then `ssh -T git@git.e9li.com` to confirm the link.
+- **CI runners and servers:** add a read-only deploy key for this repository, or
+  store credentials locally without committing them:
+
+  ```shell
+  composer config --auth http-basic.git.e9li.com USERNAME TOKEN
+  ```
+
+### Versioning
+
+Version pinning comes from Git tags, not a registry — there is no Packagist
+package. Tag `v0.2.0` covers the 0.2.x series, so `^0.2` resolves to the newest
+`v0.2.*` tag. To use a specific release, require that tag explicitly, e.g.
+`e9li/ux-toolkit:0.2.0`.
 
 Symfony Flex registers the bundle. If your app does not use Flex, add
 `E9li\UxToolkit\E9liUxToolkitBundle::class` to `config/bundles.php`.
