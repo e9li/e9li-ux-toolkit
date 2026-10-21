@@ -3,7 +3,7 @@
     "description": "e9li design system for Symfony 8: UX Toolkit kit, Twig components, Live Components, form types, and icons.",
     "type": "symfony-bundle",
     "license": "MIT",
-    "version": "0.2.0",
+    "version": "0.2.1",
     "keywords": ["symfony-ux", "symfony-ux-toolkit", "e9li", "ui", "twig", "live-component"],
     "require": {
         "php": ">=8.4",
