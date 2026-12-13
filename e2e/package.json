@@ -6,10 +6,6 @@
     "test": "playwright test"
   },
   "devDependencies": {
-    "@playwright/test": "file:../../../../../tmp/pw-tgz/test.tgz"
-  },
-  "dependencies": {
-    "playwright": "file:../../../../../tmp/pw-tgz/playwright.tgz",
-    "playwright-core": "file:../../../../../tmp/pw-tgz/core.tgz"
+    "@playwright/test": "1.64.0"
   }
 }

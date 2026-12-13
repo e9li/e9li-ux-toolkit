@@ -1,0 +1,60 @@
+name: Toolkit checks
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  php:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        php: ['8.4', '8.5']
+    steps:
+      - uses: actions/checkout@v6
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: intl, mbstring
+          tools: composer:v2
+          coverage: none
+      - run: composer validate
+      - run: composer install --no-interaction --prefer-dist
+      - run: vendor/bin/phpunit --fail-on-phpunit-notice
+      - run: php bin/sync-llms.php
+      - name: Check generated recipes
+        run: |
+          php bin/sync-recipes.php
+          git diff --exit-code
+          test -z "$(git ls-files --others --exclude-standard)"
+
+  showcase:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: intl, mbstring
+          tools: composer:v2
+          coverage: none
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: e2e/package-lock.json
+      - name: Install and check the showcase
+        working-directory: showcase
+        run: |
+          composer install --no-interaction --prefer-dist
+          php bin/console lint:container
+          php bin/console lint:twig ../templates templates
+          php bin/console lint:yaml ../translations
+          php bin/console tailwind:build
+      - name: Browser tests
+        working-directory: e2e
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+          npm test

@@ -1,6 +1,15 @@
 {%- props id = null, name = null, value = null, label = null, errors = [], bare = false, size = 'md', disabled = false, required = false -%}
 {% set control %}
-    <input id="{{ id }}" type="tel" name="{{ name }}" value="{{ value }}" inputmode="tel" autocomplete="tel" placeholder="+41 79 000 00 00" data-controller="e9li--ux-toolkit--mask" data-e9li--ux-toolkit--mask-kind-value="phone" data-action="input->e9li--ux-toolkit--mask#format" class="{{ e9li_input_class(size, errors is not empty) }}" {% if required %}required aria-required="true"{% endif %} {% if disabled %}disabled{% endif %} {% if errors is not empty %}data-invalid="true" aria-invalid="true"{% endif %} {{ attributes }}>
+    <input id="{{ id }}" type="tel" name="{{ name }}" value="{{ value }}" {% if required %}required{% endif %} {% if disabled %}disabled{% endif %} {{ attributes.defaults({
+        class: e9li_input_class(size, errors is not empty),
+        inputmode: 'tel', autocomplete: 'tel', placeholder: '+41 79 000 00 00',
+        'data-controller': 'e9li--ux-toolkit--mask',
+        'data-e9li--ux-toolkit--mask-kind-value': 'phone',
+        'data-action': 'input->e9li--ux-toolkit--mask#format',
+        'aria-required': required ? 'true' : null,
+        'data-invalid': errors is not empty ? 'true' : null,
+        'aria-invalid': errors is not empty ? 'true' : null
+    }) }}>
 {% endset %}
 {% if bare %}{{ control|raw }}{% else %}
     <twig:e9li:Field label="{{ label }}" :errors="errors" id="{{ id }}" :required="required">{{ control|raw }}</twig:e9li:Field>

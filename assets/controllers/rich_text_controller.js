@@ -7,6 +7,8 @@ export default class extends Controller {
         if (this.inputTarget.value) this.editorTarget.innerHTML = this.inputTarget.value;
     }
 
+    focus() { this.editorTarget.focus(); }
+
     format(event) {
         event.preventDefault();
         const command = event.currentTarget.dataset.command;
@@ -33,7 +35,7 @@ export default class extends Controller {
 
     link(event) {
         event.preventDefault();
-        const url = window.prompt("Link URL");
+        const url = window.prompt(this.element.dataset.linkPrompt || "Link URL");
         if (!url) return;
         this.editorTarget.focus();
         document.execCommand("createLink", false, url);

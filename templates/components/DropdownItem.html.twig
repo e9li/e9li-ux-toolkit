@@ -5,7 +5,7 @@
     {%- block content %}{% endblock -%}
 {% endset %}
 {% if href %}
-    <a href="{{ href }}" class="{{ class }}" role="menuitem" {{ attributes }}>{{ body|raw }}</a>
+    <a href="{{ href }}" role="menuitem" {{ attributes.defaults({class: class}) }}>{{ body|raw }}</a>
 {% else %}
-    <button type="button" class="{{ class }}" role="menuitem" {{ attributes }}>{{ body|raw }}</button>
+    <button type="button" role="menuitem" {{ attributes.defaults({class: class}) }}>{{ body|raw }}</button>
 {% endif %}

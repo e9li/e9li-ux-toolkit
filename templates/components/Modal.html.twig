@@ -3,7 +3,7 @@
 {% set titleColor = { default: 'text-ui-text-heading', primary: 'text-ui-primary-600', danger: 'text-ui-danger-600', success: 'text-ui-success-600', warning: 'text-ui-warning-600', info: 'text-ui-info-600' } %}
 <div data-controller="e9li--ux-toolkit--dialog" data-e9li--ux-toolkit--dialog-open-value="{{ open ? 'true' : 'false' }}">
     {%- block trigger %}{% endblock -%}
-    <dialog id="{{ id }}" data-e9li--ux-toolkit--dialog-target="dialog" class="e9li-dialog" aria-labelledby="{{ id }}-title">
+    <dialog id="{{ id }}" data-e9li--ux-toolkit--dialog-target="dialog" {{ attributes.defaults({class: 'e9li-dialog', 'aria-labelledby': title ? id ~ '-title' : null}) }}>
         <div class="{{ width[size]|default(width.lg) }} w-[calc(100vw-2rem)] rounded-default bg-ui-bg-surface text-ui-text-default border border-ui-border-muted">
             <header class="flex items-start justify-between gap-3 px-5 pt-4 pb-3">
                 <div class="min-w-0">

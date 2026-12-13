@@ -17,3 +17,53 @@ command: Comandi
 choose_color: Scegli un colore
 add_tag: Aggiungi un tag
 digit: Cifra
+previous_month: Mese precedente
+next_month: Mese successivo
+remove_tag: Rimuovi %tag%
+hex_color: Colore esadecimale
+actions: Azioni
+breadcrumb: Percorso di navigazione
+pagination: Paginazione
+copied: Copiato
+copy_failed: Copia non riuscita
+bold: Grassetto
+italic: Corsivo
+underline: Sottolineato
+insertUnorderedList: Elenco puntato
+insertOrderedList: Elenco numerato
+link: Collegamento
+link_url: URL del collegamento
+theme_builder: Editor del tema
+theme_instructions: Incolla il CSS dopo l’importazione di e9li.
+showcase: Esempi
+copy_css: Copia CSS
+theme_preview: Anteprima del tema
+dark_preview: Anteprima scura
+customize_dark: Personalizza le palette scure
+palettes: Palette
+dark_palettes: Palette scure
+custom: Personalizzato
+primary: Primario
+success: Successo
+warning: Avviso
+danger: Pericolo
+info: Informazioni
+neutral: Neutro
+globals: Generali
+radius: Raggio
+none: Nessuno
+small: Piccolo
+default_size: Predefinito
+medium: Medio
+large: Grande
+extra_large: Molto grande
+full: Completo
+font_size: Dimensione del carattere
+font_family: Tipo di carattere
+system_default: Predefinito di sistema
+token_overrides: Personalizza le variabili
+token_help: Lascia vuoto il campo per mantenere il valore predefinito. Inserisci CSS, ad esempio
+surfaces: Superfici
+text: Testo
+borders: Bordi
+overlays: Sovrapposizioni

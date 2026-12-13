@@ -39,19 +39,13 @@ Composer clones the source over SSH, so it uses the SSH key of whoever runs
 
 - **Developers:** add each developer's public SSH key to their account on
   `git.e9li.com`, then `ssh -T git@git.e9li.com` to confirm the link.
-- **CI runners and servers:** add a read-only deploy key for this repository, or
-  store credentials locally without committing them:
-
-  ```shell
-  composer config --auth http-basic.git.e9li.com USERNAME TOKEN
-  ```
+- **CI runners and servers:** add a read-only SSH deploy key for this repository.
 
 ### Versioning
 
 Version pinning comes from Git tags, not a registry — there is no Packagist
-package. Tag `v0.2.0` covers the 0.2.x series, so `^0.2` resolves to the newest
-`v0.2.*` tag. To use a specific release, require that tag explicitly, e.g.
-`e9li/ux-toolkit:0.2.0`.
+package. `^0.2` allows compatible `v0.2.*` tags.
+To use a specific release, require the exact version of a published tag.
 
 Symfony Flex registers the bundle. If your app does not use Flex, add
 `E9li\UxToolkit\E9liUxToolkitBundle::class` to `config/bundles.php`.
@@ -78,8 +72,9 @@ not import Tailwind.
 ## Assets
 
 Stimulus controllers ship through the asset mapper under
-`@e9li/ux-toolkit/controllers/...`. With `symfony/stimulus-bundle` they are
-registered automatically; no `controllers.json` entry is needed.
+`@e9li/ux-toolkit/controllers/...`. The [showcase configuration](../showcase/assets/controllers.json)
+lists the controllers under `@e9li/ux-toolkit`. Check that registration if
+the controls render without responding to input.
 
 ## Icons
 
@@ -109,13 +104,15 @@ e9li_ux_toolkit:
 
 ## Install a recipe
 
-From a Symfony app, with this repository as the kit:
+The repository also contains one recipe per top-level component. To copy a
+template from the installed private package, for example the button:
 
 ```shell
-php bin/console ux:install button --kit=https://github.com/e9li/e9li-ux-toolkit:0.2.0
+mkdir -p templates/components
+cp -i vendor/e9li/ux-toolkit/button/templates/components/Button.html.twig templates/components/
 ```
 
-The recipe copies `templates/components/Button.html.twig` into your app. That
+This copies `templates/components/Button.html.twig` into your app. That
 copy still calls `<twig:e9li:*>` and the PHP class helpers, so the Composer
 package stays required. Stimulus controllers, icons, and CSS are not copied.
 Copied files are not upgraded when the package changes.

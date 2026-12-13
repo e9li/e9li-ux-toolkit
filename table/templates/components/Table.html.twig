@@ -1,13 +1,13 @@
 {%- props columns = [], rows = [] -%}
-<div class="overflow-x-auto rounded-default border border-ui-border-default bg-ui-bg-surface">
+{% set hasActions = block('actions') is defined %}
+<div {{ attributes.defaults({class: 'overflow-x-auto rounded-default border border-ui-border-default bg-ui-bg-surface'}) }}>
     <table class="w-full text-sm text-left">
         <thead class="bg-ui-bg-subtle text-ui-text-muted">
             <tr>
                 {% for column in columns %}
                     <th scope="col" class="px-3 min-h-8 py-2 font-medium">{{ column.label }}</th>
                 {% endfor %}
-                {% set actions %}{% block actions %}{% endblock %}{% endset %}
-                {% if actions|trim %}<th class="px-3 py-2"><span class="sr-only">Actions</span></th>{% endif %}
+                {% if hasActions %}<th scope="col" class="px-3 py-2"><span class="sr-only">{{ 'actions'|trans({}, 'e9li_ux_toolkit') }}</span></th>{% endif %}
             </tr>
         </thead>
         <tbody>
@@ -16,7 +16,7 @@
                     {% for column in columns %}
                         <td class="px-3 py-2 text-ui-text-default">{{ attribute(row, column.key)|default(row[column.key]|default('')) }}</td>
                     {% endfor %}
-                    {% if actions|trim %}<td class="px-3 py-2">{{ actions|raw }}</td>{% endif %}
+                    {% if hasActions %}<td class="px-3 py-2">{{ block('actions') }}</td>{% endif %}
                 </tr>
             {% endfor %}
             {%- block content %}{% endblock -%}

@@ -4,7 +4,7 @@ The bundle ships translations in the `e9li_ux_toolkit` domain for `en`, `de`,
 `de_CH`, `fr`, and `it`. The bundle prepends its `translations/` directory to
 the translator, so the keys are available without configuration.
 
-## Keys
+## Common keys
 
 | Key | en | de | fr | it |
 | --- | --- | --- | --- | --- |
@@ -28,7 +28,10 @@ the translator, so the keys are available without configuration.
 | `add_tag` | Add a tag | Tag hinzufügen | Ajouter une étiquette | Aggiungi un tag |
 | `digit` | Digit | Ziffer | Chiffre | Cifra |
 
-`de_CH` currently mirrors `de`.
+For the complete list, including calendar controls, `remove_tag` (`%tag%`),
+editor actions, clipboard feedback and the theme builder, see the
+[English catalogue](../translations/e9li_ux_toolkit.en.yaml). `de_CH`
+currently mirrors `de`.
 
 ## Overriding
 

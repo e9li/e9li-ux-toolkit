@@ -10,11 +10,8 @@ final class FileUploadTypeTest extends FormTypeTestCase
 {
     public function testSubmitFile(): void
     {
-        $path = tempnam(sys_get_temp_dir(), 'e9li');
-        file_put_contents($path, 'pdf');
-
         $form = $this->factory->create(FileUploadType::class);
-        $form->submit(new UploadedFile($path, 'document.pdf', 'application/pdf', null, true));
+        $form->submit(new UploadedFile(__FILE__, 'document.txt', 'text/plain', null, true));
 
         self::assertTrue($form->isSynchronized());
         self::assertTrue($form->isValid(), (string) $form->getErrors(true, false));

@@ -1,6 +1,15 @@
 import { defineConfig } from '@playwright/test';
 
+const baseURL = process.env.E9LI_BASE_URL || 'http://127.0.0.1:4101';
+
 export default defineConfig({
+  webServer: process.env.E9LI_BASE_URL ? undefined : {
+    cwd: '../showcase',
+    command: 'php -S 127.0.0.1:4101 -t public public/index.php',
+    stderr: process.env.DEBUG ? 'pipe' : 'ignore',
+    url: baseURL,
+    reuseExistingServer: !process.env.CI,
+  },
   testDir: '.',
   testMatch: '**/*.spec.js',
   timeout: 60_000,
@@ -11,13 +20,10 @@ export default defineConfig({
   reporter: [['list']],
   outputDir: './test-results',
   use: {
-    baseURL: process.env.E9LI_BASE_URL || 'http://127.0.0.1:4101',
+    baseURL,
     viewport: { width: 1280, height: 900 },
-    // Stock Google Chrome is not installed. Helium is a local Chromium build.
-    // executablePath belongs in launchOptions; a top-level key is ignored and
-    // Playwright then looks for its own headless shell.
     launchOptions: {
-      executablePath: '/Applications/Helium.app/Contents/MacOS/Helium',
+      executablePath: process.env.E9LI_BROWSER_PATH,
     },
     permissions: ['clipboard-read', 'clipboard-write'],
     trace: 'retain-on-failure',

@@ -5,9 +5,12 @@ export default class extends Controller {
     static values = { css: String, dark: Boolean };
 
     connect() {
-        this.frameTarget.addEventListener("load", () => this.post());
+        this.onLoad = () => this.post();
+        this.frameTarget.addEventListener("load", this.onLoad);
         this.post();
     }
+
+    disconnect() { this.frameTarget.removeEventListener("load", this.onLoad); }
 
     cssValueChanged() { this.post(); }
     darkValueChanged() { this.post(); }

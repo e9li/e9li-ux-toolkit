@@ -24,27 +24,22 @@ final class KanbanBoard
     #[LiveAction]
     public function move(#[LiveArg] string $id, #[LiveArg] string $to, #[LiveArg] int $index): void
     {
-        $card = null;
-        foreach ($this->columns as &$column) {
-            foreach ($column['cards'] as $i => $candidate) {
-                if ($candidate['id'] === $id) {
-                    $card = $candidate;
-                    array_splice($column['cards'], $i, 1);
-                    break 2;
-                }
-            }
-        }
-        unset($column);
-        if (null === $card) {
+        $destination = array_search($to, array_column($this->columns, 'id'), true);
+        if (false === $destination) {
             return;
         }
-        foreach ($this->columns as &$column) {
-            if ($column['id'] !== $to) {
+
+        foreach ($this->columns as $source => $column) {
+            $position = array_search($id, array_column($column['cards'], 'id'), true);
+            if (false === $position) {
                 continue;
             }
-            $index = max(0, min($index, \count($column['cards'])));
-            array_splice($column['cards'], $index, 0, [$card]);
-            break;
+
+            $moved = array_splice($this->columns[$source]['cards'], $position, 1);
+            $index = max(0, min($index, \count($this->columns[$destination]['cards'])));
+            array_splice($this->columns[$destination]['cards'], $index, 0, $moved);
+
+            return;
         }
     }
 }

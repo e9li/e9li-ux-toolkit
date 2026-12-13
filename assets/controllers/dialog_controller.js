@@ -7,11 +7,12 @@ export default class extends Controller {
     connect() {
         this.onClose = () => { this.openValue = false; };
         this.dialogTarget.addEventListener("close", this.onClose);
-        this.dialogTarget.addEventListener("click", (event) => {
+        this.onClick = (event) => {
             if (event.target === this.dialogTarget) {
                 this.dialogTarget.close();
             }
-        });
+        };
+        this.dialogTarget.addEventListener("click", this.onClick);
         if (this.openValue) {
             this.show();
         }
@@ -19,6 +20,7 @@ export default class extends Controller {
 
     disconnect() {
         this.dialogTarget.removeEventListener("close", this.onClose);
+        this.dialogTarget.removeEventListener("click", this.onClick);
     }
 
     openValueChanged(open) {

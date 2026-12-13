@@ -1,11 +1,9 @@
 import { expect, test } from '@playwright/test';
+import { connected } from './support.js';
 
-// Stimulus lazy-loads controllers; wait for module imports to settle before
-// interacting with JS-driven controls.
 async function gotoForms(page) {
   await page.goto('/forms');
-  await page.waitForLoadState('networkidle');
-  await page.waitForTimeout(300);
+  await connected(page.locator('#demo_amount'));
 }
 
 test.describe('forms page', () => {
@@ -36,7 +34,7 @@ test.describe('forms page', () => {
     await page.getByRole('radio', { name: 'Editor' }).check();
     const country = page.locator('[data-controller="e9li--ux-toolkit--searchable-select"]');
     await country.getByRole('button').first().click();
-    await country.getByRole('button', { name: 'Switzerland' }).click();
+    await country.getByRole('option', { name: 'Switzerland' }).click();
 
     await expect(page.locator('[data-controller="e9li--ux-toolkit--tag-input"]')).toContainText('design');
     await page.locator('[data-controller="e9li--ux-toolkit--tag-input"] input[type="text"]').click();
@@ -68,6 +66,24 @@ test.describe('forms page', () => {
     await expect(page.getByText('This value should not be blank.')).toHaveCount(0);
   });
 
+  test('keeps signed grouped amounts and custom attributes after validation', async ({ page }) => {
+    await gotoForms(page);
+    const amount = page.locator('#demo_amount');
+    await amount.fill('-1,200.50');
+    await expect(amount).toHaveValue('-1,200.50');
+    await page.getByRole('button', { name: 'Save' }).click();
+    await expect(page.getByText('Accept the terms to continue.')).toBeVisible();
+    await connected(amount);
+    await expect(amount).toHaveValue('-1,200.50');
+    await expect(amount).not.toHaveAttribute('aria-invalid', 'true');
+    await expect(page.locator('#demo_phone')).toHaveAttribute('autocomplete', 'tel-national');
+    await expect(page.locator('#demo_phone')).toHaveClass(/tabular-nums/);
+    await expect(page.locator('#demo_phone')).toHaveClass(/e9li-control/);
+    await expect(page.locator('#demo_color_trigger')).toHaveAccessibleName('Color');
+    await expect(page.locator('[contenteditable]')).toHaveAccessibleName('Notes');
+    await expect(page.locator('#demo_attachment')).toHaveAttribute('type', 'file');
+  });
+
   test('rejects an invalid color and keeps entered data', async ({ page }) => {
     await gotoForms(page);
     await page.locator('#demo_name').fill('Jane Cooper');
@@ -90,5 +106,6 @@ test.describe('forms page', () => {
     await page.keyboard.type('123');
     await page.getByRole('button', { name: 'Save' }).click();
     await expect(page.getByText('This code should only contain digits.')).toBeVisible();
+    await expect(page.getByLabel('Digit 1', { exact: true })).toHaveAttribute('aria-describedby', 'demo_code_error1');
   });
 });

@@ -1,7 +1,7 @@
 # Components
 
-All components are anonymous Twig components under the `e9li` namespace,
-served from the package (`templates/components`). Use them directly:
+Anonymous Twig components and [Live Components](live-components.md) use the
+`e9li` namespace. Their templates live in `templates/components`:
 
 ```twig
 <twig:e9li:Button variant="solid" color="primary">Save</twig:e9li:Button>
@@ -52,8 +52,8 @@ footer).
 
 ### Table
 
-`columns` (`[{label, key}]`), `rows` (array of maps). Block: `actions`
-(rendered per row when non-empty).
+`columns` (`[{label, key}]`), `rows` (array of maps). When supplied, the
+`actions` block renders inside each row with access to `row` and `loop`.
 
 ### Pagination
 
@@ -122,10 +122,9 @@ Command palette (`<dialog>`) with client-side filtering. `Command`: `id`,
 
 ## Forms
 
-All form controls accept `id`, `name`, `label`, `errors` (list of strings),
-and most accept `size`, `disabled`, `required`, `bare` (skip the `Field`
-wrapper). The [form theme](form-theme.md) renders these components for you;
-use them directly only outside Symfony forms.
+Common props include `id`, `name`, `label`, `errors` (list of strings),
+`size`, `disabled`, `required` and `bare` (skip the `Field` wrapper).
+The [form theme](form-theme.md) renders these components for Symfony forms.
 
 | Component | Extra props | Stimulus controller |
 | --- | --- | --- |

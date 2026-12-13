@@ -1,10 +1,21 @@
 import { Controller } from "@hotwired/stimulus";
 
+let nextId = 0;
+
 export default class extends Controller {
     static targets = ["tab", "panel"];
     static values = { active: String };
 
     connect() {
+        const panels = new Map(this.panelTargets.map((panel) => [panel.dataset.value, panel]));
+        for (const tab of this.tabTargets) {
+            const panel = panels.get(tab.dataset.value);
+            if (!panel) continue;
+            tab.id ||= `e9li-tab-${++nextId}`;
+            panel.id ||= `${tab.id}-panel`;
+            tab.setAttribute("aria-controls", panel.id);
+            panel.setAttribute("aria-labelledby", tab.id);
+        }
         this.show(this.activeValue || this.tabTargets[0]?.dataset.value || "");
     }
 

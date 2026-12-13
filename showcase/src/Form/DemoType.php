@@ -42,8 +42,9 @@ final class DemoType extends AbstractType
             ->add('phone', PhoneType::class, [
                 'required' => false,
                 'region' => 'CH',
+                'attr' => ['autocomplete' => 'tel-national', 'class' => 'tabular-nums'],
             ])
-            ->add('amount', MoneyType::class, ['required' => false, 'currency' => 'CHF'])
+            ->add('amount', MoneyType::class, ['required' => false, 'currency' => 'CHF', 'grouping' => true])
             ->add('code', OtpType::class, ['required' => false, 'label' => 'Verification code'])
             ->add('when', DatePickerType::class, ['required' => false, 'label' => 'Date'])
             ->add('time', TimePickerType::class, ['required' => false, 'label' => 'Time'])
@@ -59,11 +60,13 @@ final class DemoType extends AbstractType
             ->add('country', SearchableChoiceType::class, [
                 'placeholder' => 'Search countries',
                 'choices' => [
-                    'Switzerland' => 'ch',
-                    'Germany' => 'de',
-                    'France' => 'fr',
-                    'Italy' => 'it',
-                    'Austria' => 'at',
+                    'Europe' => [
+                        'Switzerland' => 'ch',
+                        'Germany' => 'de',
+                        'France' => 'fr',
+                        'Italy' => 'it',
+                        'Austria' => 'at',
+                    ],
                 ],
             ])
             ->add('skills', TagInputType::class, [

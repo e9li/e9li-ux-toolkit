@@ -2,7 +2,16 @@
 {% set control %}
     <span class="relative block">
         <span class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-sm text-ui-text-muted">{{ currency }}</span>
-        <input id="{{ id }}" type="text" name="{{ name }}" value="{{ value }}" inputmode="decimal" data-controller="e9li--ux-toolkit--mask" data-e9li--ux-toolkit--mask-kind-value="money" data-action="input->e9li--ux-toolkit--mask#format" class="{{ e9li_input_class(size, errors is not empty, 'pl-14') }}" {% if required %}required aria-required="true"{% endif %} {% if disabled %}disabled{% endif %} {% if errors is not empty %}data-invalid="true" aria-invalid="true"{% endif %} {{ attributes }}>
+        <input id="{{ id }}" type="text" name="{{ name }}" value="{{ value }}" {% if required %}required{% endif %} {% if disabled %}disabled{% endif %} {{ attributes.defaults({
+            class: e9li_input_class(size, errors is not empty, 'pl-14'),
+            inputmode: 'decimal',
+            'data-controller': 'e9li--ux-toolkit--mask',
+            'data-e9li--ux-toolkit--mask-kind-value': 'money',
+            'data-action': 'input->e9li--ux-toolkit--mask#format',
+            'aria-required': required ? 'true' : null,
+            'data-invalid': errors is not empty ? 'true' : null,
+            'aria-invalid': errors is not empty ? 'true' : null
+        }) }}>
     </span>
 {% endset %}
 {% if bare %}{{ control|raw }}{% else %}

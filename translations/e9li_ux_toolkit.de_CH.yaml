@@ -17,3 +17,53 @@ command: Befehle
 choose_color: Farbe wählen
 add_tag: Tag hinzufügen
 digit: Ziffer
+previous_month: Vorheriger Monat
+next_month: Nächster Monat
+remove_tag: '%tag% entfernen'
+hex_color: Hex-Farbe
+actions: Aktionen
+breadcrumb: Brotkrumennavigation
+pagination: Seitennavigation
+copied: Kopiert
+copy_failed: Kopieren fehlgeschlagen
+bold: Fett
+italic: Kursiv
+underline: Unterstrichen
+insertUnorderedList: Aufzählung
+insertOrderedList: Nummerierte Liste
+link: Link
+link_url: Link-Adresse
+theme_builder: Theme-Editor
+theme_instructions: CSS nach dem e9li-Import einfügen.
+showcase: Übersicht
+copy_css: CSS kopieren
+theme_preview: Theme-Vorschau
+dark_preview: Dunkle Vorschau
+customize_dark: Dunkle Farbpaletten anpassen
+palettes: Farbpaletten
+dark_palettes: Dunkle Farbpaletten
+custom: Benutzerdefiniert
+primary: Primär
+success: Erfolg
+warning: Warnung
+danger: Gefahr
+info: Info
+neutral: Neutral
+globals: Allgemein
+radius: Radius
+none: Kein
+small: Klein
+default_size: Standard
+medium: Mittel
+large: Gross
+extra_large: Sehr gross
+full: Vollständig
+font_size: Schriftgrösse
+font_family: Schriftart
+system_default: Systemstandard
+token_overrides: Token anpassen
+token_help: Leere Felder behalten den Standardwert. CSS-Werte direkt eingeben, zum Beispiel
+surfaces: Flächen
+text: Text
+borders: Rahmen
+overlays: Überlagerungen

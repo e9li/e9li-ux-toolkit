@@ -4,6 +4,8 @@ namespace E9li\UxToolkit\Form\Extension;
 
 use E9li\UxToolkit\Form\Type;
 use Symfony\Component\Form\AbstractTypeExtension;
+use Symfony\Component\Form\ChoiceList\View\ChoiceGroupView;
+use Symfony\Component\Form\ChoiceList\View\ChoiceView;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\FormInterface;
 use Symfony\Component\Form\FormView;
@@ -29,6 +31,28 @@ class SearchableChoiceTypeExtension extends AbstractTypeExtension
         }
 
         $view->vars['e9li_searchable'] = $options['e9li_searchable'];
+        if ($options['e9li_searchable'] || \in_array('e9li_searchable_choice', $view->vars['block_prefixes'], true)) {
+            // Keep the original, grouped variables for apps using a different theme.
+            $choices = [];
+            foreach ([$view->vars['preferred_choices'], $view->vars['choices']] as $group) {
+                foreach (self::flatten($group) as $choice) {
+                    $choices[$choice->value] = $choice;
+                }
+            }
+            $view->vars['e9li_choices'] = array_values($choices);
+        }
+    }
+
+    /** @return \Generator<int, ChoiceView> */
+    private static function flatten(array $choices): \Generator
+    {
+        foreach ($choices as $choice) {
+            if ($choice instanceof ChoiceGroupView) {
+                yield from self::flatten($choice->choices);
+            } else {
+                yield $choice;
+            }
+        }
     }
 
     public static function getExtendedTypes(): iterable

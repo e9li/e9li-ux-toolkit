@@ -62,6 +62,11 @@
 {# Labels #}
 
 {%- block form_label -%}
+    {%- if 'e9li_color' in block_prefixes -%}
+        {%- set id = id ~ '_trigger' -%}
+    {%- elseif 'e9li_richtext' in block_prefixes -%}
+        {%- set label_attr = label_attr|merge({id: label_attr.id|default(id ~ '_label')}) -%}
+    {%- endif -%}
     {%- set label_attr = label_attr|merge({class: (label_attr.class|default('') ~ ' block text-sm font-medium text-ui-input-label mb-1')|trim}) -%}
     {{- parent() -}}
 {%- endblock form_label -%}
@@ -160,6 +165,9 @@
 
 {%- block checkbox_widget -%}
     {%- set invalid = errors|length > 0 -%}
+    {%- if invalid -%}
+        {%- set attr = attr|merge({'data-invalid': 'true', 'aria-invalid': 'true'}) -%}
+    {%- endif -%}
     {%- set attr = attr|merge({class: (attr.class|default('') ~ ' peer absolute inset-0 size-full cursor-pointer opacity-0 disabled:cursor-not-allowed')|trim}) -%}
     <span class="relative mt-0.5 inline-flex size-4 shrink-0">
         <input type="checkbox" {{ block('widget_attributes') }}{% if value is defined %} value="{{ value }}"{% endif %}{% if checked %} checked="checked"{% endif %} />
@@ -189,34 +197,40 @@
 {# e9li form types #}
 
 {%- block e9li_phone_widget -%}
-    <twig:e9li:PhoneInput bare id="{{ id }}" name="{{ full_name }}" value="{{ value }}" size="{{ e9li_size|default('md') }}" :errors="errors|map(e => e.message)" :disabled="disabled" :required="required" />
+    <twig:e9li:PhoneInput {{ ...attr }} bare id="{{ id }}" name="{{ full_name }}" value="{{ value }}" size="{{ e9li_size|default('md') }}" :errors="errors|map(e => e.message)" :disabled="disabled" :required="required" />
 {%- endblock -%}
 
 {%- block e9li_money_widget -%}
-    <twig:e9li:MoneyInput bare id="{{ id }}" name="{{ full_name }}" value="{{ value }}" currency="{{ currency|default('CHF') }}" size="{{ e9li_size|default('md') }}" :errors="errors|map(e => e.message)" :disabled="disabled" :required="required" />
+    <twig:e9li:MoneyInput {{ ...attr }} bare id="{{ id }}" name="{{ full_name }}" value="{{ value }}" currency="{{ currency|default('CHF') }}" size="{{ e9li_size|default('md') }}" :errors="errors|map(e => e.message)" :disabled="disabled" :required="required" data-e9li--ux-toolkit--mask-grouping-value="{{ grouping ? 'true' : 'false' }}" />
 {%- endblock -%}
 
 {%- block e9li_otp_widget -%}
-    <twig:e9li:OtpInput bare id="{{ id }}" name="{{ full_name }}" value="{{ value }}" length="{{ length }}" size="{{ e9li_size|default('md') }}" :errors="errors|map(e => e.message)" :disabled="disabled" />
+    <twig:e9li:OtpInput {{ ...attr }} bare id="{{ id }}" name="{{ full_name }}" value="{{ value }}" length="{{ length }}" size="{{ e9li_size|default('md') }}" :errors="errors|map(e => e.message)" :disabled="disabled" :required="required" />
 {%- endblock -%}
 
 {%- block e9li_date_widget -%}
-    <twig:e9li:Datepicker bare id="{{ id }}" name="{{ full_name }}" value="{{ value }}" size="{{ e9li_size|default('md') }}" :errors="errors|map(e => e.message)" :disabled="disabled" :required="required" />
+    <twig:e9li:Datepicker {{ ...attr }} bare id="{{ id }}" name="{{ full_name }}" value="{{ value }}" size="{{ e9li_size|default('md') }}" :errors="errors|map(e => e.message)" :disabled="disabled" :required="required" />
 {%- endblock -%}
 
 {%- block e9li_time_widget -%}
-    <twig:e9li:Timepicker bare id="{{ id }}" name="{{ full_name }}" value="{{ value }}" size="{{ e9li_size|default('md') }}" :errors="errors|map(e => e.message)" :disabled="disabled" :required="required" />
+    <twig:e9li:Timepicker {{ ...attr }} bare id="{{ id }}" name="{{ full_name }}" value="{{ value }}" size="{{ e9li_size|default('md') }}" :errors="errors|map(e => e.message)" :disabled="disabled" :required="required" />
 {%- endblock -%}
 
 {%- block e9li_color_widget -%}
-    <twig:e9li:ColorPicker bare id="{{ id }}" name="{{ full_name }}" value="{{ value|default('#3b82f6') }}" :errors="errors|map(e => e.message)" :disabled="disabled" />
+    <twig:e9li:ColorPicker {{ ...attr }} bare id="{{ id }}" name="{{ full_name }}" value="{{ value|default('#000000') }}" :errors="errors|map(e => e.message)" :disabled="disabled" />
 {%- endblock -%}
 
 {%- block e9li_richtext_widget -%}
-    <twig:e9li:RichText bare id="{{ id }}" name="{{ full_name }}" value="{{ value }}" :errors="errors|map(e => e.message)" :disabled="disabled" :required="required" />
+    {%- if label is not same as(false) and attr['aria-label'] is not defined and attr['aria-labelledby'] is not defined -%}
+        {%- set attr = attr|merge({'aria-labelledby': label_attr.id|default(id ~ '_label')}) -%}
+    {%- endif -%}
+    <twig:e9li:RichText {{ ...attr }} bare id="{{ id }}" name="{{ full_name }}" value="{{ value }}" :errors="errors|map(e => e.message)" :disabled="disabled" :required="required" />
 {%- endblock -%}
 
 {%- block e9li_switch_widget -%}
+    {%- if errors|length > 0 -%}
+        {%- set attr = attr|merge({'data-invalid': 'true', 'aria-invalid': 'true'}) -%}
+    {%- endif -%}
     {%- set attr = attr|merge({class: (attr.class|default('') ~ ' peer sr-only')|trim}) -%}
     <input type="checkbox" {{ block('widget_attributes') }}{% if value is defined %} value="{{ value }}"{% endif %}{% if checked %} checked="checked"{% endif %} role="switch">
 {%- endblock -%}
@@ -226,21 +240,25 @@
 {%- endblock -%}
 
 {%- block e9li_searchable_choice_widget -%}
-    {%- set options = [] -%}
-    {%- for choice in choices -%}
-        {%- set options = options|merge([{value: choice.value, label: choice_translation_domain is same as(false) ? choice.label : choice.label|trans(choice.labelTranslationParameters, choice_translation_domain)}]) -%}
-    {%- endfor -%}
+    {%- set options = (e9li_choices ?? choices)|map(choice => {
+        value: choice.value,
+        label: choice_translation_domain is same as(false) ? choice.label : choice.label|trans(choice.labelTranslationParameters, choice_translation_domain),
+        disabled: choice.attr.disabled|default(false)
+    }) -%}
     {%- set translated_placeholder = null -%}
     {%- if placeholder is defined and placeholder is not none and placeholder is not same as(false) -%}
         {%- set translated_placeholder = translation_domain is same as(false) ? placeholder : placeholder|trans({}, translation_domain) -%}
     {%- endif -%}
-    <twig:e9li:SearchableSelect bare id="{{ id }}" name="{{ full_name }}" :options="options" value="{{ value }}" placeholder="{{ translated_placeholder }}" size="{{ e9li_size|default('md') }}" :errors="errors|map(e => e.message)" :disabled="disabled" :required="required" />
+    <twig:e9li:SearchableSelect {{ ...attr }} bare id="{{ id }}" name="{{ full_name }}" :options="options" value="{{ value }}" placeholder="{{ translated_placeholder }}" size="{{ e9li_size|default('md') }}" :errors="errors|map(e => e.message)" :disabled="disabled" :required="required" />
 {%- endblock -%}
 
 {%- block e9li_tag_input_widget -%}
-    <twig:e9li:TagInput bare id="{{ id }}" name="{{ full_name }}" value="{{ value }}" placeholder="{{ attr.placeholder|default(null) }}" separator="{{ separator|default(',') }}" size="{{ e9li_size|default('md') }}" :errors="errors|map(e => e.message)" :disabled="disabled" :required="required" />
+    <twig:e9li:TagInput {{ ...attr }} bare id="{{ id }}" name="{{ full_name }}" value="{{ value }}" separator="{{ separator|default(',') }}" size="{{ e9li_size|default('md') }}" :errors="errors|map(e => e.message)" :disabled="disabled" :required="required" />
 {%- endblock -%}
 
 {%- block e9li_file_upload_widget -%}
-    <twig:e9li:FileUpload id="{{ id }}" name="{{ full_name }}" :multiple="attr.multiple is defined" accept="{{ accept|default(null) }}" :disabled="disabled" :required="required" />
+    {%- if errors|length > 0 -%}
+        {%- set attr = attr|merge({'data-invalid': 'true', 'aria-invalid': 'true'}) -%}
+    {%- endif -%}
+    <twig:e9li:FileUpload {{ ...attr }} id="{{ id }}" name="{{ full_name }}" :multiple="attr.multiple|default(false)" :accept="accept ?? attr.accept ?? null" :disabled="disabled" :required="required" />
 {%- endblock -%}

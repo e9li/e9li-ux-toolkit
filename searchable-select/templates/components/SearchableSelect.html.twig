@@ -1,22 +1,29 @@
 {%- props id = null, name = null, options = [], value = null, label = null, placeholder = null, errors = [], bare = false, size = 'md', disabled = false, required = false -%}
 {% set selected = options|filter(o => o.value == value)|first %}
+{% set id = id|default('e9li-select-' ~ random()) %}
+{% set search = placeholder|default('search'|trans({}, 'e9li_ux_toolkit')) %}
 {% set control %}
-    <div data-controller="e9li--ux-toolkit--searchable-select" data-e9li--ux-toolkit--searchable-select-placeholder-value="{{ placeholder|default('search'|trans({}, 'e9li_ux_toolkit')) }}">
+    <div data-controller="e9li--ux-toolkit--searchable-select">
         <input type="hidden" name="{{ name }}" value="{{ value }}" data-search-value {% if disabled %}disabled{% endif %}>
-        <button type="button" id="{{ id }}" class="{{ e9li_input_class(size, errors is not empty, 'relative pr-9 text-left') }}" data-action="e9li--ux-toolkit--searchable-select#toggle" {% if disabled %}disabled{% endif %} {% if errors is not empty %}data-invalid="true" aria-invalid="true"{% endif %} {% if required %}aria-required="true"{% endif %} {{ attributes }}>
-            <span class="block truncate" data-e9li--ux-toolkit--searchable-select-target="label">{{ selected.label|default(placeholder|default('search'|trans({}, 'e9li_ux_toolkit'))) }}</span>
+        <button type="button" id="{{ id }}" aria-haspopup="listbox" aria-expanded="false" aria-controls="{{ id }}_options" data-e9li--ux-toolkit--searchable-select-target="trigger" {% if disabled %}disabled{% endif %} {{ attributes.defaults({
+            class: e9li_input_class(size, errors is not empty, 'relative pr-9 text-left'),
+            'data-action': 'click->e9li--ux-toolkit--searchable-select#toggle keydown.down->e9li--ux-toolkit--searchable-select#toggle',
+            'data-invalid': errors is not empty ? 'true' : null,
+            'aria-invalid': errors is not empty ? 'true' : null
+        }) }}>
+            <span class="block truncate" data-e9li--ux-toolkit--searchable-select-target="label">{{ selected.label|default(search) }}</span>
             <span class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3 text-ui-input-icon">
                 <twig:e9li:Icon name="chevron-down" class="size-4" />
             </span>
         </button>
         <div popover data-e9li-popover data-e9li--ux-toolkit--searchable-select-target="panel" class="z-ui-dropdown w-72 p-2">
-            <input type="search" class="{{ e9li_input_class('sm') }}" placeholder="{{ placeholder|default('search'|trans({}, 'e9li_ux_toolkit')) }}" data-e9li--ux-toolkit--searchable-select-target="input" data-action="input->e9li--ux-toolkit--searchable-select#filter">
-            <ul class="mt-1 max-h-60 overflow-y-auto" role="listbox">
+            <input type="search" role="combobox" aria-label="{{ search }}" aria-expanded="true" aria-controls="{{ id }}_options" aria-autocomplete="list" {% if required %}aria-required="true"{% endif %} class="{{ e9li_input_class('sm') }}" placeholder="{{ search }}" data-e9li--ux-toolkit--searchable-select-target="input" data-action="input->e9li--ux-toolkit--searchable-select#filter keydown->e9li--ux-toolkit--searchable-select#keydown">
+            <ul class="mt-1 max-h-60 overflow-y-auto" role="listbox" id="{{ id }}_options" aria-label="{{ search }}">
                 {% for option in options %}
-                    <li><button type="button" class="flex min-h-8 w-full items-center rounded-default px-2 text-left text-sm hover:bg-ui-bg-hover" data-e9li--ux-toolkit--searchable-select-target="option" data-value="{{ option.value }}" data-label="{{ option.label }}" data-action="e9li--ux-toolkit--searchable-select#choose">{{ option.label }}</button></li>
+                    <li role="presentation"><button type="button" role="option" tabindex="-1" id="{{ id }}_option_{{ loop.index }}" aria-selected="{{ value == option.value ? 'true' : 'false' }}" {% if option.disabled|default(false) %}disabled aria-disabled="true"{% endif %} class="flex min-h-8 w-full items-center rounded-default px-2 text-left text-sm hover:bg-ui-bg-hover data-[active=true]:bg-ui-bg-selected aria-selected:font-medium disabled:opacity-60" data-e9li--ux-toolkit--searchable-select-target="option" data-value="{{ option.value }}" data-label="{{ option.label }}" data-action="e9li--ux-toolkit--searchable-select#choose">{{ option.label }}</button></li>
                 {% endfor %}
             </ul>
-            <p data-e9li--ux-toolkit--searchable-select-target="empty" hidden class="px-2 py-3 text-sm text-ui-text-muted">{{ 'no_results'|trans({}, 'e9li_ux_toolkit') }}</p>
+            <p data-e9li--ux-toolkit--searchable-select-target="empty" role="status" hidden class="px-2 py-3 text-sm text-ui-text-muted">{{ 'no_results'|trans({}, 'e9li_ux_toolkit') }}</p>
         </div>
     </div>
 {% endset %}

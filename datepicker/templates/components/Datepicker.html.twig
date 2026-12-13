@@ -2,13 +2,19 @@
 {% set control %}
     <div data-controller="e9li--ux-toolkit--datepicker" data-e9li--ux-toolkit--datepicker-locale-value="{{ locale|default(e9li_locale()|default(app.request.locale|default('en'))) }}">
         <div class="relative">
-            <input id="{{ id }}" type="text" name="{{ name }}" value="{{ value }}" inputmode="numeric" autocomplete="off" placeholder="YYYY-MM-DD" data-e9li--ux-toolkit--datepicker-target="input" class="{{ e9li_input_class(size, errors is not empty, 'pr-9') }}" {% if required %}required aria-required="true"{% endif %} {% if disabled %}disabled{% endif %} {% if errors is not empty %}data-invalid="true" aria-invalid="true"{% endif %} {{ attributes }}>
+            <input id="{{ id }}" type="text" name="{{ name }}" value="{{ value }}" data-e9li--ux-toolkit--datepicker-target="input" {% if required %}required{% endif %} {% if disabled %}disabled{% endif %} {{ attributes.defaults({
+                class: e9li_input_class(size, errors is not empty, 'pr-9'),
+                inputmode: 'numeric', autocomplete: 'off', placeholder: 'YYYY-MM-DD',
+                'aria-required': required ? 'true' : null,
+                'data-invalid': errors is not empty ? 'true' : null,
+                'aria-invalid': errors is not empty ? 'true' : null
+            }) }}>
             <button type="button" class="absolute inset-y-0 right-0 flex items-center px-2 text-ui-input-icon" data-action="e9li--ux-toolkit--datepicker#toggle" aria-label="{{ 'choose_date'|trans({}, 'e9li_ux_toolkit') }}" {% if disabled %}disabled{% endif %}>
                 <twig:e9li:Icon name="calendar" class="size-4.5" />
             </button>
         </div>
         <div popover data-e9li-popover data-e9li--ux-toolkit--datepicker-target="panel" class="z-ui-dropdown w-72 p-3">
-            <div data-e9li--ux-toolkit--datepicker-target="grid" data-calendar-grid></div>
+            <div data-e9li--ux-toolkit--datepicker-target="grid" data-calendar-grid data-action="keydown->e9li--ux-toolkit--datepicker#keydown" data-previous="{{ 'previous_month'|trans({}, 'e9li_ux_toolkit') }}" data-next="{{ 'next_month'|trans({}, 'e9li_ux_toolkit') }}"></div>
             <button type="button" class="mt-2 text-sm text-ui-text-muted hover:text-ui-text-default" data-action="e9li--ux-toolkit--datepicker#clear">{{ 'clear'|trans({}, 'e9li_ux_toolkit') }}</button>
         </div>
     </div>

@@ -1,5 +1,19 @@
 # Upgrading
 
+## 0.2.1 → 0.2.2
+
+Rebuild your CSS and refresh the controller assets. If you copied recipes,
+compare your overrides with `templates/components/` before merging changes.
+
+Check any custom selectors:
+
+- `FileUpload` now places `id` on the file input so the label targets the control.
+- `ColorPicker` keeps `id` on its hidden value and adds `id_trigger` to the
+  button (for example, `color_trigger` for `id="color"`).
+- Client-side `SearchableSelect` results use the `option` role inside a listbox.
+
+See the [changelog](../CHANGELOG.md) for the fixes in this patch.
+
 ## 0.1 → 0.2
 
 ### Namespaces

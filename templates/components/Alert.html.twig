@@ -1,5 +1,5 @@
 {%- props color = 'info', variant = 'soft', title = null, icon = null, closeable = false -%}
-<div role="status" class="{{ e9li_alert_class(variant, color) }} {{ attributes.render('class') }}" data-controller="e9li--ux-toolkit--dismiss" {{ attributes.without('class') }}>
+<div {{ attributes.defaults({role: 'status', class: e9li_alert_class(variant, color), 'data-controller': 'e9li--ux-toolkit--dismiss'}) }}>
     {% if icon %}<twig:e9li:Icon name="{{ icon }}" class="size-5 shrink-0" />{% endif %}
     <div class="min-w-0 flex-1">
         {% if title %}<p class="font-semibold leading-snug">{{ title }}</p>{% endif %}

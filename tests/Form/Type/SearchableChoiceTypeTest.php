@@ -26,6 +26,17 @@ final class SearchableChoiceTypeTest extends FormTypeTestCase
         self::assertContains('e9li_searchable_choice', $form->createView()->vars['block_prefixes']);
     }
 
+    public function testGroupedChoicesKeepPreferredOptionsOnceAndPreserveNativeGroups(): void
+    {
+        $form = $this->factory->create(SearchableChoiceType::class, 'ch', [
+            'choices' => ['Europe' => ['Central' => self::CHOICES], 'Other' => ['Japan' => 'jp']],
+            'preferred_choices' => ['de'],
+        ]);
+        $vars = $form->createView()->vars;
+        self::assertSame(['de', 'ch', 'jp'], array_column($vars['e9li_choices'], 'value'));
+        self::assertArrayHasKey('Europe', $vars['choices']);
+    }
+
     public function testSubmitUnknownChoiceIsInvalid(): void
     {
         $form = $this->factory->create(SearchableChoiceType::class, null, ['choices' => self::CHOICES]);

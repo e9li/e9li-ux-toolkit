@@ -3,7 +3,7 @@
 {% set thumb = { sm: 'size-3 peer-checked:translate-x-3', md: 'size-4 peer-checked:translate-x-4', lg: 'size-5 peer-checked:translate-x-5' } %}
 <label class="inline-flex items-start gap-3 {{ attributes.render('class') }}">
     <span class="relative inline-flex shrink-0 mt-0.5">
-        <input id="{{ id }}" type="checkbox" name="{{ name }}" value="1" class="peer sr-only" {% if checked %}checked{% endif %} {% if disabled %}disabled{% endif %} role="switch">
+        <input id="{{ id }}" type="checkbox" name="{{ name }}" class="peer sr-only" {% if checked %}checked{% endif %} {% if disabled %}disabled{% endif %} role="switch" {{ attributes.without('class').defaults({value: '1'}) }}>
         <span class="{{ track[size]|default(track.md) }} rounded-full bg-ui-switch-track-off peer-checked:bg-ui-primary-600 peer-focus-visible:ring-1 peer-focus-visible:ring-ui-primary-500/20 transition-colors"></span>
         <span class="absolute top-0.5 left-0.5 {{ thumb[size]|default(thumb.md) }} rounded-full bg-ui-switch-thumb transition-transform"></span>
     </span>

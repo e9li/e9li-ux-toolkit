@@ -34,6 +34,7 @@ final class MoneyType extends AbstractType
     public function buildView(FormView $view, FormInterface $form, array $options): void
     {
         $view->vars['currency'] = $options['currency'];
+        $view->vars['grouping'] = $options['grouping'];
     }
 
     public function getBlockPrefix(): string

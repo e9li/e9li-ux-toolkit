@@ -1,5 +1,5 @@
 {%- props name, options = [], value = null, label = null, description = null, disabled = false -%}
-<fieldset class="{{ attributes.render('class') }}">
+<fieldset {{ attributes }}>
     {% if label %}<legend class="block text-sm font-medium text-ui-input-label mb-1">{{ label }}</legend>{% endif %}
     <div class="flex flex-col gap-2">
         {% for option in options %}

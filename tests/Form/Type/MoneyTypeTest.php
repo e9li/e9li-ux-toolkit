@@ -7,10 +7,34 @@ use E9li\UxToolkit\Tests\Form\FormTypeTestCase;
 
 final class MoneyTypeTest extends FormTypeTestCase
 {
+    private string $originalLocale;
+
     protected function setUp(): void
     {
+        $this->originalLocale = \Locale::getDefault();
         \Locale::setDefault('en');
         parent::setUp();
+    }
+
+    protected function tearDown(): void
+    {
+        \Locale::setDefault($this->originalLocale);
+        parent::tearDown();
+    }
+
+    public function testLocalizedAmountsRoundTripWithoutLosingSignOrPrecision(): void
+    {
+        foreach (['en_US', 'de_DE', 'de_CH', 'fr_FR'] as $locale) {
+            \Locale::setDefault($locale);
+            $options = ['grouping' => true, 'scale' => 3, 'divisor' => 1000];
+            $form = $this->factory->create(MoneyType::class, -1200501, $options);
+            $vars = $form->createView()->vars;
+            self::assertTrue($vars['grouping']);
+            $form->submit($vars['value']);
+
+            self::assertTrue($form->isValid(), $locale);
+            self::assertSame(-1200501, $form->getData(), $locale);
+        }
     }
 
     public function testSubmitReturnsIntegerCents(): void

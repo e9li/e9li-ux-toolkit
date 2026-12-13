@@ -17,3 +17,53 @@ command: Command
 choose_color: Choose a color
 add_tag: Add a tag
 digit: Digit
+previous_month: Previous month
+next_month: Next month
+remove_tag: Remove %tag%
+hex_color: Hex color
+actions: Actions
+breadcrumb: Breadcrumb
+pagination: Pagination
+copied: Copied
+copy_failed: Copy failed
+bold: Bold
+italic: Italic
+underline: Underline
+insertUnorderedList: Bulleted list
+insertOrderedList: Numbered list
+link: Link
+link_url: Link URL
+theme_builder: Theme builder
+theme_instructions: Paste the CSS after the e9li import.
+showcase: Showcase
+copy_css: Copy CSS
+theme_preview: Theme preview
+dark_preview: Dark preview
+customize_dark: Customize dark palettes
+palettes: Palettes
+dark_palettes: Dark palettes
+custom: Custom
+primary: Primary
+success: Success
+warning: Warning
+danger: Danger
+info: Info
+neutral: Neutral
+globals: Globals
+radius: Radius
+none: None
+small: Small
+default_size: Default
+medium: Medium
+large: Large
+extra_large: Extra large
+full: Full
+font_size: Font size
+font_family: Font family
+system_default: System default
+token_overrides: Token overrides
+token_help: Leave a field empty to keep the stock token. Values are raw CSS, for example
+surfaces: Surfaces
+text: Text
+borders: Borders
+overlays: Overlays

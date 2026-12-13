@@ -57,7 +57,7 @@ Localized amount with a currency prefix. Built on Symfony's `MoneyType`.
 | `input` | string | `integer` | `integer`, `float`, or `string` |
 | `divisor` | int | `100` | Model units per displayed unit |
 | `scale` | int | `2` | Decimal places |
-| `grouping` | bool | `false` | Thousands separator |
+| `grouping` | bool | `false` | Locale-specific thousands separator. Grouped inputs pass through unchanged to Symfony. |
 
 ```php
 // getData() returns 120050
@@ -171,8 +171,9 @@ Single-select choice with a client-side search popover.
 - Block prefix: `e9li_searchable_choice`
 - Data: the selected choice value
 
-Grouped choices (optgroups) are flattened; group labels are not rendered.
-For server-side filtering of large datasets, use the
+Grouped choices (optgroups) are flattened; preferred choices come first
+without duplicates. Group labels are not rendered.
+For server-side filtering of a supplied list, use the
 [`SearchableSelectLive` component](live-components.md) directly.
 
 ```php

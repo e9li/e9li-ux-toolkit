@@ -106,6 +106,9 @@ test.describe('showcase', () => {
     const column = page.locator('[data-column="done"]');
     await expect(column.locator('[data-id="privacy"]')).toBeVisible();
     await expect(page.locator('[data-column="planned"] [data-id="privacy"]')).toHaveCount(0);
+    // The controller moves the card optimistically; only the server updates counts.
+    await expect(column.locator('header span')).toHaveText('2');
+    await expect(page.locator('[data-column="planned"] header span')).toHaveText('0');
   });
 
   test('tooltips, alerts, loading, and progress', async ({ page }) => {
@@ -115,6 +118,7 @@ test.describe('showcase', () => {
     const tip = right.locator('[role="tooltip"]');
     await expect.poll(() => tip.evaluate((el) => el.matches(':popover-open'))).toBe(true);
     await expect(tip).toContainText('Opens to the right');
+    await expect(right.getByRole('button', { name: 'Right' })).toHaveAccessibleDescription('Opens to the right');
     const alerts = section(page, 'alerts').locator('[data-controller="e9li--ux-toolkit--dismiss"]');
     await connected(alerts.first());
     const before = await alerts.count();
@@ -142,6 +146,8 @@ test.describe('showcase', () => {
     const money = inputs.getByLabel('Amount');
     await money.fill('99,5');
     await expect(money).toHaveValue('99.5');
+    await money.fill('-123.456');
+    await expect(money).toHaveValue('-123.456');
 
     const otp = inputs.locator('[data-controller="e9li--ux-toolkit--otp"]');
     await otp.locator('input').first().click();
@@ -175,10 +181,21 @@ test.describe('showcase', () => {
     await client.getByRole('button').click();
     await expect.poll(() => client.locator('[popover]').evaluate((el) => el.matches(':popover-open'))).toBe(true);
     await client.locator('input[type="search"]').fill('fr');
-    await client.getByRole('button', { name: 'France' }).click();
+    await client.getByRole('option', { name: 'France' }).click();
     await expect(client.locator('input[type="hidden"]')).toHaveValue('fr');
     await expect(client.getByText('France').first()).toBeVisible();
     await expect.poll(() => client.locator('[popover]').evaluate((el) => el.matches(':popover-open'))).toBe(false);
+    await client.getByRole('button').press('ArrowDown');
+    const filter = client.getByRole('combobox');
+    await expect(filter).toBeFocused();
+    await expect(filter).toHaveValue('');
+    await expect(client.getByRole('option', { name: 'France' })).toHaveAttribute('aria-selected', 'true');
+    await filter.fill('Ger');
+    await filter.press('ArrowDown');
+    await expect(filter).toHaveAttribute('aria-activedescendant', await client.getByRole('option', { name: 'Germany' }).getAttribute('id'));
+    await filter.press('Enter');
+    await expect(client.locator('input[type="hidden"]')).toHaveValue('de');
+    await expect(client.getByRole('button')).toBeFocused();
 
     const live = page.locator('[data-live-name-value="e9li:SearchableSelectLive"]');
     await live.scrollIntoViewIfNeeded();
@@ -204,6 +221,45 @@ test.describe('showcase', () => {
     await expect(dialog).toHaveJSProperty('open', false);
   });
 
+  test('date picker accepts Symfony locales and crosses month boundaries by keyboard', async ({ page }) => {
+    const date = section(page, 'pickers').locator('[data-controller="e9li--ux-toolkit--datepicker"]');
+    await date.evaluate((el) => {
+      const copy = el.cloneNode(true);
+      copy.setAttribute('data-e9li--ux-toolkit--datepicker-locale-value', 'de_CH');
+      copy.querySelector('input').value = '2026-01-31';
+      el.replaceWith(copy);
+    });
+    await connected(date);
+    await date.getByRole('button', { name: 'Choose a date' }).click();
+    await expect(date.locator('[data-iso="2026-01-31"]')).toBeFocused();
+    await page.keyboard.press('ArrowLeft');
+    await expect(date.locator('[data-iso="2026-01-30"]')).toBeFocused();
+    await page.keyboard.press('ArrowRight');
+    await page.keyboard.press('ArrowRight');
+    await expect(date.locator('[data-iso="2026-02-01"]')).toBeFocused();
+    await expect(date.locator('[data-calendar-grid]')).toContainText('Februar');
+    await page.keyboard.press('Enter');
+    await expect(page.locator('#demo-date')).toHaveValue('2026-02-01');
+  });
+
+  test('tag separators work for typing, pasted values and removal', async ({ page }) => {
+    const tags = section(page, 'form-inputs').locator('[data-controller="e9li--ux-toolkit--tag-input"]');
+    await tags.evaluate((el) => {
+      const copy = el.cloneNode(true);
+      copy.setAttribute('data-e9li--ux-toolkit--tag-input-separator-value', ';');
+      copy.querySelector('input[type=hidden]').value = 'first';
+      el.replaceWith(copy);
+    });
+    await connected(tags);
+    const input = tags.getByRole('textbox');
+    await input.pressSequentially('a,b;');
+    await input.fill('c;d;c');
+    await input.press('Enter');
+    await expect(tags.locator('input[type=hidden]')).toHaveValue('first;a,b;c;d');
+    await tags.getByRole('button', { name: 'Remove a,b' }).click();
+    await expect(tags.locator('input[type=hidden]')).toHaveValue('first;c;d');
+  });
+
   test('date, time, and color pickers', async ({ page }) => {
     const pickers = section(page, 'pickers');
     const date = pickers.locator('[data-controller="e9li--ux-toolkit--datepicker"]');
@@ -220,8 +276,14 @@ test.describe('showcase', () => {
     await connected(time);
     await pickers.getByRole('button', { name: 'Choose a time' }).click();
     await expect.poll(() => time.locator('[popover]').evaluate((el) => el.matches(':popover-open'))).toBe(true);
-    await time.getByRole('button', { name: '14', exact: true }).click();
-    await time.getByRole('button', { name: '30', exact: true }).click();
+    const hour = time.getByRole('button', { name: '14', exact: true });
+    const minute = time.getByRole('button', { name: '30', exact: true });
+    await hour.press('Enter');
+    await expect(hour).toBeFocused();
+    await minute.press('Enter');
+    await expect(minute).toBeFocused();
+    await expect(hour).toHaveAttribute('aria-pressed', 'true');
+    await expect(minute).toHaveAttribute('aria-pressed', 'true');
     await expect(page.locator('#demo-time')).toHaveValue('14:30');
 
     const color = pickers.locator('[data-controller="e9li--ux-toolkit--color-picker"]');
@@ -230,6 +292,8 @@ test.describe('showcase', () => {
     await expect.poll(() => color.locator('[popover]').evaluate((el) => el.matches(':popover-open'))).toBe(true);
     await color.getByRole('button', { name: '#ef4444' }).click();
     await expect(color.locator('input[type="hidden"]')).toHaveValue('#ef4444');
+    await expect(color.locator('input[type="color"]')).toHaveValue('#ef4444');
+    await expect(color.getByRole('button').first()).toContainText('#ef4444');
     const swatch = await color.locator('[data-e9li--ux-toolkit--color-picker-target="swatch"]').evaluate((el) => getComputedStyle(el).backgroundColor);
     expect(swatch).not.toBe('rgba(0, 0, 0, 0)');
   });
@@ -257,12 +321,36 @@ test.describe('showcase', () => {
     await page.keyboard.type('Yes');
     await expect(section(page, 'rich-text').locator('textarea')).toHaveValue(/<b>Yes<\/b>/);
 
-    const file = path.join(process.cwd(), 'artifacts', 'sample.txt');
-    fs.mkdirSync(path.dirname(file), { recursive: true });
-    fs.writeFileSync(file, 'hello');
     await connected(section(page, 'files').locator('[data-controller="e9li--ux-toolkit--file-upload"]'));
-    await section(page, 'files').locator('input[type="file"]').setInputFiles(file);
+    await section(page, 'files').locator('input[type="file"]').setInputFiles({
+      name: 'sample.txt', mimeType: 'text/plain', buffer: Buffer.from('hello'),
+    });
     await expect(section(page, 'files')).toContainText('sample.txt');
+  });
+
+  test('a disabled drop zone and a multi-file drop leave a single file untouched', async ({ page }) => {
+    const upload = section(page, 'files').locator('[data-controller="e9li--ux-toolkit--file-upload"]');
+    await connected(upload);
+    const drop = (names) => upload.evaluate((el, files) => {
+      const dataTransfer = new DataTransfer();
+      for (const name of files) dataTransfer.items.add(new File(['text'], name));
+      el.querySelector('input').dispatchEvent(new DragEvent('drop', { bubbles: true, dataTransfer }));
+    }, names);
+    await drop(['first.txt']);
+    await expect(upload).toContainText('first.txt');
+    await drop(['second.txt', 'third.txt']);
+    await expect(upload).toContainText('first.txt');
+    await upload.evaluate((el) => {
+      const fieldset = document.createElement('fieldset');
+      fieldset.disabled = true;
+      el.before(fieldset);
+      fieldset.append(el);
+    });
+    await connected(upload);
+    await expect(upload.locator('input')).toBeDisabled();
+    await drop(['disabled.txt']);
+    await expect(upload).toContainText('first.txt');
+    expect(await upload.locator('input').evaluate((el) => el.files[0].name)).toBe('first.txt');
   });
 
   test('dialogs, sheet, and dropdown', async ({ page }) => {
@@ -304,6 +392,7 @@ test.describe('showcase', () => {
     await connected(tabs.locator('[data-controller="e9li--ux-toolkit--tabs"]'));
     await tabs.getByRole('tab', { name: 'Activity' }).click();
     await expect(tabs.getByRole('tab', { name: 'Activity' })).toHaveAttribute('aria-selected', 'true');
+    await expect(tabs.getByRole('tabpanel', { name: 'Activity' })).toBeVisible();
     await expect(tabs.locator('[role="tabpanel"][data-value="activity"]')).toContainText('Activity panel.');
     await expect(tabs.locator('[role="tabpanel"][data-value="overview"]')).toBeHidden();
     await tabs.getByRole('tab', { name: 'Activity' }).press('ArrowLeft');

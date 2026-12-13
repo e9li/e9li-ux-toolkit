@@ -14,9 +14,11 @@ and Tailwind CSS v4.
 - [Theming](theming.md) — palettes, tokens, dark mode
 - [Translations](translations.md) — `e9li_ux_toolkit` domain keys
 - [Extending](extending.md) — custom components, controllers, kits
-- [Upgrading](upgrading.md) — 0.1 → 0.2 migration guide
+- [Upgrading](upgrading.md) — migration guide and 0.2.2 selector changes
 
 ## Quickstart
+
+Register the [private Composer repository](installation.md) first.
 
 ```shell
 composer require e9li/ux-toolkit
@@ -58,12 +60,14 @@ edit a recipe by hand.
 
 ## Showcase
 
-`showcase/` is a Symfony app used to exercise the library. It is not part of
-the Composer package.
+`showcase/` is a separate Symfony app. Its Composer path repository
+symlinks the local toolkit checkout.
 
 ```shell
 cd showcase
-symfony serve --port=4101
+composer install
+php bin/console tailwind:build
+symfony serve --port=4101 --no-tls
 ```
 
 - `/` component showcase
@@ -78,10 +82,5 @@ composer install
 ./vendor/bin/phpunit
 ```
 
-Browser tests cover every showcase section, the form page, and the theme
-builder. The showcase server has to be running on port 4101.
-
-```shell
-cd showcase && symfony serve --port=4101
-cd e2e && npm install && npm test
-```
+Browser tests cover the gallery, form page, and theme builder. See the
+[test setup](../README.md#tests) for installing Chromium and starting the suite.

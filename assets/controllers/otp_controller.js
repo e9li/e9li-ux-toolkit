@@ -25,5 +25,6 @@ export default class extends Controller {
 
     sync() {
         this.hiddenTarget.value = this.digitTargets.map((field) => field.value).join("");
+        this.hiddenTarget.dispatchEvent(new Event("change", { bubbles: true }));
     }
 }

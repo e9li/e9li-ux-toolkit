@@ -1,4 +1,4 @@
-<div {{ attributes }} data-action="e9li-kanban-move->live#action" data-live-action-param="move">
+<div {{ attributes.defaults({'data-action': 'e9li-kanban-move->live#action'}) }} data-live-action-param="move">
     <div data-controller="e9li--ux-toolkit--kanban" class="flex gap-4 overflow-x-auto pb-2">
         {% for column in columns %}
             <section class="flex w-72 shrink-0 flex-col rounded-default border border-ui-border-muted bg-ui-bg-subtle" data-e9li--ux-toolkit--kanban-target="column" data-column="{{ column.id }}" data-action="dragover->e9li--ux-toolkit--kanban#dragover dragleave->e9li--ux-toolkit--kanban#dragleave drop->e9li--ux-toolkit--kanban#drop">

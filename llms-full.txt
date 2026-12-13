@@ -1,9 +1,12 @@
 # e9li UX Toolkit — full reference
 
-Symfony 8 design system. Package `e9li/ux-toolkit`, version 0.2.0. PHP >= 8.4,
+Symfony 8 design system. Package `e9li/ux-toolkit`, version 0.2.2. PHP >= 8.4,
 Symfony ^8.0, Tailwind CSS v4. Root namespace: `E9li\UxToolkit`.
 
 ## Installation
+
+Register the private Composer VCS repository and configure SSH access first;
+see [Installation](docs/installation.md).
 
 ```
 composer require e9li/ux-toolkit
@@ -49,7 +52,7 @@ global `e9li_size` option (`sm`|`md`|`lg`).
 - Parent `Symfony\Component\Form\Extension\Core\Type\MoneyType`, block prefix `e9li_money`
 - Defaults: `currency: 'CHF'`, `input: 'integer'`, `divisor: 100`, `grouping: false`, `html5: false`
 - Data: int cents. For floats: `['input' => 'float', 'divisor' => 1]`
-- View var: `currency`
+- View vars: `currency`, `grouping`
 
 ### OtpType
 - Parent `TextType`, block prefix `e9li_otp`
@@ -86,7 +89,7 @@ global `e9li_size` option (`sm`|`md`|`lg`).
 ### SearchableChoiceType
 - Parent `ChoiceType`, block prefix `e9li_searchable_choice`
 - Locked: `expanded: false`, `multiple: false`
-- Client-side filtering; optgroups flattened. Data: choice value.
+- Client-side filtering; `e9li_choices` flattens optgroups, preferred options first without duplicates. Data: choice value.
 
 ### TagInputType
 - Parent `TextType`, block prefix `e9li_tag_input`
@@ -147,7 +150,7 @@ Extra HTML attributes forward via the `attributes` bag.
 - Navbar: block content
 - NavGroup: label (required), icon, open=false; block content
 - NavLink: href (required), active=false, icon
-- OtpInput: id, name, value='', length=6, label, errors=[], bare, size='md', disabled
+- OtpInput: id, name, value='', length=6, label, errors=[], bare, size='md', disabled, required
 - Pagination: page=1, totalPages=1, route, routeParams={}
 - PhoneInput: id, name, value, label, errors=[], bare, size, disabled, required
 - Progress: value (null = indeterminate), max=100, label
@@ -160,7 +163,7 @@ Extra HTML attributes forward via the `attributes` bag.
 - Switch: id, name, checked=false, label, description, size='md', disabled
 - Tab: value (required), href, active=false, icon
 - TabPanel: value (required)
-- Table: columns=[] ([{label, key}]), rows=[]; block actions
+- Table: columns=[] ([{label, key}]), rows=[]; block actions rendered per row with `row` and `loop`
 - Tabs: active; blocks tabs, content
 - TagInput: id, name, value='', label, placeholder, errors=[], bare, size='md', disabled, required, separator=','
 - Textarea: id, name, value, label, description, errors=[], required, placeholder, rows=4, bare
@@ -195,7 +198,7 @@ Extra HTML attributes forward via the `attributes` bag.
 Identifier pattern `e9li--ux-toolkit--<name>`:
 
 clipboard, color-picker, command, composer, dark-mode, datepicker, dialog,
-dismiss, file-upload, kanban, mask (values: kind=phone|money), nav-group, otp,
+dismiss, file-upload, kanban, mask (values: kind=phone|money, grouping), nav-group, otp,
 popover, rich-text, searchable-select, tabs, tag-input (value: separator),
 theme-builder, theme-preview, timepicker, tooltip
 
@@ -203,7 +206,13 @@ theme-builder, theme-preview, timepicker, tooltip
 
 dismiss, close, search, previous, next, page_of (%page% %total%), loading,
 no_results, choose_date, choose_time, choose_color, clear, message, send,
-drop_files, copy, command, add_tag, digit
+drop_files, copy, command, add_tag, digit, previous_month, next_month, remove_tag (%tag%),
+hex_color, actions, breadcrumb, pagination, copied, copy_failed, bold, italic, underline,
+insertUnorderedList, insertOrderedList, link, link_url, theme_builder, theme_instructions,
+showcase, copy_css, theme_preview, dark_preview, customize_dark, palettes, dark_palettes,
+custom, primary, success, warning, danger, info, neutral, globals, radius, none,
+small, default_size, medium, large, extra_large, full, font_size, font_family,
+system_default, token_overrides, token_help, surfaces, text, borders, overlays
 
 ## Theme
 

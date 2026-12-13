@@ -60,10 +60,10 @@ export default class extends Controller {
         try {
             await navigator.clipboard.writeText(css);
         } catch (error) {
-            button.textContent = "Copy failed";
+            button.textContent = this.element.dataset.copyFailed || "Copy failed";
             console.error(error);
             return;
         }
-        button.textContent = "Copied";
+        button.textContent = this.element.dataset.copied || "Copied";
     }
 }

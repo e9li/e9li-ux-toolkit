@@ -21,18 +21,21 @@ Live props:
 | `columns` | yes | `list<{id: string, title: string, cards: list<{id, title, body?}>}>` |
 
 Live action: `move(id, to, index)` — invoked by the drag-and-drop controller.
+Unknown card or column IDs leave the board untouched. The index is clamped to
+the destination list after the card is removed.
 The component is in-memory only; persist `columns` yourself (e.g. listen to
 the action in a wrapper component).
 
 ## SearchableSelectLive (`e9li:SearchableSelectLive`)
 
-Server-filtered select. Use it when the option list is too large for the
-client-side [`SearchableChoiceType`](form-types.md#searchablechoicetype).
+Server-filtered select. The entire supplied list travels with the component
+state and filtering happens in memory. Use bounded lists. For client-side
+filtering in a form, use [`SearchableChoiceType`](form-types.md#searchablechoicetype).
 
 ```twig
 <twig:e9li:SearchableSelectLive
     name="country"
-    :options="countries"   {# list of {value, label} #}
+    :options="countries"
     value="ch"
     label="Country"
     placeholder="Search countries"
