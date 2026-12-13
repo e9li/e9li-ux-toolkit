@@ -10,6 +10,9 @@ Anonymous Twig components and [Live Components](live-components.md) use the
 Every component forwards extra HTML attributes (`data-*`, `aria-*`, `class`)
 to its root or control element via the `attributes` bag.
 
+Run the [showcase](index.md#showcase) to try the components or browse the
+[Twig examples](../showcase/templates/showcase/examples/) directly.
+
 ## Actions
 
 ### Button
@@ -50,6 +53,10 @@ Stacked avatars; block `content`.
 `divider`. Blocks: `content` (plus nested `Card/*` templates for header,
 footer).
 
+### Icon
+
+`name` (required, from the [e9li icon set](../icons/)), `class` (default `size-5`).
+
 ### Table
 
 `columns` (`[{label, key}]`), `rows` (array of maps). When supplied, the
@@ -86,8 +93,8 @@ Spinner with label. Props: `label`.
 
 ### Navbar / NavGroup / NavLink
 
-App shell navigation. `NavGroup`: `label`, `icon`, `open`. `NavLink`: `href`,
-`active`, `icon`.
+`Navbar` has `brand` and `content` blocks. `NavGroup`: `label`, `icon`, `open`.
+`NavLink`: `href`, `active`, `icon`.
 
 ### Breadcrumbs
 
@@ -145,7 +152,7 @@ The [form theme](form-theme.md) renders these components for Symfony forms.
 | `RichText` | `value` | `e9li--ux-toolkit--rich-text` |
 | `TagInput` | `value`, `placeholder`, `separator` | `e9li--ux-toolkit--tag-input` |
 | `FileUpload` | `multiple`, `accept` | `e9li--ux-toolkit--file-upload` |
-| `InputGroup` | — | — |
+| `InputGroup` | `leading` and `content` blocks; [example](../showcase/templates/showcase/examples/input-group.html.twig) | — |
 
 ## Live Components
 

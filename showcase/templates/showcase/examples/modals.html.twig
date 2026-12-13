@@ -1,0 +1,22 @@
+<div class="flex flex-wrap gap-3">
+    <twig:e9li:Modal id="demo-modal" title="Invite a teammate">
+        <twig:block name="trigger">
+            <twig:e9li:Button data-action="e9li--ux-toolkit--dialog#open">Open dialog</twig:e9li:Button>
+        </twig:block>
+        <twig:e9li:Input id="invite-email" name="invite_email" type="email" label="Email" placeholder="teammate@example.com" />
+        <div class="mt-4 flex justify-end gap-2">
+            <twig:e9li:Button data-action="e9li--ux-toolkit--dialog#close">Cancel</twig:e9li:Button>
+            <twig:e9li:Button variant="solid" color="primary" data-action="e9li--ux-toolkit--dialog#close">Send invite</twig:e9li:Button>
+        </div>
+    </twig:e9li:Modal>
+    <twig:e9li:Modal id="demo-modal-danger" title="Delete project" color="danger" size="sm">
+        <twig:block name="trigger">
+            <twig:e9li:Button color="danger" data-action="e9li--ux-toolkit--dialog#open">Delete</twig:e9li:Button>
+        </twig:block>
+        <p class="text-sm">This removes the project for everyone.</p>
+        <div class="mt-4 flex justify-end gap-2">
+            <twig:e9li:Button data-action="e9li--ux-toolkit--dialog#close">Cancel</twig:e9li:Button>
+            <twig:e9li:Button variant="solid" color="danger" data-action="e9li--ux-toolkit--dialog#close">Delete project</twig:e9li:Button>
+        </div>
+    </twig:e9li:Modal>
+</div>

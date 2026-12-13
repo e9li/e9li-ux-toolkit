@@ -1,11 +1,38 @@
-<header class="sticky top-0 z-20 flex h-14 items-center justify-between gap-3 border-b border-ui-border-muted bg-ui-bg-surface px-4">
-    <a href="{{ path('showcase') }}" class="font-semibold text-ui-text-heading">e9li UX</a>
-    <nav class="flex items-center gap-2 text-sm">
-        <a href="{{ path('showcase') }}" class="text-ui-text-muted hover:text-ui-text-default">Showcase</a>
-        <a href="{{ path('forms') }}" class="text-ui-text-muted hover:text-ui-text-default">Forms</a>
-        <a href="{{ path('theme_builder') }}" class="text-ui-text-muted hover:text-ui-text-default">Theme</a>
-        <button type="button" class="inline-flex size-8 items-center justify-center rounded-default hover:bg-ui-bg-hover" data-action="e9li--ux-toolkit--dark-mode#toggle" aria-label="Toggle dark mode">
-            <twig:e9li:Icon name="eye" class="size-5" />
+<header class="sticky top-0 z-20 flex min-h-14 items-center justify-between gap-3 border-b border-ui-border-default bg-ui-bg-surface px-4 sm:px-6 md:py-3.5">
+    <div class="flex min-w-0 items-center gap-1">
+        {% if navigation is defined %}
+            <div class="lg:hidden">
+                <twig:e9li:Sheet id="component-menu" title="Components" placement="left">
+                    <twig:block name="trigger">
+                        <button type="button" class="grid size-9 cursor-pointer place-items-center rounded-default text-ui-text-muted hover:bg-ui-bg-hover"
+                                aria-label="Open component menu" aria-haspopup="dialog" aria-controls="component-menu"
+                                data-action="e9li--ux-toolkit--dialog#open">
+                            <svg viewBox="0 0 20 20" class="size-5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+                                <path d="M3 5h14M3 10h14M3 15h14"/>
+                            </svg>
+                        </button>
+                    </twig:block>
+                    {{ navigation }}
+                    <twig:e9li:NavLink href="{{ path('theme_builder') }}" icon="color-dropper" class="mt-4 md:hidden">Theme Builder</twig:e9li:NavLink>
+                </twig:e9li:Sheet>
+            </div>
+        {% endif %}
+        <div class="min-w-0">
+            <h1 class="truncate text-xl leading-5 font-bold text-ui-text-heading">
+                <a href="{{ path('showcase') }}">e9li UX<span class="max-sm:sr-only"> Component Showcase</span></a>
+            </h1>
+            <p class="mt-1 hidden text-xs text-ui-text-muted md:block">Symfony 8 · Twig Components, Stimulus and Live Components</p>
+        </div>
+    </div>
+    <nav aria-label="Showcase" class="flex shrink-0 items-center gap-2 text-sm">
+        {% if navigation is defined %}
+            <a href="{{ path('forms') }}" class="showcase-action">Forms</a>
+        {% else %}
+            <a href="{{ path('showcase') }}" class="showcase-action max-sm:hidden">Showcase</a>
+        {% endif %}
+        <a href="{{ path('theme_builder') }}" class="showcase-action {{ navigation is defined ? 'max-md:hidden' }}">Theme Builder</a>
+        <button type="button" class="showcase-action" data-action="e9li--ux-toolkit--dark-mode#toggle" aria-label="Toggle dark mode">
+            <span class="showcase-dark">Dark</span><span class="showcase-light">Light</span>
         </button>
     </nav>
 </header>

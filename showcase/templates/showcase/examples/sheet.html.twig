@@ -1,0 +1,9 @@
+<twig:e9li:Sheet id="demo-sheet" title="Filters" placement="right">
+    <twig:block name="trigger">
+        <twig:e9li:Button data-action="e9li--ux-toolkit--dialog#open">Open sheet</twig:e9li:Button>
+    </twig:block>
+    <twig:e9li:Select id="sheet-status" name="status" label="Status" value="active" :options="[
+        {value: 'active', label: 'Active'},
+        {value: 'invited', label: 'Invited'}
+    ]" />
+</twig:e9li:Sheet>

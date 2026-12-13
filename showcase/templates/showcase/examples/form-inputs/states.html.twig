@@ -1,0 +1,6 @@
+<div class="grid gap-4 sm:grid-cols-2">
+    <twig:e9li:Input id="demo-name" name="name" label="Name" placeholder="Jane" />
+    <twig:e9li:Input id="demo-readonly" name="locked" label="Read only" value="Cannot edit" readonly />
+    <twig:e9li:Input id="demo-disabled" name="disabled" label="Disabled" value="Unavailable" disabled />
+    <twig:e9li:Input id="demo-error" name="broken" label="With error" value="bad" :errors="['Enter a valid value']" />
+</div>

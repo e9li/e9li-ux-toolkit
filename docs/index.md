@@ -14,7 +14,8 @@ and Tailwind CSS v4.
 - [Theming](theming.md) — palettes, tokens, dark mode
 - [Translations](translations.md) — `e9li_ux_toolkit` domain keys
 - [Extending](extending.md) — custom components, controllers, kits
-- [Upgrading](upgrading.md) — migration guide and 0.2.2 selector changes
+- [Upgrading](upgrading.md) — migration guide and 0.2.3 selector changes
+- [Changelog](../CHANGELOG.md) — release notes
 
 ## Quickstart
 
@@ -70,17 +71,30 @@ php bin/console tailwind:build
 symfony serve --port=4101 --no-tls
 ```
 
-- `/` component showcase
+- `/` component gallery with a collapsible sidebar and a mobile menu
 - `/theme-builder` live theme builder
 - `/preview` iframe canvas
 - `/forms` Symfony form using the e9li form theme and all form types
 
+Select a component to link to its section, for example
+[Table](http://127.0.0.1:4101/#table). Each **Show code** panel displays the
+Twig used for that preview. **Copy** copies the template, including any loops
+and sample data. Examples that use `path()` reference the showcase routes;
+use your application's route names when adapting them.
+
+To edit a demo, change its [example template](../showcase/templates/showcase/examples/).
+The [gallery index](../showcase/templates/showcase/index.html.twig) defines the
+navigation groups, section IDs and example titles.
+
 ## Tests
+
+From the repository root:
 
 ```shell
 composer install
 ./vendor/bin/phpunit
 ```
 
-Browser tests cover the gallery, form page, and theme builder. See the
-[test setup](../README.md#tests) for installing Chromium and starting the suite.
+After setting up the showcase, run `php bin/phpunit` in `showcase/` to check
+the rendered previews and source panels. [Browser tests](../README.md#tests)
+cover the gallery, form page and theme builder.

@@ -1,0 +1,11 @@
+<div class="flex flex-wrap items-center gap-3">
+    <twig:e9li:Command id="showcase-command">
+        <twig:block name="trigger">
+            <twig:e9li:Button data-action="e9li--ux-toolkit--command#open" icon="search">Search</twig:e9li:Button>
+        </twig:block>
+        <twig:e9li:CommandItem href="{{ path('forms') }}" icon="file-text" keywords="form input" kbd="↵">Open forms</twig:e9li:CommandItem>
+        <twig:e9li:CommandItem href="{{ path('theme_builder') }}" icon="color-dropper" keywords="theme color">Theme builder</twig:e9li:CommandItem>
+        <twig:e9li:CommandItem href="#kanban" icon="folder" keywords="board cards">Kanban</twig:e9li:CommandItem>
+    </twig:e9li:Command>
+    <p class="text-sm text-ui-text-muted">Press <kbd class="rounded-default border border-ui-border-default px-1">⌘ K</kbd> or <kbd class="rounded-default border border-ui-border-default px-1">Ctrl K</kbd> to search.</p>
+</div>

@@ -66,6 +66,11 @@ symfony serve --port=4101 --no-tls
 - [Symfony form with all e9li types](http://127.0.0.1:4101/forms)
 - [Live theme builder](http://127.0.0.1:4101/theme-builder) and [preview](http://127.0.0.1:4101/preview)
 
+Choose a component from the sidebar or mobile menu. You can share a direct link
+to a section, such as [Buttons](http://127.0.0.1:4101/#buttons). Open **Show code**
+below a preview and select **Copy** to reuse its Twig. Each preview and code
+panel share one [example template](showcase/templates/showcase/examples/).
+
 ## Tests
 
 From the repository root:
@@ -76,12 +81,15 @@ composer install
 php bin/sync-llms.php
 ```
 
-After installing the showcase and building its CSS, run the browser tests
-with Node.js 20 or newer. Playwright starts a local PHP server on port 4101
-or reuses the running showcase outside CI.
+After [setting up the showcase](#showcase), run the HTTP and browser tests
+from the repository root. The browser tests require Node.js 20 or newer.
+Playwright starts a local PHP server on port 4101 or reuses the running
+showcase outside CI.
 
 ```shell
-cd e2e
+cd showcase
+php bin/phpunit
+cd ../e2e
 npm ci
 npx playwright install chromium
 npm test

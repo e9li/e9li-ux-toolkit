@@ -3,7 +3,6 @@
 namespace App\Controller;
 
 use App\Form\DemoType;
-use App\ShowcaseSnippets;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -18,37 +17,6 @@ final class ShowcaseController extends AbstractController
 
         return $this->render('showcase/index.html.twig', [
             'page' => $page,
-            'snippets' => ShowcaseSnippets::all(),
-            'columns' => [
-                [
-                    'id' => 'planned',
-                    'title' => 'Planned',
-                    'cards' => [
-                        ['id' => 'privacy', 'title' => 'Update privacy policy', 'body' => 'Review the draft'],
-                    ],
-                ],
-                [
-                    'id' => 'doing',
-                    'title' => 'In progress',
-                    'cards' => [
-                        ['id' => 'tokens', 'title' => 'Token pass', 'body' => 'Check dark mode'],
-                    ],
-                ],
-                [
-                    'id' => 'done',
-                    'title' => 'Done',
-                    'cards' => [
-                        ['id' => 'launch', 'title' => 'Launch checklist', 'body' => 'Ship the toolkit'],
-                    ],
-                ],
-            ],
-            'countries' => [
-                ['value' => 'ch', 'label' => 'Switzerland'],
-                ['value' => 'de', 'label' => 'Germany'],
-                ['value' => 'fr', 'label' => 'France'],
-                ['value' => 'it', 'label' => 'Italy'],
-                ['value' => 'at', 'label' => 'Austria'],
-            ],
             'tokenGroups' => self::tokenGroups(),
         ]);
     }

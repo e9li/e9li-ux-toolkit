@@ -1,0 +1,13 @@
+<div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+    {% for variant in ['default', 'muted', 'soft', 'outline', 'filled'] %}
+        <twig:e9li:Card :variant="variant">
+            <twig:e9li:Card:Header>
+                <twig:e9li:Card:Heading>{{ variant|capitalize }}</twig:e9li:Card:Heading>
+                <twig:e9li:Card:Subheading>Project files</twig:e9li:Card:Subheading>
+            </twig:e9li:Card:Header>
+            <twig:e9li:Card:Body>
+                <twig:e9li:Progress :value="48" label="Storage used" />
+            </twig:e9li:Card:Body>
+        </twig:e9li:Card>
+    {% endfor %}
+</div>

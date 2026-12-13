@@ -45,7 +45,7 @@ root element:
 
 ## Live editor
 
-The [`ThemeBuilder` Live Component](live-components.md#themebuilder) edits the
+The [`ThemeBuilder` Live Component](live-components.md#themebuilder-e9lithemebuilder) edits the
 spec interactively; the showcase app hosts it at `/theme-builder`.
 
 ## PHP API

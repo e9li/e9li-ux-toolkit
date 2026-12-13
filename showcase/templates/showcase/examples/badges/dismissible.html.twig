@@ -1,0 +1,11 @@
+<div class="flex flex-wrap items-center gap-3">
+    {% for label, color in {Symfony: 'primary', Twig: 'success', Stimulus: 'info'} %}
+        <twig:e9li:Badge :color="color" data-controller="e9li--ux-toolkit--dismiss">
+            {{ label }}
+            <button type="button" class="cursor-pointer rounded-full p-0.5 hover:bg-current/10"
+                    aria-label="Remove {{ label }}" data-action="e9li--ux-toolkit--dismiss#dismiss">
+                <twig:e9li:Icon name="x-mark" class="size-3" />
+            </button>
+        </twig:e9li:Badge>
+    {% endfor %}
+</div>

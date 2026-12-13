@@ -1,0 +1,10 @@
+<div class="flex flex-wrap items-center gap-3">
+    <twig:e9li:Tooltip text="Share this page">
+        <twig:e9li:Button size="sm">Share</twig:e9li:Button>
+    </twig:e9li:Tooltip>
+    {% for side in ['right', 'bottom', 'left', 'top'] %}
+        <twig:e9li:Tooltip text="Opens to the {{ side }}" :position="side">
+            <twig:e9li:Button size="sm" variant="ghost">{{ side|capitalize }}</twig:e9li:Button>
+        </twig:e9li:Tooltip>
+    {% endfor %}
+</div>

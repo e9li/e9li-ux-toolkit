@@ -1,0 +1,14 @@
+<div class="space-y-4">
+    {% for name in ['primary', 'success', 'warning', 'danger', 'info', 'neutral'] %}
+        <div>
+            <p class="mb-1 text-xs font-medium text-ui-text-muted">
+                {{ name|capitalize }} <code class="font-mono font-normal">--ui-{{ name }}-{50…950}</code>
+            </p>
+            <div class="flex overflow-hidden rounded-default">
+                {% for step in [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950] %}
+                    <div class="h-8 flex-1" style="background: var(--ui-{{ name }}-{{ step }})" title="--ui-{{ name }}-{{ step }}"></div>
+                {% endfor %}
+            </div>
+        </div>
+    {% endfor %}
+</div>

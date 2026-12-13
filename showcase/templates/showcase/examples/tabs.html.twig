@@ -1,0 +1,9 @@
+<twig:e9li:Tabs active="overview">
+    <twig:block name="tabs">
+        <twig:e9li:Tab value="overview" active>Overview</twig:e9li:Tab>
+        <twig:e9li:Tab value="activity">Activity</twig:e9li:Tab>
+        <twig:e9li:Tab value="settings" href="{{ path('forms') }}">Forms</twig:e9li:Tab>
+    </twig:block>
+    <twig:e9li:TabPanel value="overview"><p class="text-sm">Overview panel.</p></twig:e9li:TabPanel>
+    <twig:e9li:TabPanel value="activity"><p class="text-sm">Activity panel.</p></twig:e9li:TabPanel>
+</twig:e9li:Tabs>

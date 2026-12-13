@@ -1,0 +1,11 @@
+{% set countries = [
+    {value: 'ch', label: 'Switzerland'},
+    {value: 'de', label: 'Germany'},
+    {value: 'fr', label: 'France'},
+    {value: 'it', label: 'Italy'},
+    {value: 'at', label: 'Austria'}
+] %}
+<div class="grid gap-6 sm:grid-cols-2">
+    <twig:e9li:SearchableSelect id="demo-country" name="country" label="Country · Client-side search" :options="countries" />
+    <twig:e9li:SearchableSelectLive name="country_live" label="Country · Server-side search" :options="countries" />
+</div>

@@ -5,9 +5,11 @@ import { connected } from './support.js';
 
 const sections = [
   'buttons', 'badges', 'avatars', 'cards', 'kanban', 'tooltips', 'alerts', 'loading', 'progress',
-  'form-inputs', 'select', 'searchable-select', 'command', 'pickers', 'checks', 'composer',
-  'rich-text', 'files', 'modals', 'sheet', 'dropdown', 'tabs', 'breadcrumbs', 'pagination',
-  'side-nav', 'table', 'section-panel', 'header-layout', 'design-tokens',
+  'form-inputs', 'textarea', 'composer', 'select', 'searchable-select', 'command', 'money-input',
+  'contact-inputs', 'input-group', 'checks', 'radio', 'switch-toggle', 'pickers', 'color-picker',
+  'tag-input', 'otp-input', 'rich-text', 'files', 'credentials', 'modals', 'sheet', 'dropdown',
+  'tabs', 'breadcrumbs', 'pagination', 'navbar', 'side-nav', 'table', 'section-panel',
+  'header-layout', 'design-tokens',
 ];
 
 function section(page, id) {
@@ -46,10 +48,44 @@ test.describe('showcase', () => {
     expect(page._assetFailures).toEqual([]);
     const dir = path.join(process.cwd(), 'artifacts', 'sections');
     fs.mkdirSync(dir, { recursive: true });
+    await page.screenshot({ path: path.join(process.cwd(), 'artifacts', 'showcase-top.png') });
     for (const id of sections) {
       await section(page, id).screenshot({ path: path.join(dir, `${id}.png`) });
     }
-    await page.screenshot({ path: path.join(process.cwd(), 'artifacts', 'showcase-top.png') });
+  });
+
+  test('sidebar groups collapse and jump to the selected component below the header', async ({ page }) => {
+    const nav = page.getByRole('navigation', { name: 'Components' });
+    const group = nav.getByRole('button', { name: 'Display' });
+    const link = nav.getByRole('link', { name: 'Badges' });
+    await connected(nav.locator('[data-controller="e9li--ux-toolkit--nav-group"]').first());
+    await group.click();
+    await expect(group).toHaveAttribute('aria-expanded', 'false');
+    await expect(link).toBeHidden();
+    await group.click();
+    await link.click();
+    await expect(page).toHaveURL(/#badges$/);
+    await expect(link).toHaveAttribute('aria-current', 'location');
+    const heading = await box(section(page, 'badges').getByRole('heading', { name: 'Badges' }));
+    const header = await box(page.getByRole('banner').first());
+    expect(heading.y).toBeGreaterThanOrEqual(header.y + header.height);
+    expect(heading.y).toBeLessThan(page.viewportSize().height);
+  });
+
+  test('each preview discloses and copies its own Twig code', async ({ page }) => {
+    const variants = section(page, 'buttons').locator('details').first();
+    await connected(variants);
+    const source = variants.locator('code');
+    await expect(source).toBeHidden();
+    await variants.getByText('Show code').click();
+    await expect(source).toBeVisible();
+    await expect(source).toContainText('<twig:e9li:Button variant="solid">Solid</twig:e9li:Button>');
+    await expect(section(page, 'buttons').locator('details[open]')).toHaveCount(1);
+    await variants.getByRole('button', { name: 'Copy' }).click();
+    await expect(variants.getByRole('button', { name: 'Copied' })).toBeVisible();
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(await source.textContent());
+    await variants.getByText('Hide code').click();
+    await expect(source).toBeHidden();
   });
 
   test('buttons, badges, avatars, and cards keep the control scale', async ({ page }) => {
@@ -67,18 +103,23 @@ test.describe('showcase', () => {
     await expect(buttons.getByRole('button', { name: 'Loading' })).toBeDisabled();
     await expect(buttons.getByRole('button', { name: 'With icon' }).locator('svg')).toBeVisible();
     await expect(buttons.getByRole('button', { name: 'Dashed muted' })).toHaveClass(/border-dashed/);
-    const primary = buttons.getByRole('button', { name: 'Primary', exact: true });
+    const primary = buttons.getByRole('button', { name: 'Solid Primary', exact: true });
     const primaryBg = await primary.evaluate((el) => getComputedStyle(el).backgroundColor);
     const pageBg = await page.locator('body').evaluate((el) => getComputedStyle(el).backgroundColor);
     expect(primaryBg).not.toBe(pageBg);
     expect(primaryBg).not.toBe('rgba(0, 0, 0, 0)');
 
-    const group = buttons.getByRole('group');
+    const group = buttons.locator('[role="group"]');
     const left = await box(group.getByRole('button', { name: 'Left' }));
     const center = await box(group.getByRole('button', { name: 'Center' }));
     expect(Math.abs(center.x - (left.x + left.width))).toBeLessThanOrEqual(2);
 
-    await expect(section(page, 'badges').getByText('Outline', { exact: true })).toBeVisible();
+    const badges = section(page, 'badges');
+    await expect(badges.getByText('Outline', { exact: true })).toBeVisible();
+    const dismiss = badges.getByRole('button', { name: 'Remove Twig' });
+    await dismiss.click();
+    await expect(dismiss).toHaveCount(0);
+    await expect(badges.getByRole('button', { name: 'Remove Symfony' })).toBeVisible();
     await expect(section(page, 'avatars').getByText('JC')).toBeVisible();
     const avatar = section(page, 'avatars').getByText('JC');
     const circular = await avatar.evaluate((el) => parseFloat(getComputedStyle(el).borderRadius) >= el.offsetWidth / 2);
@@ -138,34 +179,36 @@ test.describe('showcase', () => {
     const errorBorder = await inputs.getByLabel('With error').evaluate((el) => getComputedStyle(el).borderTopColor);
     const okBorder = await inputs.getByLabel('Name').evaluate((el) => getComputedStyle(el).borderTopColor);
     expect(errorBorder).not.toBe(okBorder);
-    await expect(inputs.getByText('Enter a valid value')).toBeVisible();
+    await expect(inputs.getByText('Enter a valid value', { exact: true })).toBeVisible();
 
-    const phone = inputs.getByLabel('Phone');
+    const phone = section(page, 'contact-inputs').getByLabel('Phone');
     await phone.fill('+41 79 111 22 33');
     await expect(phone).toHaveValue('+41791112233');
-    const money = inputs.getByLabel('Amount');
+    const money = section(page, 'money-input').getByLabel('Amount');
     await money.fill('99,5');
     await expect(money).toHaveValue('99.5');
     await money.fill('-123.456');
     await expect(money).toHaveValue('-123.456');
 
-    const otp = inputs.locator('[data-controller="e9li--ux-toolkit--otp"]');
+    const otp = section(page, 'otp-input').locator('[data-controller="e9li--ux-toolkit--otp"]');
     await otp.locator('input').first().click();
     await page.keyboard.type('654321');
     await expect(otp.locator('input[type="hidden"]')).toHaveValue('654321');
 
-    await inputs.getByLabel('Bio').fill('A note');
-    await expect(inputs.getByLabel('Bio')).toHaveValue('A note');
-    const tags = inputs.locator('[data-controller="e9li--ux-toolkit--tag-input"]');
+    const bio = section(page, 'textarea').getByLabel('Bio');
+    await bio.fill('A note');
+    await expect(bio).toHaveValue('A note');
+    const tags = section(page, 'tag-input').locator('[data-controller="e9li--ux-toolkit--tag-input"]');
     await tags.getByRole('textbox').fill('beta');
     await tags.getByRole('textbox').press('Enter');
     await expect(tags.locator('input[type="hidden"]')).toHaveValue('design,urgent,beta');
     await tags.getByRole('button', { name: 'Remove urgent' }).click();
     await expect(tags.locator('input[type="hidden"]')).toHaveValue('design,beta');
 
-    await expect(inputs.getByText('https://')).toBeVisible();
-    await inputs.locator('#demo-url').fill('e9li.com');
-    const credential = section(page, 'form-inputs').locator('[data-controller="e9li--ux-toolkit--clipboard"]');
+    const inputGroup = section(page, 'input-group');
+    await expect(inputGroup.getByText('https://', { exact: true })).toBeVisible();
+    await inputGroup.getByLabel('Website').fill('e9li.com');
+    const credential = section(page, 'credentials').locator('[data-controller="e9li--ux-toolkit--clipboard"]');
     await expect(credential.getByRole('button', { name: 'Copy' })).toBeVisible();
     await credential.getByRole('button', { name: 'Copy' }).click();
     await expect(credential.getByRole('button', { name: 'Copied' })).toBeVisible();
@@ -243,7 +286,7 @@ test.describe('showcase', () => {
   });
 
   test('tag separators work for typing, pasted values and removal', async ({ page }) => {
-    const tags = section(page, 'form-inputs').locator('[data-controller="e9li--ux-toolkit--tag-input"]');
+    const tags = section(page, 'tag-input').locator('[data-controller="e9li--ux-toolkit--tag-input"]');
     await tags.evaluate((el) => {
       const copy = el.cloneNode(true);
       copy.setAttribute('data-e9li--ux-toolkit--tag-input-separator-value', ';');
@@ -286,7 +329,7 @@ test.describe('showcase', () => {
     await expect(minute).toHaveAttribute('aria-pressed', 'true');
     await expect(page.locator('#demo-time')).toHaveValue('14:30');
 
-    const color = pickers.locator('[data-controller="e9li--ux-toolkit--color-picker"]');
+    const color = section(page, 'color-picker').locator('[data-controller="e9li--ux-toolkit--color-picker"]');
     await connected(color);
     await color.getByRole('button').first().click();
     await expect.poll(() => color.locator('[popover]').evaluate((el) => el.matches(':popover-open'))).toBe(true);
@@ -302,10 +345,12 @@ test.describe('showcase', () => {
     const checks = section(page, 'checks');
     await checks.getByLabel('Accept terms').check();
     await expect(checks.getByLabel('Accept terms')).toBeChecked();
-    await checks.getByLabel('Free').check();
-    await expect(checks.getByLabel('Free')).toBeChecked();
-    await checks.getByText('Enable feature', { exact: true }).click();
-    await expect(checks.getByRole('switch', { name: /Enable feature/ })).not.toBeChecked();
+    const free = section(page, 'radio').getByLabel('Free');
+    await free.check();
+    await expect(free).toBeChecked();
+    const switches = section(page, 'switch-toggle');
+    await switches.getByText('Enable feature', { exact: true }).click();
+    await expect(switches.getByRole('switch', { name: /Enable feature/ })).not.toBeChecked();
 
     const composer = section(page, 'composer');
     await composer.getByRole('textbox').fill('Hello team');
@@ -402,7 +447,7 @@ test.describe('showcase', () => {
     await expect(section(page, 'pagination')).toContainText('Page 1 of 5');
     await expect(section(page, 'pagination').getByRole('button', { name: 'Previous' })).toBeDisabled();
     await section(page, 'pagination').getByRole('link', { name: 'Next' }).click();
-    await expect(page).toHaveURL(/page=2/);
+    await expect(page).toHaveURL(/page=2#pagination$/);
     await expect(section(page, 'pagination')).toContainText('Page 2 of 5');
 
     await page.goto('/#side-nav');
@@ -416,9 +461,10 @@ test.describe('showcase', () => {
   });
 
   test('table, section panel, header, tokens, and dark mode', async ({ page }) => {
-    const headers = section(page, 'table').getByRole('columnheader');
-    await expect(headers).toHaveText(['Name', 'Role', 'Status']);
-    await expect(section(page, 'table')).toContainText('Nikolai Brusentsov');
+    const tables = section(page, 'table').getByRole('table');
+    await expect(tables.first().getByRole('columnheader')).toHaveText(['Name', 'Role', 'Status']);
+    await expect(tables.first()).toContainText('Nikolai Brusentsov');
+    await expect(tables.last().getByRole('link', { name: 'Email Ada Lovelace' })).toHaveAttribute('href', 'mailto:ada@example.com');
     await expect(section(page, 'section-panel').getByLabel('Name')).toHaveValue('Jane Cooper');
     await expect(section(page, 'header-layout').getByRole('heading', { name: 'Team' })).toBeVisible();
     const swatch = section(page, 'design-tokens').locator('[style*="--ui-primary-500"]').first();
@@ -447,6 +493,22 @@ test.describe('showcase', () => {
 
 test.describe('mobile showcase', () => {
   test.use({ viewport: { width: 390, height: 844 } });
+
+  test('the component drawer closes on navigation and when switching to desktop', async ({ page }) => {
+    await page.goto('/');
+    const trigger = page.getByRole('button', { name: 'Open component menu' });
+    const drawer = page.locator('#component-menu');
+    await connected(page.locator('header [data-controller="e9li--ux-toolkit--dialog"]').first());
+    await trigger.click();
+    await drawer.getByRole('link', { name: 'Form Inputs' }).click();
+    await expect(drawer).toHaveJSProperty('open', false);
+    await expect(section(page, 'form-inputs')).toBeFocused();
+    await trigger.click();
+    await expect(drawer).toHaveJSProperty('open', true);
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await expect(drawer).toHaveJSProperty('open', false);
+    await expect(page.getByRole('navigation', { name: 'Components' })).toBeVisible();
+  });
 
   test('sections stay within the screen', async ({ page }) => {
     await page.goto('/');

@@ -1,0 +1,11 @@
+<twig:e9li:Table
+    :columns="[{key: 'name', label: 'Name'}, {key: 'role', label: 'Role'}]"
+    :rows="[
+        {name: 'Jane Cooper', role: 'Admin', email: 'jane@example.com'},
+        {name: 'Ada Lovelace', role: 'Viewer', email: 'ada@example.com'}
+    ]"
+>
+    <twig:block name="actions">
+        <twig:e9li:Button href="mailto:{{ row.email }}" size="sm" icon="email" ariaLabel="Email {{ row.name }}">Email</twig:e9li:Button>
+    </twig:block>
+</twig:e9li:Table>

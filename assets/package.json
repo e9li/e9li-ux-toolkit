@@ -2,7 +2,7 @@
     "name": "@e9li/ux-toolkit",
     "description": "Stimulus controllers for the e9li UX toolkit.",
     "license": "MIT",
-    "version": "0.2.2",
+    "version": "0.2.3",
     "type": "module",
     "symfony": {
         "controllers": {

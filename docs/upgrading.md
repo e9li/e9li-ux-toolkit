@@ -1,6 +1,6 @@
 # Upgrading
 
-## 0.2.1 → 0.2.2
+## 0.2.1 → 0.2.3
 
 Rebuild your CSS and refresh the controller assets. If you copied recipes,
 compare your overrides with `templates/components/` before merging changes.
@@ -12,7 +12,8 @@ Check any custom selectors:
   button (for example, `color_trigger` for `id="color"`).
 - Client-side `SearchableSelect` results use the `option` role inside a listbox.
 
-See the [changelog](../CHANGELOG.md) for the fixes in this patch.
+The [showcase redesign](index.md#showcase) requires no changes in consuming
+applications. See the [changelog](../CHANGELOG.md) for the fixes in this patch.
 
 ## 0.1 → 0.2
 

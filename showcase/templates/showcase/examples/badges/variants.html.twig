@@ -1,0 +1,16 @@
+<div class="space-y-3">
+    {% for variant in ['soft', 'solid', 'outline'] %}
+        <div class="flex flex-wrap items-center gap-3">
+            {% for color in ['primary', 'success', 'danger', 'warning', 'info', 'default'] %}
+                <twig:e9li:Badge :variant="variant" :color="color">
+                    {{ variant == 'soft' ? '' : variant|capitalize ~ ' ' }}{{ color|capitalize }}
+                </twig:e9li:Badge>
+            {% endfor %}
+        </div>
+    {% endfor %}
+    <div class="flex flex-wrap items-center gap-3">
+        <twig:e9li:Badge variant="solid" color="primary">Solid</twig:e9li:Badge>
+        <twig:e9li:Badge variant="outline" color="success">Outline</twig:e9li:Badge>
+        <twig:e9li:Badge variant="pill" color="info">Pill</twig:e9li:Badge>
+    </div>
+</div>

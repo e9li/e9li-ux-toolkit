@@ -6,6 +6,86 @@
 @source "../../vendor/e9li/ux-toolkit/templates";
 @source "../../vendor/e9li/ux-toolkit/assets";
 
-#showcase-sections h2 {
+.showcase {
+    font-family: var(--ui-font-family);
+}
+
+.showcase-action {
+    padding: .25rem .75rem;
+    background: var(--ui-bg-subtle);
+    border: 1px solid var(--ui-border-default);
+    border-radius: var(--ui-radius-default);
+    cursor: pointer;
+}
+
+.showcase-action:hover {
+    background: var(--ui-bg-muted);
+}
+
+.showcase-light, .dark .showcase-dark {
+    display: none;
+}
+
+.dark .showcase-light {
+    display: inline;
+}
+
+.showcase-nav button {
+    gap: .75rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.showcase-nav button[aria-expanded="true"] {
+    background: var(--ui-nav-group-bg-active);
+}
+
+.showcase-nav button[aria-expanded="false"] svg:last-child {
+    transform: rotate(-90deg);
+}
+
+.showcase-nav button + div {
+    margin-top: .25rem;
+    padding-left: 2.25rem;
+}
+
+.showcase-nav a:not(:last-child) {
+    margin-bottom: .125rem;
+}
+
+.showcase-nav a[aria-current] {
+    background: var(--ui-nav-item-bg-hover);
+    color: var(--ui-nav-item-text-active);
+}
+
+#component-menu {
+    width: min(18rem, 85vw);
+}
+
+html:has(#component-menu[open]) {
+    overflow: hidden;
+}
+
+#showcase-sections > section {
     scroll-margin-top: 5rem;
+}
+
+#showcase-sections > section:focus-visible {
+    outline: none;
+}
+
+#showcase-sections > section:focus-visible > h2 {
+    border-inline-start: .2rem solid var(--ui-primary-500);
+    padding-inline-start: .55rem;
+    margin-inline-start: -.75rem;
+}
+
+#showcase-sections summary::-webkit-details-marker {
+    display: none;
+}
+
+@media (width < 40rem) {
+    .showcase-action {
+        padding-inline: .5rem;
+    }
 }

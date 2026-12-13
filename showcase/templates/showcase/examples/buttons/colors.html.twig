@@ -1,0 +1,11 @@
+{% set colors = ['primary', 'success', 'danger', 'warning', 'info', 'muted'] %}
+<div class="flex flex-wrap gap-3">
+    {% for color in colors %}
+        <twig:e9li:Button variant="outline" :color="color">{{ color|capitalize }}</twig:e9li:Button>
+    {% endfor %}
+</div>
+<div class="mt-3 flex flex-wrap gap-3">
+    {% for color in colors|merge(['default']) %}
+        <twig:e9li:Button variant="solid" :color="color">Solid {{ color|capitalize }}</twig:e9li:Button>
+    {% endfor %}
+</div>

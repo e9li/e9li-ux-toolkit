@@ -3,7 +3,7 @@
 > Symfony 8 design system: Twig components (`<twig:e9li:*>`), Stimulus
 > controllers, Live Components, UX Icons, 12 form types with data
 > transformers, and an opt-in accessible form theme. Requires PHP 8.4,
-> Symfony 8.0+, Tailwind CSS v4. Package: `e9li/ux-toolkit` (version 0.2.2).
+> Symfony 8.0+, Tailwind CSS v4. Package: `e9li/ux-toolkit` (version 0.2.3).
 
 ## Docs
 
@@ -16,7 +16,8 @@
 - [Theming](docs/theming.md): Theme spec, palettes, dark mode
 - [Translations](docs/translations.md): e9li_ux_toolkit domain keys in en/de/de_CH/fr/it
 - [Extending](docs/extending.md): custom components, controllers, form types
-- [Upgrading](docs/upgrading.md): 0.2.2 selector changes and 0.1 → 0.2 migration
+- [Upgrading](docs/upgrading.md): 0.2.3 selector changes and 0.1 → 0.2 migration
+- [Changelog](CHANGELOG.md): release notes
 
 ## Form types (E9li\UxToolkit\Form\Type)
 
@@ -46,6 +47,7 @@ Global field option: `e9li_size` (`sm`|`md`|`lg`, default from bundle config).
 
 ## Examples
 
+- [Showcase examples](showcase/templates/showcase/examples/): Twig source for each live preview
 - [showcase/src/Form/DemoType.php](showcase/src/Form/DemoType.php): all form types in one form
 - [showcase/src/Controller/ShowcaseController.php](showcase/src/Controller/ShowcaseController.php): handleRequest + POST-Redirect-GET
 - [showcase/templates/showcase/forms.html.twig](showcase/templates/showcase/forms.html.twig): form_start/form_widget/form_end with the theme
